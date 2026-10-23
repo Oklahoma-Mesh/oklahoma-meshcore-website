@@ -1,29 +1,42 @@
 # CI for the website image (same flow as budget / pbs-client / seerrDecider).
-#  - Pull requests: type-check and build only. Nothing is pushed.
-#  - Push to main: build, then push git.witgaming.net/tyler/oklahoma-meshcore-website:main-<sha7>-<UTC ts>;
-#    Flux image automation in the kubes repo deploys it.
+# Branches: work merges into `dev` (-> dev-oklahoma.tulsa-mesh.com); `dev` merges into `main` (-> prod).
+#  - Pull requests: type-check and build only, nothing pushed. A PR into main must come from dev.
+#  - Push to dev:  build with SITE_ENV=dev,  push git.witgaming.net/tyler/oklahoma-meshcore-website:dev-<sha7>-<UTC ts>
+#  - Push to main: build with SITE_ENV=prod, push ...:main-<sha7>-<UTC ts>
+#  Flux image automation in the kubes repo deploys the newest tag of each (ImagePolicy oklahoma-website[-dev]).
 name: build
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
 
 jobs:
   build:
     runs-on: docker
     steps:
+      - name: Only dev may merge into main
+        if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'dev'
+        run: |
+          echo "Pull requests into main must come from dev (this one is from '${{ github.head_ref }}')."
+          echo "Open it against dev instead; dev is merged into main once it has been checked on the dev site."
+          exit 1
+
       - uses: actions/checkout@v4
 
       - name: Build image
-        run: docker build --pull -t website:ci .
+        run: |
+          SITE_ENV=dev
+          [ "${{ github.event_name }}" = push ] && [ "${{ github.ref_name }}" = main ] && SITE_ENV=prod
+          echo "SITE_ENV=$SITE_ENV"
+          docker build --pull --build-arg SITE_ENV=$SITE_ENV -t website:ci .
 
-      - name: Push image (main only)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Push image (dev and main only)
+        if: github.event_name == 'push'
         env:
           REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
         run: |
           IMAGE=git.witgaming.net/tyler/oklahoma-meshcore-website
-          TAG="main-${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
+          TAG="${{ github.ref_name }}-${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
           echo "$REGISTRY_TOKEN" | docker login git.witgaming.net -u tyler --password-stdin
           docker tag website:ci "$IMAGE:$TAG"
           docker push "$IMAGE:$TAG"

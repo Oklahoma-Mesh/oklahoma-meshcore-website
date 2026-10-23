@@ -1,5 +1,17 @@
 // Everything that changes when the network gets its name or moves domain lives here.
 // Pages and components read from this file; nothing else should type the name or a URL.
+
+/** Which build this is. CI sets SITE_ENV=prod for the main branch and dev for everything else. */
+const env: 'dev' | 'prod' = process.env.SITE_ENV === 'prod' ? 'prod' : 'dev';
+
+/** Flip to true at launch. Until then prod is a preview too. */
+const launched = false;
+
+const urls = {
+  prod: 'https://oklahoma.tulsa-mesh.com',
+  dev: 'https://dev-oklahoma.tulsa-mesh.com',
+};
+
 export const site = {
   /** Placeholder until the community picks a name. */
   name: 'Network Name',
@@ -7,11 +19,12 @@ export const site = {
   description:
     'A volunteer-built, off-grid text-messaging network across Oklahoma, using MeshCore radios.',
 
-  /** Public URL of this site (used for canonical links and the sitemap). */
-  url: 'https://oklahoma.tulsa-mesh.com',
+  env,
+  /** Public URL of this build (used for canonical links). */
+  url: urls[env],
 
   /** True while the site is a preview: adds a banner, keeps search engines out, shows draft pages. */
-  staging: true,
+  staging: env === 'dev' || !launched,
 
   links: {
     discord: 'https://discord.com/invite/NxNzcfeES',

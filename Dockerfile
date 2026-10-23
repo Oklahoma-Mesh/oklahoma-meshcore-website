@@ -1,7 +1,10 @@
 # Build the static site, then serve it with unprivileged nginx (runs as UID 101 on port 8080).
 FROM node:24-alpine AS build
 WORKDIR /src
-ENV ASTRO_TELEMETRY_DISABLED=1
+# dev or prod; CI passes prod for the main branch (see src/site.config.ts).
+ARG SITE_ENV=dev
+ENV ASTRO_TELEMETRY_DISABLED=1 \
+    SITE_ENV=$SITE_ENV
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .

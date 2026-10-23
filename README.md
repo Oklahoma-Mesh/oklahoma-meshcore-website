@@ -34,13 +34,27 @@ Content files never type the network's name or links. They use `%NETWORK_NAME%`,
 While `staging` is `true` in the settings file, the site shows a preview banner, tells search engines not to index it,
 and includes draft pages.
 
+## Branches and environments
+
+| Branch | Site | Notes |
+|---|---|---|
+| `dev` | https://dev-oklahoma.tulsa-mesh.com | Every change lands here first. Always shows the "development site" banner. |
+| `main` | https://oklahoma.tulsa-mesh.com | Production. Only takes merges from `dev`, after checking the dev site. |
+
+So the flow is: open a pull request into `dev` → review and merge → check the dev site → open a pull request from
+`dev` into `main` → merge. CI fails any pull request into `main` that doesn't come from `dev`.
+
+The build reads `SITE_ENV` (`dev` or `prod`, set by CI from the branch). Until `launched` is set to `true` in
+`src/site.config.ts`, production is still a preview: banner, no search indexing, drafts shown.
+
 ## How it's deployed
 
-1. A push to `main` on Forgejo (`tyler/oklahoma-meshcore-website`) runs `.forgejo/workflows/build.yml`. CI
-   type-checks, builds the image, and pushes `git.witgaming.net/tyler/oklahoma-meshcore-website:main-<sha>-<time>`.
-2. Flux image automation in the `kubes` repo picks up the newest tag and rolls it out (`apps/tulsa-mesh/website.yaml`;
-   reference copy in `deploy/kubes/website.yaml`).
-3. Caddy → Traefik → the `website` Service. The Caddy block is in `deploy/caddy.txt`.
+1. A push to `dev` or `main` on Forgejo (`tyler/oklahoma-meshcore-website`) runs `.forgejo/workflows/build.yml`.
+   CI type-checks, builds the image, and pushes
+   `git.witgaming.net/tyler/oklahoma-meshcore-website:<branch>-<sha>-<time>`.
+2. Flux image automation in the `kubes` repo picks up the newest tag for each branch and rolls it out
+   (`apps/tulsa-mesh/website.yaml`; reference copy in `deploy/kubes/website.yaml`).
+3. Caddy → Traefik → the `website` or `website-dev` Service. The Caddy blocks are in `deploy/caddy.txt`.
 
 ## Contributing
 

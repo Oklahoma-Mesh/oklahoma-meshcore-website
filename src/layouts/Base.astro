@@ -43,7 +43,9 @@ const { umamiScript, websiteId } = site.analytics;
     {
       site.staging && (
         <p class="notice">
-          Preview site: work in progress. Details may be wrong or missing, and the name is a placeholder.
+          {site.env === 'dev'
+            ? 'Development site: unreviewed changes land here first. Things may be broken.'
+            : 'Preview site: work in progress. Details may be wrong or missing, and the name is a placeholder.'}
         </p>
       )
     }
