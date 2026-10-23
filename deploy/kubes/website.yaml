@@ -37,7 +37,7 @@ spec:
             matchLabels: {app: website}
       containers:
         - name: website
-          image: git.witgaming.net/tyler/oklahoma-meshcore-website:FIRST_CI_TAG # {"$imagepolicy": "flux-system:website"}
+          image: git.witgaming.net/tyler/oklahoma-meshcore-website:FIRST_CI_TAG # {"$imagepolicy": "flux-system:oklahoma-website"}
           ports:
             - {name: http, containerPort: 8080}
           env:
@@ -85,7 +85,7 @@ spec:
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
-  name: website
+  name: oklahoma-website
   namespace: flux-system
 spec:
   image: git.witgaming.net/tyler/oklahoma-meshcore-website
@@ -96,11 +96,11 @@ spec:
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImagePolicy
 metadata:
-  name: website
+  name: oklahoma-website
   namespace: flux-system
 spec:
   imageRepositoryRef:
-    name: website
+    name: oklahoma-website
   filterTags:
     pattern: '^main-[a-f0-9]+-(?P<ts>[0-9]+)$'
     extract: '$ts'
