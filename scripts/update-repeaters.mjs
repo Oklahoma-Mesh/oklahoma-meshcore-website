@@ -40,7 +40,8 @@ async function refresh() {
   points.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 
   // Write then rename, so nginx never serves a half-written file.
-  const out = { updated: new Date().toISOString().slice(0, 10), source: base, points };
+  // No source URL in the output: in the cluster it's an internal address, and this file is public.
+  const out = { updated: new Date().toISOString().slice(0, 10), points };
   await writeFile(`${outFile}.tmp`, JSON.stringify(out, null, 2) + '\n');
   await rename(`${outFile}.tmp`, outFile);
   console.log(`${new Date().toISOString()} ${points.length} repeater positions written to ${outFile} (from ${nodes.length} nodes)`);
