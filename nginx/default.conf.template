@@ -28,6 +28,9 @@ server {
         proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
         proxy_ignore_headers Cache-Control Expires Set-Cookie;
         proxy_hide_header Set-Cookie;
+        # CoreScope sends Cache-Control: no-store; replace it with ours rather than sending both.
+        proxy_hide_header Cache-Control;
+        proxy_hide_header Expires;
         proxy_connect_timeout 3s;
         proxy_read_timeout 5s;
         add_header Cache-Control "public, max-age=60" always;
