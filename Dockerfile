@@ -18,4 +18,12 @@ ENV CORESCOPE_UPSTREAM=http://corescope.tulsa-mesh.svc.cluster.local:3000 \
     ANALYTICS_ORIGIN=""
 COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /src/dist /usr/share/nginx/html
+
+# Node.js for the map's companion container, which runs this same image with
+#   node /opt/refresh/update-repeaters.mjs   (REFRESH_HOURS, OUT_FILE, CORESCOPE_URL from the pod spec)
+# and writes /usr/share/nginx/html/data/repeaters.json into a volume shared with nginx.
+USER root
+RUN apk add --no-cache nodejs
+COPY scripts/update-repeaters.mjs /opt/refresh/update-repeaters.mjs
+USER 101
 EXPOSE 8080

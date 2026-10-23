@@ -1,17 +1,14 @@
 ---
-// Statewide map: Oklahoma's outline, repeater positions from the CoreScope snapshot in
-// src/data/repeaters.json (refresh with `npm run update-map`), and the regions from src/data/regions.
+// Statewide map: Oklahoma's outline, repeater positions and the regions from src/data/regions.
+// Dots: rendered from the snapshot in src/data/repeaters.json (`npm run update-map`), then redrawn in the
+// browser from /data/repeaters.json, which the pod's companion container refreshes every 12 hours. If that
+// file is missing or fails to load, the built-in snapshot stays.
 // Active regions are labelled at their cluster; forming regions get a dashed ring. Region status is set
 // by hand in each region file: CoreScope only sees what its observers hear, so "no dots" doesn't mean
 // "no repeaters".
 import { getCollection } from 'astro:content';
 import repeaters from '../data/repeaters.json';
-
-// Simple equirectangular projection, stretched vertically for Oklahoma's latitude (cos 35° ≈ 0.82).
-const project = (lon: number, lat: number) => ({ x: (lon + 103) * 80, y: (37 - lat) * 97.6 });
-const outline =
-  'M0 0 L670.4 0 L670.4 48.8 L685.6 157.1 L681.6 327.9 L640 306.5 L592 302.6 L544 317.2 L512 307.4 L464 317.2 ' +
-  'L432 297.7 L392 283 L352 278.2 L304 263.5 L272 253.8 L240 238.1 L240 48.8 L0 48.8 Z';
+import { project, stateOutline as outline } from '../lib/map';
 
 const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
 const regions = (await getCollection('regions')).map((r) => {
@@ -20,15 +17,18 @@ const regions = (await getCollection('regions')).map((r) => {
   return { name: r.data.name, forming: r.data.status === 'forming', ...c, lx: c.x + dx, ly: c.y + dy };
 });
 const forming = regions.filter((r) => r.forming).map((r) => r.name);
-const label = `Map of Oklahoma showing ${dots.length} repeater locations` +
-  (regions.some((r) => !r.forming) ? `, clustered around ${regions.filter((r) => !r.forming).map((r) => r.name).join(' and ')}` : '') +
+const active = regions.filter((r) => !r.forming).map((r) => r.name);
+// The browser script rebuilds this label with the live count, so it's split around the number.
+const labelTail =
+  (active.length ? `, clustered around ${active.join(' and ')}` : '') +
   (forming.length ? `. Forming: ${forming.join(', ')}.` : '.');
+const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.length === 1 ? '' : 's'}${labelTail}`;
 ---
 
-<figure class="map">
+<figure class="map" data-repeater-map data-label-tail={labelTail}>
   <svg viewBox="-10 -10 710 350" role="img" aria-label={label}>
     <path class="state" d={outline}></path>
-    <g class="dots">
+    <g class="dots" data-dots>
       {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="3.4"></circle>)}
     </g>
     {
@@ -53,9 +53,47 @@ const label = `Map of Oklahoma showing ${dots.length} repeater locations` +
   <figcaption>
     <span><span class="key dot"></span>Repeater seen by CoreScope</span>
     <span><span class="key ring"></span>Region forming</span>
-    <span class="updated">Positions rounded to about 1 km · updated {repeaters.updated}</span>
+    <span class="updated">Positions rounded to about 1 km · updated <span data-updated>{repeaters.updated}</span></span>
   </figcaption>
 </figure>
+
+<script>
+  import { project, type RepeaterSnapshot } from '../lib/map';
+
+  const SVG = 'http://www.w3.org/2000/svg';
+
+  async function redraw(map: HTMLElement) {
+    try {
+      const res = await fetch('/data/repeaters.json', { headers: { accept: 'application/json' } });
+      if (!res.ok) return;
+      const data: RepeaterSnapshot = await res.json();
+      if (!Array.isArray(data.points) || data.points.length === 0) return;
+
+      const group = map.querySelector('[data-dots]');
+      if (!group) return;
+      group.replaceChildren(
+        ...data.points.map(([lon, lat]) => {
+          const { x, y } = project(lon, lat);
+          const dot = document.createElementNS(SVG, 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', '3.4');
+          return dot;
+        }),
+      );
+      map.querySelector('svg')?.setAttribute(
+        'aria-label',
+        `Map of Oklahoma showing ${data.points.length} repeater location${data.points.length === 1 ? '' : 's'}${map.dataset.labelTail ?? ''}`,
+      );
+      const updated = map.querySelector('[data-updated]');
+      if (updated && data.updated) updated.textContent = data.updated;
+    } catch {
+      // Keep the snapshot that was built into the page.
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-repeater-map]').forEach(redraw);
+</script>
 
 <style>
   .map {
