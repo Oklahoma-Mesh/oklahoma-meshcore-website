@@ -2,27 +2,36 @@
 // Live network numbers from CoreScope, fetched in the browser from /api/stats (same-origin: nginx
 // proxies and caches it for 60s). Shows "–" until loaded, and keeps "–" if CoreScope is unreachable.
 // Deliberately not an aria-live region: the numbers shouldn't be announced as they arrive.
+interface Props {
+  /** "band": the full-width dark strip on the homepage. "card": a boxed version for other pages. */
+  variant?: 'band' | 'card';
+}
+const { variant = 'card' } = Astro.props;
 const stats = [
   { key: 'totalNodes', label: 'nodes on the network' },
   { key: 'repeaters', label: 'repeaters relaying' },
   { key: 'packetsLast24h', label: 'packets in the last 24 hours' },
-  { key: 'totalObservers', label: 'observers listening' },
 ];
 ---
 
-<section class="live-stats" aria-labelledby="live-stats-title">
-  <h2 id="live-stats-title" class="visually-hidden">The network right now</h2>
-  <dl>
-    {
-      stats.map((s) => (
-        <div>
-          <dt>{s.label}</dt>
-          <dd data-stat={s.key}>–</dd>
-        </div>
-      ))
-    }
-  </dl>
-  <p class="source">Live from CoreScope · <a href="/network/">Explore the live map</a></p>
+<section class:list={['live-stats', variant]} aria-labelledby="live-stats-title">
+  <div class:list={{ wrap: variant === 'band' }}>
+    <h2 id="live-stats-title" class="visually-hidden">The network right now</h2>
+    <dl>
+      {
+        stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd data-stat={s.key}>–</dd>
+          </div>
+        ))
+      }
+      <div class="source">
+        <span class="live"><span class="dot" aria-hidden="true"></span>Live from CoreScope</span>
+        <a href="/network/">Explore the live map <span aria-hidden="true">→</span></a>
+      </div>
+    </dl>
+  </div>
 </section>
 
 <script>
@@ -47,34 +56,63 @@ const stats = [
 
 <style>
   .live-stats {
+    background: var(--band);
+    color: #ffffff;
+  }
+  .card {
     margin: 2rem 0;
-    padding: 1.5rem;
+    padding: 1.75rem;
     border-radius: var(--radius);
-    background: var(--surface);
+  }
+  .band > div {
+    padding-block: 2.25rem;
   }
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1.75rem;
+    align-items: end;
     margin: 0;
   }
-  dl div {
+  dl > div {
     display: flex;
     flex-direction: column-reverse;
+    gap: 0.25rem;
   }
   dt {
-    color: var(--muted);
+    color: #c7ccd3;
   }
   dd {
     margin: 0;
-    font-size: 2.5rem;
+    font-family: var(--font-display);
     font-weight: 800;
-    line-height: 1.1;
+    font-stretch: 110%;
+    font-size: 3.25rem;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  .source {
-    margin: 1rem 0 0;
+  dl > .source {
+    flex-direction: column;
+    gap: 0.6rem;
     font-size: 0.9375rem;
-    color: var(--muted);
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #5bd69a;
+  }
+  .source a {
+    color: #9cc3f0;
+    font-weight: 600;
+  }
+  .source a:hover {
+    color: #ffffff;
   }
 </style>

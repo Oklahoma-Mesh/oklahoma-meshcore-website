@@ -1,0 +1,134 @@
+---
+// Statewide map: Oklahoma's outline, repeater positions from the CoreScope snapshot in
+// src/data/repeaters.json (refresh with `npm run update-map`), and the regions from src/data/regions.
+// Active regions are labelled at their cluster; forming regions get a dashed ring. Region status is set
+// by hand in each region file: CoreScope only sees what its observers hear, so "no dots" doesn't mean
+// "no repeaters".
+import { getCollection } from 'astro:content';
+import repeaters from '../data/repeaters.json';
+
+// Simple equirectangular projection, stretched vertically for Oklahoma's latitude (cos 35° ≈ 0.82).
+const project = (lon: number, lat: number) => ({ x: (lon + 103) * 80, y: (37 - lat) * 97.6 });
+const outline =
+  'M0 0 L670.4 0 L670.4 48.8 L685.6 157.1 L681.6 327.9 L640 306.5 L592 302.6 L544 317.2 L512 307.4 L464 317.2 ' +
+  'L432 297.7 L392 283 L352 278.2 L304 263.5 L272 253.8 L240 238.1 L240 48.8 L0 48.8 Z';
+
+const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
+const regions = (await getCollection('regions')).map((r) => {
+  const c = project(r.data.center.lon, r.data.center.lat);
+  const [dx, dy] = r.data.labelOffset;
+  return { name: r.data.name, forming: r.data.status === 'forming', ...c, lx: c.x + dx, ly: c.y + dy };
+});
+const forming = regions.filter((r) => r.forming).map((r) => r.name);
+const label = `Map of Oklahoma showing ${dots.length} repeater locations` +
+  (regions.some((r) => !r.forming) ? `, clustered around ${regions.filter((r) => !r.forming).map((r) => r.name).join(' and ')}` : '') +
+  (forming.length ? `. Forming: ${forming.join(', ')}.` : '.');
+---
+
+<figure class="map">
+  <svg viewBox="-10 -10 710 350" role="img" aria-label={label}>
+    <path class="state" d={outline}></path>
+    <g class="dots">
+      {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="3.4"></circle>)}
+    </g>
+    {
+      regions
+        .filter((r) => r.forming)
+        .map((r) => (
+          <g class="forming">
+            <circle cx={r.x} cy={r.y} r="16" class="ring"></circle>
+            <circle cx={r.x} cy={r.y} r="4"></circle>
+          </g>
+        ))
+    }
+    {
+      regions.map((r) => (
+        <text x={r.lx} y={r.ly} text-anchor={r.lx === r.x ? 'middle' : 'start'} class="label">
+          {r.name}
+        </text>
+      ))
+    }
+    <text x="120" y="160" text-anchor="middle" class="note">Your town next?</text>
+  </svg>
+  <figcaption>
+    <span><span class="key dot"></span>Repeater seen by CoreScope</span>
+    <span><span class="key ring"></span>Region forming</span>
+    <span class="updated">Positions rounded to about 1 km · updated {repeaters.updated}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .map {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px -30px var(--shadow);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .state {
+    fill: var(--map-fill);
+    stroke: var(--map-stroke);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .dots {
+    fill: var(--accent);
+    fill-opacity: 0.9;
+  }
+  .forming {
+    fill: var(--link);
+  }
+  .forming .ring {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+  .label {
+    fill: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .note {
+    fill: var(--map-note);
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--subtle);
+  }
+  figcaption > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .key.dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+  }
+  .key.ring {
+    border: 2px dashed var(--link);
+  }
+  .updated {
+    flex-basis: 100%;
+  }
+</style>

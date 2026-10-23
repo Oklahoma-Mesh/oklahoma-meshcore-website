@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/public-sans/wght.css';
 import '../styles/global.css';
 import { site } from '../site.config';
 import Header from '../components/Header.astro';
@@ -7,9 +9,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  /** Full-width page (the homepage): main content isn't wrapped in the page-width column. */
+  wide?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, wide = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url);
 const { umamiScript, websiteId } = site.analytics;
@@ -50,7 +54,7 @@ const { umamiScript, websiteId } = site.analytics;
       )
     }
     <Header />
-    <main id="main" class="wrap">
+    <main id="main" class:list={{ wrap: !wide }}>
       <slot />
     </main>
     <Footer />

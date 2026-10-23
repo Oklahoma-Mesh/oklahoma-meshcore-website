@@ -35,6 +35,9 @@ export const site = {
     email: '',
   },
 
+  /** Next meetup for the homepage card, or null to point people at Discord instead. */
+  nextMeetup: null as null | { name: string; when: string; where: string; url?: string },
+
   /** The CoreScope view shown on the Network page (CoreScope uses hash routes). */
   coreScopeEmbedPath: '/#/map',
 

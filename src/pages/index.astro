@@ -1,61 +1,156 @@
 ---
-// Bones homepage: structure only. The chosen mockup direction replaces the look, not the pieces.
+// Homepage, Style A ("Red Earth"): hero with the statewide repeater map, live numbers band,
+// what MeshCore is, the three join steps, then hosting and meetups.
 import Base from '../layouts/Base.astro';
 import LiveStats from '../components/LiveStats.astro';
+import RepeaterMap from '../components/RepeaterMap.astro';
 import { site } from '../site.config';
-import { sections } from '../lib/sections';
+
+const meetup = site.nextMeetup;
 ---
 
-<Base>
+<Base wide>
   <section class="hero">
-    <p class="kicker">{site.tagline}</p>
-    <h1>Text across Oklahoma without cell towers, internet or the grid.</h1>
-    <p class="lede">
-      {site.name} is a community-built network of small radios on rooftops, towers and hilltops. They pass messages
-      to each other, hop by hop, so you can text without cell service.
-    </p>
-    <p class="actions">
-      <a class="button" href="/join/">Get on the mesh</a>
-      <a class="button secondary" href="/network/">See the live network</a>
-    </p>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">A MeshCore network for Oklahoma</p>
+        <h1>Text across Oklahoma. No towers, no plan, no grid.</h1>
+        <p class="lede">
+          {site.name} is a community-built network of small radios on rooftops, towers and hilltops. They pass
+          messages to each other, hop by hop, so you can text without cell service or the internet.
+        </p>
+        <p class="actions">
+          <a class="button" href="/join/">Get on the mesh</a>
+          <a class="button secondary" href="/network/">See the live network</a>
+        </p>
+      </div>
+      <RepeaterMap />
+    </div>
   </section>
 
-  <LiveStats />
+  <LiveStats variant="band" />
 
-  <section aria-labelledby="explore">
-    <h2 id="explore">Explore</h2>
-    <ul class="cards">
-      {
-        sections.map((s) => (
-          <li>
-            <a href={`/${s.id}/`}>{s.title}</a>
-            <p>{s.blurb}</p>
-          </li>
-        ))
-      }
+  <section class="wrap block" aria-labelledby="learn-title">
+    <div class="intro">
+      <h2 id="learn-title" class="section-title">What is MeshCore?</h2>
+      <p>
+        MeshCore is free, open-source firmware for small LoRa radios. Put enough of them on high places and they form
+        a network that carries text messages a long way, using almost no power.
+      </p>
+    </div>
+    <ul class="features">
+      <li>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20 V10"></path><path d="M8.5 6.5 a5 5 0 0 1 7 0"></path><path d="M6 4 a8.5 8.5 0 0 1 12 0"></path><circle cx="12" cy="9.5" r="1.4"></circle><path d="M8 20 h8"></path>
+        </svg>
+        <h3>Radios, not towers</h3>
+        <p>Repeaters on rooftops and hills listen for messages and pass them along. Each one extends the network for everyone.</p>
+      </li>
+      <li>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10 18.5 h4"></path><path d="M9 8 h6 M9 11 h4"></path>
+        </svg>
+        <h3>Your phone, off the grid</h3>
+        <p>Pair a pocket-sized companion radio with the MeshCore app over Bluetooth. Your texts travel over the mesh, not the cell network.</p>
+      </li>
+      <li>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7 h11 a3 3 0 1 0 -3 -3"></path><path d="M3 12 h15 a3 3 0 1 1 -3 3"></path><path d="M5 17 h6"></path>
+        </svg>
+        <h3>Built for storm season</h3>
+        <p>When storms knock out power and cell service, solar-powered repeaters keep the mesh up. That matters in Tornado Alley.</p>
+      </li>
     </ul>
+    <a class="more" href="/learn/how-a-mesh-works/">How a mesh works, step by step <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="join" aria-labelledby="join-title">
+    <div class="wrap block">
+      <h2 id="join-title" class="section-title">Get on the mesh in three steps</h2>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Get a radio</h3>
+          <p>Most people start with an inexpensive companion radio. We keep a short list of ones that work well here.</p>
+          <a href="/join/hardware/">Recommended hardware <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Set it up</h3>
+          <p>Flash MeshCore as a Companion and choose the <b>USA/Canada (Recommended)</b> preset:</p>
+          <dl class="settings">
+            <div><dt>Frequency</dt><dd>910.525 MHz</dd></div>
+            <div><dt>Bandwidth</dt><dd>62.5 kHz</dd></div>
+            <div><dt>Spreading factor</dt><dd>7</dd></div>
+            <div><dt>Coding rate</dt><dd>5</dd></div>
+          </dl>
+          <a href="/join/setup/">Full setup guide <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Say hello</h3>
+          <p>Send a message on the Public channel, then come meet everyone on Discord. Questions are welcome; we were all new once.</p>
+          <a href={site.links.discord}>Join the Discord <span aria-hidden="true">→</span></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block involved" aria-label="Get involved">
+    <div class="host">
+      <h2>Got a high place? Host a repeater.</h2>
+      <p>A tall building, a tower or a hilltop. One well-placed repeater can connect a whole town. It is small, quiet, and can run on its own solar panel.</p>
+      <a class="light-button" href="/get-involved/host-a-repeater/">Property owner FAQ</a>
+    </div>
+    <div class="meetup">
+      <p class="kicker">Meetups</p>
+      {
+        meetup ? (
+          <>
+            <h2>{meetup.name}</h2>
+            <p class="when">{meetup.when}<br />{meetup.where}</p>
+            <p>Bring a radio or just bring questions.</p>
+            <a href={meetup.url ?? site.links.discord}>Details <span aria-hidden="true">→</span></a>
+          </>
+        ) : (
+          <>
+            <h2>Come meet the mesh</h2>
+            <p>We get together in person to build antennas, test coverage and help newcomers set up. Bring a radio or just bring questions.</p>
+            <a href={site.links.discord}>Meetups are announced on Discord <span aria-hidden="true">→</span></a>
+          </>
+        )
+      }
+    </div>
   </section>
 </Base>
 
 <style>
   .hero {
-    padding-block: 3rem 1rem;
-    max-width: 48rem;
+    background: linear-gradient(var(--sky), var(--bg) 70%);
   }
-  .kicker {
-    margin: 0;
-    color: var(--accent);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 0.875rem;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+    gap: 3rem;
+    align-items: center;
+    padding-block: 4.5rem 3.5rem;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
   }
   h1 {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-    line-height: 1.05;
-    margin: 0.75rem 0 1rem;
+    margin: 0;
+    font-weight: 900;
+    font-stretch: 112%;
+    font-size: clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .lede {
+    margin: 0;
+    max-width: 34em;
     font-size: 1.25rem;
     color: var(--muted);
   }
@@ -63,25 +158,166 @@ import { sections } from '../lib/sections';
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin: 0.4rem 0 0;
   }
-  .cards {
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-block: 5rem 4.5rem;
+  }
+  .intro {
+    max-width: 48rem;
+  }
+  .intro p {
+    margin: 0.75rem 0 0;
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+  .features {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
-  .cards li {
-    padding: 1.25rem;
+  .features li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
   }
-  .cards a {
-    font-size: 1.2rem;
+  .features svg {
+    stroke: var(--link);
+  }
+  .features h3,
+  .steps h3 {
+    margin: 0;
+    font-weight: 800;
+    font-stretch: 100%;
+    font-size: 1.375rem;
+  }
+  .features p,
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .more {
+    align-self: flex-start;
     font-weight: 700;
   }
-  .cards p {
-    margin: 0.5rem 0 0;
+
+  .join {
+    background: var(--section);
+  }
+  .join .block {
+    padding-block: 5rem;
+    gap: 2.25rem;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    border-radius: var(--radius);
+    background: var(--card);
+  }
+  .steps li > a {
+    margin-top: auto;
+    font-weight: 700;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.75rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: var(--settings);
+  }
+  .settings dt {
+    font-size: 0.8125rem;
+    color: var(--subtle);
+  }
+  .settings dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .involved {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 1.5rem;
+    padding-block: 5rem 0;
+  }
+  .involved h2 {
+    margin: 0;
+    font-weight: 900;
+    font-size: 2.25rem;
+  }
+  .host,
+  .meetup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 2.5rem;
+    border-radius: 20px;
+  }
+  .host {
+    background: var(--host);
+    color: #ffffff;
+  }
+  .host p {
+    margin: 0;
+    font-size: 1.125rem;
+    color: #e3edf9;
+  }
+  .light-button {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #16467d;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .light-button:hover {
+    color: #16467d;
+    background: #eaf2fb;
+  }
+  .meetup {
+    border: 2px solid var(--ink);
+  }
+  .meetup p {
+    margin: 0;
     color: var(--muted);
+  }
+  .meetup .when {
+    font-size: 1.125rem;
+  }
+  .meetup a {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    font-weight: 700;
   }
 </style>
