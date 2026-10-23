@@ -1,0 +1,18 @@
+# Build the static site, then serve it with unprivileged nginx (runs as UID 101 on port 8080).
+FROM node:24-alpine AS build
+WORKDIR /src
+ENV ASTRO_TELEMETRY_DISABLED=1
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN npx astro check && npm run build
+
+FROM nginxinc/nginx-unprivileged:1.30-alpine
+# Where nginx reaches CoreScope's API (in-cluster), and the public URL the site may frame.
+# ANALYTICS_ORIGIN: the self-hosted Umami origin once it exists (e.g. https://stats.example.org), else empty.
+ENV CORESCOPE_UPSTREAM=http://corescope.tulsa-mesh.svc.cluster.local:3000 \
+    CORESCOPE_PUBLIC_URL=https://corescope.tulsa-mesh.com \
+    ANALYTICS_ORIGIN=""
+COPY nginx/default.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /src/dist /usr/share/nginx/html
+EXPOSE 8080

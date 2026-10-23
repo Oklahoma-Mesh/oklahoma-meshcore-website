@@ -1,0 +1,64 @@
+---
+// A framed external tool (CoreScope, MeshMapper) with the accessibility pieces from PLAN.md:
+// a title, a skip link past it (map apps can trap focus and scrolling), an "Open full screen" link,
+// and on narrow screens a link card instead of the live frame.
+interface Props {
+  title: string;
+  src: string;
+  id: string;
+}
+const { title, src, id } = Astro.props;
+---
+
+<figure class="embed">
+  <figcaption>
+    <span>{title}</span>
+    <a class="button secondary" href={src} target="_blank" rel="noopener">
+      Open full screen<span class="visually-hidden"> (opens in a new tab)</span>
+    </a>
+  </figcaption>
+  <a class="skip-link" href={`#after-${id}`}>Skip past the {title} map</a>
+  <iframe {title} {src} loading="lazy" referrerpolicy="no-referrer"></iframe>
+  <p class="phone-card">
+    Maps are hard to use inside a small screen. <a href={src}>Open {title} full screen</a>.
+  </p>
+  <span id={`after-${id}`}></span>
+</figure>
+
+<style>
+  .embed {
+    margin: 1.5rem 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    font-weight: 700;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: min(75vh, 680px);
+    border: 0;
+  }
+  .phone-card {
+    display: none;
+    margin: 0;
+    padding: 1.25rem 1rem;
+  }
+  @media (max-width: 640px) {
+    iframe {
+      display: none;
+    }
+    .phone-card {
+      display: block;
+    }
+  }
+</style>

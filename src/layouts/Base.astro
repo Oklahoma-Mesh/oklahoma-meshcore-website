@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, site.url);
+const { umamiScript, websiteId } = site.analytics;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {site.staging && <meta name="robots" content="noindex, nofollow" />}
+    <!-- Apply a saved theme choice before first paint, so there's no flash of the wrong theme. -->
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+    {umamiScript && websiteId && <script defer src={umamiScript} data-website-id={websiteId} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {
+      site.staging && (
+        <p class="notice">
+          Preview site: work in progress. Details may be wrong or missing, and the name is a placeholder.
+        </p>
+      )
+    }
+    <Header />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

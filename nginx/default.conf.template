@@ -1,0 +1,52 @@
+# nginx for the static site. ${VARS} are filled from the container's environment at startup
+# (nginx image templating); nginx's own $variables are left alone.
+#
+# /api/stats is proxied to CoreScope inside the cluster and cached for 60s, so:
+#  - the browser fetches same-origin (CoreScope sends no CORS headers),
+#  - CoreScope sees one request a minute instead of one per visitor,
+#  - the CoreScope URL lives here, not in the site's JavaScript.
+# Only /api/stats is exposed, not the rest of CoreScope's API.
+
+proxy_cache_path /tmp/nginx-cache levels=1 keys_zone=stats:1m max_size=10m inactive=10m use_temp_path=off;
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    absolute_redirect off;
+    server_tokens off;
+    error_page 404 /404.html;
+
+    # Security headers are repeated in each location: nginx drops the server-level ones from any
+    # location that sets its own add_header.
+
+    location = /api/stats {
+        proxy_pass ${CORESCOPE_UPSTREAM}/api/stats;
+        proxy_cache stats;
+        proxy_cache_valid 200 60s;
+        proxy_cache_lock on;
+        proxy_cache_use_stale error timeout updating http_500 http_502 http_503 http_504;
+        proxy_ignore_headers Cache-Control Expires Set-Cookie;
+        proxy_hide_header Set-Cookie;
+        proxy_connect_timeout 3s;
+        proxy_read_timeout 5s;
+        add_header Cache-Control "public, max-age=60" always;
+        add_header X-Cache-Status $upstream_cache_status always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    # Fingerprinted build assets never change.
+    location /_astro/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+        add_header Cache-Control "public, max-age=300" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Referrer-Policy strict-origin-when-cross-origin always;
+        add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+        add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' ${ANALYTICS_ORIGIN}; connect-src 'self' ${ANALYTICS_ORIGIN}; frame-src ${CORESCOPE_PUBLIC_URL} https://*.meshmapper.net; frame-ancestors 'self'; base-uri 'self'; form-action 'self'" always;
+    }
+}

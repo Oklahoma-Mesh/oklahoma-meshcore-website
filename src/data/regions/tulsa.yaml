@@ -1,0 +1,5 @@
+name: Tulsa
+order: 1
+status: active
+center: { lat: 36.154, lon: -95.993 }
+meshMapperUrl: https://tul.meshmapper.net

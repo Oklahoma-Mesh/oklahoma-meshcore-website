@@ -1,0 +1,64 @@
+---
+import { site, wikiHref } from '../site.config';
+import { sections } from '../lib/sections';
+---
+
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="name">{site.name}</p>
+      <p>Community-run. Not affiliated with the MeshCore project.</p>
+    </div>
+    <nav aria-label="Sections">
+      <p class="head">Explore</p>
+      <ul>
+        {sections.map((s) => <li><a href={`/${s.id}/`}>{s.title}</a></li>)}
+        <li><a href="/network/">Network</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <p class="head">Community</p>
+      <ul>
+        <li><a href={site.links.discord}>Discord</a></li>
+        <li><a href={wikiHref}>Wiki</a></li>
+        {site.links.github && <li><a href={site.links.github}>Source code</a></li>}
+        {site.links.email && <li><a href={`mailto:${site.links.email}`}>Email</a></li>}
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4rem;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.9375rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+  .name {
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+  .head {
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  p {
+    margin: 0 0 0.5rem;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LiveStats from '../../components/LiveStats.astro';
+import Embed from '../../components/Embed.astro';
+import { site } from '../../site.config';
+
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order);
+const coreScopeSrc = new URL(site.coreScopeEmbedPath, site.links.coreScope).toString();
+---
+
+<Base title="The network, live" description="Live packets, nodes and coverage maps for the network.">
+  <div class="prose">
+    <h1>The network, live</h1>
+    <p>Every packet our observers hear, every repeater on the map, and where a radio can reach the mesh today.</p>
+  </div>
+
+  <LiveStats />
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#live">Live map</a>
+    <a href="#coverage">Coverage</a>
+    <a href="#infrastructure">Infrastructure</a>
+  </nav>
+
+  <section id="live" aria-labelledby="live-title">
+    <h2 id="live-title">Live map</h2>
+    <Embed id="corescope" title="CoreScope" src={coreScopeSrc} />
+    <details>
+      <summary>How to read this</summary>
+      <dl>
+        <dt>Repeater</dt>
+        <dd>A fixed radio on a high place that relays messages for everyone.</dd>
+        <dt>Companion</dt>
+        <dd>A radio paired with someone's phone. This is what most members carry.</dd>
+        <dt>Room server</dt>
+        <dd>A shared message board on the mesh that holds posts for people who were offline.</dd>
+        <dt>Observer</dt>
+        <dd>A station that listens to the mesh and reports what it hears to CoreScope.</dd>
+        <dt>Packet</dt>
+        <dd>One transmission heard on the air: a message, an advert, or a route check.</dd>
+      </dl>
+    </details>
+  </section>
+
+  <section id="coverage" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Coverage</h2>
+    <p class="prose">
+      Members drive around with the MeshMapper app connected to their radio. It pings nearby repeaters and records
+      which ones answer, so each coloured square is a spot where a radio could reach the mesh.
+    </p>
+    {
+      regions
+        .filter((r) => r.data.meshMapperUrl)
+        .map((r) => (
+          <section aria-labelledby={`region-${r.id}`}>
+            <h3 id={`region-${r.id}`}>
+              {r.data.name}
+              {r.data.status === 'forming' && <span class="tag">forming</span>}
+            </h3>
+            <Embed id={`meshmapper-${r.id}`} title={`MeshMapper: ${r.data.name}`} src={r.data.meshMapperUrl!} />
+          </section>
+        ))
+    }
+  </section>
+
+  <section id="infrastructure" aria-labelledby="infra-title" class="prose">
+    <h2 id="infra-title">Infrastructure</h2>
+    <p>
+      Backbone repeater sites will be listed here once the community agrees what to publish about each site. Have a
+      high place? <a href="/get-involved/host-a-repeater/">Host a repeater</a>.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-weight: 600;
+  }
+  .jump a {
+    display: inline-block;
+    padding-block: 0.5rem;
+  }
+  details {
+    max-width: var(--prose);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+  }
+  .tag {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+</style>

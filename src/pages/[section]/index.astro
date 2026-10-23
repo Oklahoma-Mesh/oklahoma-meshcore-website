@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site.config';
+import { sections } from '../../lib/sections';
+import { fillTokens } from '../../lib/tokens';
+
+// Landing page for sections that don't have their own content/<section>/index.md: a list of the pages.
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (p) => site.staging || !p.data.draft);
+  const ids = new Set(pages.map((p) => p.id));
+  return sections
+    .filter((s) => !ids.has(s.id))
+    .map((section) => ({
+      params: { section: section.id },
+      props: {
+        section,
+        pages: pages
+          .filter((p) => p.data.section === section.id)
+          .sort((a, b) => a.data.order - b.data.order),
+      },
+    }));
+}
+
+const { section, pages } = Astro.props;
+---
+
+<Base title={section.title} description={section.blurb}>
+  <div class="prose">
+    <h1>{section.title}</h1>
+    <p>{section.blurb}</p>
+  </div>
+  <ul class="cards">
+    {
+      pages.map((p) => (
+        <li>
+          <a href={`/${p.id}/`}>{fillTokens(p.data.title)}</a>
+          <p>{fillTokens(p.data.description)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  li a {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  li p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+</style>
