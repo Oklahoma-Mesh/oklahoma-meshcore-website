@@ -169,4 +169,16 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
   .updated {
     flex-basis: 100%;
   }
+  /* The SVG scales down to roughly 0.4x on a phone; enlarge its text so labels stay about 13px on screen. */
+  @media (max-width: 640px) {
+    .map {
+      padding: 1rem 0.75rem 0.9rem;
+    }
+    .label {
+      font-size: 32px;
+    }
+    .note {
+      font-size: 26px;
+    }
+  }
 </style>
