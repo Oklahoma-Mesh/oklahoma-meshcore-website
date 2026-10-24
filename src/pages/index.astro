@@ -90,7 +90,7 @@ const meetup = site.nextMeetup;
           <span class="num" aria-hidden="true">3</span>
           <h3>Say hello</h3>
           <p>Send a message on the Public channel, then come meet everyone on Discord. Questions are welcome; we were all new once.</p>
-          <a href={site.links.discord}>Join the Discord <span aria-hidden="true">→</span></a>
+          <a href={site.links.discord} target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         </li>
       </ol>
     </div>
@@ -110,13 +110,17 @@ const meetup = site.nextMeetup;
             <h2>{meetup.name}</h2>
             <p class="when">{meetup.when}<br />{meetup.where}</p>
             <p>Bring a radio or just bring questions.</p>
-            <a href={meetup.url ?? site.links.discord}>Details <span aria-hidden="true">→</span></a>
+            {meetup.url ? (
+              <a href={meetup.url}>Details <span aria-hidden="true">→</span></a>
+            ) : (
+              <a href={site.links.discord} target="_blank" rel="noopener">Details <span aria-hidden="true">→</span><span class="visually-hidden"> (opens Discord in a new tab)</span></a>
+            )}
           </>
         ) : (
           <>
             <h2>Come meet the mesh</h2>
             <p>We get together in person to build antennas, test coverage and help newcomers set up. Bring a radio or just bring questions.</p>
-            <a href={site.links.discord}>Meetups are announced on Discord <span aria-hidden="true">→</span></a>
+            <a href={site.links.discord} target="_blank" rel="noopener">Meetups are announced on Discord <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           </>
         )
       }

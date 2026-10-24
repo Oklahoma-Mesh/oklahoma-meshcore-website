@@ -1,18 +1,17 @@
 ---
+// Main navigation. Wide screens: each section opens a menu on click (not hover), its landing page first.
+// Narrow screens: one Menu button, sections expand in place. Without JavaScript the section names are plain links
+// to the landing pages and nothing is hidden. Built from src/lib/nav.ts, like the footer.
 import { site, wikiHref } from '../site.config';
+import { getNav } from '../lib/nav';
 import ThemeToggle from './ThemeToggle.astro';
 
 const current = Astro.url.pathname;
-const nav = [
-  { href: '/learn/', label: 'Learn' },
-  { href: '/join/', label: 'Join' },
-  { href: '/network/', label: 'Network' },
-  { href: '/get-involved/', label: 'Get involved' },
-  { href: wikiHref, label: 'Wiki' },
-];
+const nav = await getNav();
+const here = (href: string) => (href === current ? 'page' : undefined);
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="wrap bar">
     <a class="brand" href="/">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -25,27 +24,122 @@ const nav = [
       </svg>
       <span>{site.name}</span>
     </a>
-    <nav aria-label="Main">
-      <ul>
+    <button type="button" class="menu-toggle js-only" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      Menu
+    </button>
+    <nav aria-label="Main" id="site-menu" class="menu" data-menu>
+      <ul class="sections">
         {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>
-                {item.label}
+          nav.map((s) => (
+            <li class="section" data-section>
+              <a class="top no-js-only" href={s.href} aria-current={current.startsWith(s.href) ? 'page' : undefined}>
+                {s.title}
               </a>
+              <button
+                type="button"
+                class:list={['top', 'js-only', { current: current.startsWith(s.href) }]}
+                aria-expanded="false"
+                aria-controls={`menu-${s.id}`}
+              >
+                {s.title}
+                <svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.5 4.5 6 8l3.5-3.5"></path>
+                </svg>
+              </button>
+              <ul class="sub" id={`menu-${s.id}`} hidden>
+                <li>
+                  <a href={s.href} aria-current={here(s.href)}>
+                    {s.title} overview
+                  </a>
+                </li>
+                {s.items.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={here(item.href)}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))
         }
+        <li class="section">
+          <a class="top" href={wikiHref} aria-current={current.startsWith('/wiki') ? 'page' : undefined}>Wiki</a>
+        </li>
       </ul>
-      <ThemeToggle />
-      <a class="button pill" href={site.links.discord}>Join the Discord</a>
+      <div class="actions">
+        <ThemeToggle />
+        <a class="button pill" href={site.links.discord} target="_blank" rel="noopener">Join the Discord<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
     </nav>
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = header?.querySelector<HTMLElement>('[data-menu]');
+  const wide = window.matchMedia('(min-width: 68rem)');
+
+  if (header && toggle && menu) {
+    const buttons = [...header.querySelectorAll<HTMLButtonElement>('[data-section] > button')];
+    const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls') ?? '');
+    const setOpen = (b: HTMLButtonElement, open: boolean) => {
+      b.setAttribute('aria-expanded', String(open));
+      panel(b)?.toggleAttribute('hidden', !open);
+    };
+    const closeSections = (except?: HTMLButtonElement) => buttons.forEach((b) => b !== except && setOpen(b, false));
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('open', open);
+      if (!open) closeSections();
+    };
+
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+    // A link to a spot on the same page (Network › Coverage) doesn't reload it, so close the menus by hand.
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) setMenu(false);
+    });
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        const open = b.getAttribute('aria-expanded') !== 'true';
+        closeSections(b);
+        setOpen(b, open);
+      });
+      // Wide screens: tabbing out of a section's menu closes it.
+      b.parentElement?.addEventListener('focusout', (e) => {
+        if (wide.matches && !b.parentElement?.contains(e.relatedTarget as Node | null)) setOpen(b, false);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const open = buttons.find((b) => b.getAttribute('aria-expanded') === 'true');
+      if (open) {
+        setOpen(open, false);
+        open.focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target as Node)) wide.matches ? closeSections() : setMenu(false);
+    });
+    wide.addEventListener('change', () => setMenu(false));
+  }
+</script>
+
 <style>
   .site-header {
+    position: relative;
+    z-index: 20;
     border-bottom: 1px solid var(--line);
+    background: var(--bg);
   }
   .bar {
     display: flex;
@@ -76,31 +170,147 @@ const nav = [
   .brand .hub {
     fill: var(--accent);
   }
-  nav {
+
+  /* Without JavaScript: plain links, no menus. */
+  :global(html:not(.js)) .js-only {
+    display: none;
+  }
+  :global(html.js) .no-js-only {
+    display: none;
+  }
+
+  .menu {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 1.25rem;
   }
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  ul a {
-    display: inline-block;
-    padding-block: 0.5rem;
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .section {
+    position: relative;
+  }
+  .top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--ink);
+    font: inherit;
     font-weight: 600;
     text-decoration: none;
+    cursor: pointer;
   }
-  ul a[aria-current='page'] {
+  .top[aria-current='page'],
+  .top.current {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.4em;
     text-decoration-thickness: 2px;
+  }
+  .chevron {
+    transition: transform 0.15s;
+  }
+  [aria-expanded='true'] > .chevron {
+    transform: rotate(180deg);
+  }
+  .sub {
+    position: absolute;
+    top: 100%;
+    left: -1rem;
+    min-width: 15rem;
+    padding: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px -24px var(--shadow);
+  }
+  .sub[hidden] {
+    display: none;
+  }
+  .sub a {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sub a:hover {
+    background: var(--section);
+  }
+  .sub a[aria-current='page'] {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .sub li:first-child a {
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Narrow screens with JavaScript: one Menu button; the sections stack and expand in place. */
+  @media (max-width: 67.99rem) {
+    :global(html.js) .menu-toggle {
+      display: inline-flex;
+    }
+    :global(html.js) .menu {
+      display: none;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+    :global(html.js) .menu.open {
+      display: flex;
+    }
+    :global(html.js) .sections {
+      flex-direction: column;
+      gap: 0;
+    }
+    :global(html.js) .section {
+      border-bottom: 1px solid var(--line);
+    }
+    :global(html.js) .top {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .sub {
+      position: static;
+      min-width: 0;
+      margin: 0 0 0.5rem;
+      padding: 0 0 0 0.5rem;
+      border: 0;
+      box-shadow: none;
+      background: none;
+    }
   }
 </style>

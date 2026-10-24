@@ -1,0 +1,76 @@
+---
+// Bottom of a content page: previous and next page in reading order (src/lib/nav.ts), across sections, so the
+// last Learn page leads into Join.
+import { getReadingOrder } from '../lib/nav';
+
+const order = await getReadingOrder();
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const i = order.findIndex((p) => p.href === path);
+const prev = i > 0 ? order[i - 1] : undefined;
+const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
+---
+
+{
+  (prev || next) && (
+    <nav class="pager" aria-label="Previous and next page">
+      {prev ? (
+        <a class="prev" href={prev.href} rel="prev">
+          <span class="dir">← Previous · {prev.section}</span>
+          <span class="title">{prev.label}</span>
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {next && (
+        <a class="next" href={next.href} rel="next">
+          <span class="dir">Next · {next.section} →</span>
+          <span class="title">{next.label}</span>
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: var(--prose);
+    margin: 3.5rem 0 0;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  a:hover {
+    border-color: var(--link);
+  }
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .dir {
+    color: var(--subtle);
+    font-size: 0.875rem;
+  }
+  .title {
+    font-weight: 700;
+  }
+  @media (max-width: 36rem) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .next {
+      grid-column: 1;
+    }
+    .pager > span:empty {
+      display: none;
+    }
+  }
+</style>

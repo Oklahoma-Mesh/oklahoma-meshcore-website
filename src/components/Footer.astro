@@ -1,38 +1,43 @@
 ---
+// Footer sitemap: every section and every page, from src/lib/nav.ts (the same list as the header).
 import { site, wikiHref } from '../site.config';
+import { getNav } from '../lib/nav';
+
+const nav = await getNav();
 ---
 
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>
+    <div class="about">
       <p class="name">{site.name}</p>
       <p>Community-run. Not affiliated with the MeshCore project.</p>
     </div>
-    <nav aria-label="Learn">
-      <p class="head">Learn</p>
-      <ul>
-        <li><a href="/learn/what-is-meshcore/">What is MeshCore</a></li>
-        <li><a href="/learn/why-meshcore/">Why MeshCore?</a></li>
-        <li><a href="/learn/faq/">FAQ</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Network">
-      <p class="head">Network</p>
-      <ul>
-        <li><a href="/network/#live">Live map</a></li>
-        <li><a href="/network/#coverage">Coverage</a></li>
-        <li><a href="/network/#infrastructure">Infrastructure</a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Community">
-      <p class="head">Community</p>
-      <ul>
-        <li><a href={site.links.discord}>Discord</a></li>
-        <li><a href={wikiHref}>Wiki</a></li>
-        <li><a href="/about/">About</a></li>
-        {site.links.github && <li><a href={site.links.github}>Source code</a></li>}
-        {site.links.email && <li><a href={`mailto:${site.links.email}`}>Email</a></li>}
-      </ul>
+    <nav class="sitemap" aria-label="Site map">
+      {
+        nav.map((s) => (
+          <div>
+            <p class="head">
+              <a href={s.href}>{s.title}</a>
+            </p>
+            <ul>
+              {s.items.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div>
+        <p class="head">Community</p>
+        <ul>
+          <li><a href={site.links.discord} target="_blank" rel="noopener">Discord<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href={wikiHref}>Wiki</a></li>
+          {site.links.github && <li><a href={site.links.github}>Source code</a></li>}
+          {site.links.email && <li><a href={`mailto:${site.links.email}`}>Email</a></li>}
+        </ul>
+      </div>
     </nav>
   </div>
 </footer>
@@ -46,9 +51,19 @@ import { site, wikiHref } from '../site.config';
   }
   .cols {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 2rem;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 2rem 3rem;
     padding-block: 3.5rem 2.5rem;
+  }
+  .sitemap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 2rem 1.5rem;
+  }
+  @media (max-width: 48rem) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .name {
     font-family: var(--font-display);
@@ -77,5 +92,13 @@ import { site, wikiHref } from '../site.config';
   }
   a:hover {
     color: #ffffff;
+  }
+  .head a {
+    padding-block: 0;
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .head a:hover {
+    text-decoration: underline;
   }
 </style>

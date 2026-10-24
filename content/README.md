@@ -5,7 +5,9 @@ These are the website's pages as plain Markdown. They are written to drop into t
 ## Conventions
 
 - **Frontmatter:** every page has `title`, `description` (one sentence, used for search and link previews), `section`
-  and `order`. `draft: true` stays until a human has reviewed the page.
+  and `order`. `draft: true` stays until a human has reviewed the page. Optional `navTitle` is a shorter label for
+  the menus and footer when the title is long (`FAQ` for "Frequently asked questions"). A new page appears in the
+  menus, the footer and the previous/next links by itself, placed by its `section` and `order`.
 - **The network name:** never typed out. Write `%NETWORK_NAME%`, and the build swaps in the name from the site's
   settings file. Use `%DISCORD_URL%`, `%CORESCOPE_URL%` and `%WIKI_URL%` the same way.
 - **Placeholders:** anything only the community can fill in is marked `[TODO: …]`. Find them all with
