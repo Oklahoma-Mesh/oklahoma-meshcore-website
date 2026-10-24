@@ -1,22 +1,27 @@
 ---
-import { site } from '../site.config';
-import { sections } from '../lib/sections';
+import { site, wikiHref } from '../site.config';
 import ThemeToggle from './ThemeToggle.astro';
 
 const current = Astro.url.pathname;
 const nav = [
-  ...sections.filter((s) => s.id !== 'about').map((s) => ({ href: `/${s.id}/`, label: s.title })),
+  { href: '/learn/', label: 'Learn' },
+  { href: '/join/', label: 'Join' },
   { href: '/network/', label: 'Network' },
-  { href: '/about/', label: 'About' },
+  { href: '/get-involved/', label: 'Get involved' },
+  { href: wikiHref, label: 'Wiki' },
 ];
 ---
 
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
         <path d="M5 7 L12 13 L19 5 M12 13 L6 19 M12 13 L18 19 M5 7 L6 19 M19 5 L18 19"></path>
-        <circle cx="12" cy="13" r="2.4" fill="currentColor"></circle>
+        <circle cx="5" cy="7" r="2" class="node"></circle>
+        <circle cx="19" cy="5" r="2" class="node"></circle>
+        <circle cx="12" cy="13" r="2.4" class="hub"></circle>
+        <circle cx="6" cy="19" r="2" class="node"></circle>
+        <circle cx="18" cy="19" r="2" class="node"></circle>
       </svg>
       <span>{site.name}</span>
     </a>
@@ -33,7 +38,7 @@ const nav = [
         }
       </ul>
       <ThemeToggle />
-      <a class="button" href={site.links.discord}>Discord</a>
+      <a class="button pill" href={site.links.discord}>Join the Discord</a>
     </nav>
   </div>
 </header>
@@ -47,8 +52,8 @@ const nav = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-block: 0.875rem;
+    gap: 1rem;
+    padding-block: 1rem;
   }
   .brand {
     display: flex;
@@ -56,22 +61,31 @@ const nav = [
     gap: 0.6rem;
     color: var(--ink);
     text-decoration: none;
+    font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.25rem;
+    font-stretch: 115%;
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
   }
   .brand svg {
-    color: var(--accent);
+    stroke: var(--accent);
+  }
+  .brand .node {
+    fill: var(--bg);
+  }
+  .brand .hub {
+    fill: var(--accent);
   }
   nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1rem;
+    gap: 0.4rem 1.25rem;
   }
   ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    gap: 0.25rem 1.5rem;
     margin: 0;
     padding: 0;
     list-style: none;

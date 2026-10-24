@@ -1,0 +1,184 @@
+---
+// Statewide map: Oklahoma's outline, repeater positions and the regions from src/data/regions.
+// Dots: rendered from the snapshot in src/data/repeaters.json (`npm run update-map`), then redrawn in the
+// browser from /data/repeaters.json, which the pod's companion container refreshes every 12 hours. If that
+// file is missing or fails to load, the built-in snapshot stays.
+// Active regions are labelled at their cluster; forming regions get a dashed ring. Region status is set
+// by hand in each region file: CoreScope only sees what its observers hear, so "no dots" doesn't mean
+// "no repeaters".
+import { getCollection } from 'astro:content';
+import repeaters from '../data/repeaters.json';
+import { project, stateOutline as outline } from '../lib/map';
+
+const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
+const regions = (await getCollection('regions')).map((r) => {
+  const c = project(r.data.center.lon, r.data.center.lat);
+  const [dx, dy] = r.data.labelOffset;
+  return { name: r.data.name, forming: r.data.status === 'forming', ...c, lx: c.x + dx, ly: c.y + dy };
+});
+const forming = regions.filter((r) => r.forming).map((r) => r.name);
+const active = regions.filter((r) => !r.forming).map((r) => r.name);
+// The browser script rebuilds this label with the live count, so it's split around the number.
+const labelTail =
+  (active.length ? `, clustered around ${active.join(' and ')}` : '') +
+  (forming.length ? `. Forming: ${forming.join(', ')}.` : '.');
+const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.length === 1 ? '' : 's'}${labelTail}`;
+---
+
+<figure class="map" data-repeater-map data-label-tail={labelTail}>
+  <svg viewBox="-10 -10 710 350" role="img" aria-label={label}>
+    <path class="state" d={outline}></path>
+    <g class="dots" data-dots>
+      {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="3.4"></circle>)}
+    </g>
+    {
+      regions
+        .filter((r) => r.forming)
+        .map((r) => (
+          <g class="forming">
+            <circle cx={r.x} cy={r.y} r="16" class="ring"></circle>
+            <circle cx={r.x} cy={r.y} r="4"></circle>
+          </g>
+        ))
+    }
+    {
+      regions.map((r) => (
+        <text x={r.lx} y={r.ly} text-anchor={r.lx === r.x ? 'middle' : 'start'} class="label">
+          {r.name}
+        </text>
+      ))
+    }
+    <text x="120" y="160" text-anchor="middle" class="note">Your town next?</text>
+  </svg>
+  <figcaption>
+    <span><span class="key dot"></span>Repeater seen by CoreScope</span>
+    <span><span class="key ring"></span>Region forming</span>
+    <span class="updated">Positions rounded to about 1 km · updated <span data-updated>{repeaters.updated}</span></span>
+  </figcaption>
+</figure>
+
+<script>
+  import { project, type RepeaterSnapshot } from '../lib/map';
+
+  const SVG = 'http://www.w3.org/2000/svg';
+
+  async function redraw(map: HTMLElement) {
+    try {
+      const res = await fetch('/data/repeaters.json', { headers: { accept: 'application/json' } });
+      if (!res.ok) return;
+      const data: RepeaterSnapshot = await res.json();
+      if (!Array.isArray(data.points) || data.points.length === 0) return;
+
+      const group = map.querySelector('[data-dots]');
+      if (!group) return;
+      group.replaceChildren(
+        ...data.points.map(([lon, lat]) => {
+          const { x, y } = project(lon, lat);
+          const dot = document.createElementNS(SVG, 'circle');
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.setAttribute('r', '3.4');
+          return dot;
+        }),
+      );
+      map.querySelector('svg')?.setAttribute(
+        'aria-label',
+        `Map of Oklahoma showing ${data.points.length} repeater location${data.points.length === 1 ? '' : 's'}${map.dataset.labelTail ?? ''}`,
+      );
+      const updated = map.querySelector('[data-updated]');
+      if (updated && data.updated) updated.textContent = data.updated;
+    } catch {
+      // Keep the snapshot that was built into the page.
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-repeater-map]').forEach(redraw);
+</script>
+
+<style>
+  .map {
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px -30px var(--shadow);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .state {
+    fill: var(--map-fill);
+    stroke: var(--map-stroke);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .dots {
+    fill: var(--accent);
+    fill-opacity: 0.9;
+  }
+  .forming {
+    fill: var(--link);
+  }
+  .forming .ring {
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+  .label {
+    fill: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 20px;
+  }
+  .note {
+    fill: var(--map-note);
+    font-family: var(--font-body);
+    font-size: 15px;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--subtle);
+  }
+  figcaption > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .key.dot {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+  }
+  .key.ring {
+    border: 2px dashed var(--link);
+  }
+  .updated {
+    flex-basis: 100%;
+  }
+  /* The SVG scales down to roughly 0.4x on a phone; enlarge its text so labels stay about 13px on screen. */
+  @media (max-width: 640px) {
+    .map {
+      padding: 1rem 0.75rem 0.9rem;
+    }
+    .label {
+      font-size: 32px;
+    }
+    .note {
+      font-size: 26px;
+    }
+  }
+</style>

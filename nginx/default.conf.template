@@ -38,6 +38,12 @@ server {
         add_header X-Content-Type-Options nosniff always;
     }
 
+    # Repeater positions for the homepage map, refreshed every 12 hours by the pod's companion container.
+    location /data/ {
+        add_header Cache-Control "public, max-age=3600" always;
+        add_header X-Content-Type-Options nosniff always;
+    }
+
     # Fingerprinted build assets never change.
     location /_astro/ {
         add_header Cache-Control "public, max-age=31536000, immutable" always;

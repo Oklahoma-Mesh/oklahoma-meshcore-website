@@ -1,24 +1,38 @@
-/* Bones theme: deliberately plain. The chosen visual direction (A–D) replaces the token
-   values below; components only ever use the variables, never raw colours. */
+/* Style A, "Red Earth": Oklahoma sky blue and red-dirt colours, Archivo for display, Public Sans for text.
+   Components only use these variables, never raw colours; every text pair passes WCAG AA in both themes. */
 
 :root {
   --bg: #ffffff;
-  --surface: #f5f4f1;
   --ink: #1a1d21;
-  --muted: #474d55;
-  --line: #dcd8d0;
+  --muted: #3a4048;
+  --subtle: #4a4f57;
+  --line: #e6ded3;
+  --section: #f4eee6;
+  --card: #ffffff;
   --accent: #a63d27;
-  --accent-ink: #ffffff;
+  --accent-bg: #a63d27;
   --link: #1f5fa8;
   --link-hover: #16467d;
+  --primary-bg: #1f5fa8;
+  --sky: #eaf2fb;
+  --settings: #eaf2fb;
+  --map-fill: #f4eee6;
+  --map-stroke: #c9b9a6;
+  --map-note: #6b5f52;
+  --band: #1a1d21;
+  --host: #1f5fa8;
+  --outline-bg: #ffffff;
+  --shadow: rgba(26, 29, 33, 0.35);
   --focus: #1f5fa8;
+  --track: #c9ced6;
   --notice: #fff4d6;
   --notice-ink: #4a3b00;
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Menlo, monospace;
-  --radius: 10px;
-  --page: 72rem;
+  --radius: 16px;
+  --page: 75rem;
   --prose: 44rem;
   color-scheme: light;
 }
@@ -27,15 +41,28 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #14171b;
-    --surface: #1e2228;
     --ink: #ece7e0;
     --muted: #b9bfc7;
+    --subtle: #a3aab3;
     --line: #2e343c;
+    --section: #1c2026;
+    --card: #232830;
     --accent: #f08a6c;
-    --accent-ink: #14171b;
+    --accent-bg: #c24e33;
     --link: #8ab8f0;
     --link-hover: #b5d2f6;
+    --primary-bg: #2d6fbf;
+    --sky: #1a2330;
+    --settings: #1e2a3a;
+    --map-fill: #262b32;
+    --map-stroke: #4a515b;
+    --map-note: #9aa1aa;
+    --band: #0d0f12;
+    --host: #234e80;
+    --outline-bg: transparent;
+    --shadow: rgba(0, 0, 0, 0.6);
     --focus: #8ab8f0;
+    --track: #2d6fbf;
     --notice: #3a3014;
     --notice-ink: #f5e3a8;
     color-scheme: dark;
@@ -43,15 +70,28 @@
 }
 :root[data-theme='dark'] {
   --bg: #14171b;
-  --surface: #1e2228;
   --ink: #ece7e0;
   --muted: #b9bfc7;
+  --subtle: #a3aab3;
   --line: #2e343c;
+  --section: #1c2026;
+  --card: #232830;
   --accent: #f08a6c;
-  --accent-ink: #14171b;
+  --accent-bg: #c24e33;
   --link: #8ab8f0;
   --link-hover: #b5d2f6;
+  --primary-bg: #2d6fbf;
+  --sky: #1a2330;
+  --settings: #1e2a3a;
+  --map-fill: #262b32;
+  --map-stroke: #4a515b;
+  --map-note: #9aa1aa;
+  --band: #0d0f12;
+  --host: #234e80;
+  --outline-bg: transparent;
+  --shadow: rgba(0, 0, 0, 0.6);
   --focus: #8ab8f0;
+  --track: #2d6fbf;
   --notice: #3a3014;
   --notice-ink: #f5e3a8;
   color-scheme: dark;
@@ -69,7 +109,16 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
 }
 
 a {
@@ -86,7 +135,7 @@ a:hover {
 .wrap {
   max-width: var(--page);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.5rem;
 }
 
 .skip-link {
@@ -97,7 +146,7 @@ a:hover {
   background: var(--ink);
   color: var(--bg);
   padding: 0.6rem 1rem;
-  border-radius: var(--radius);
+  border-radius: 8px;
   font-weight: 700;
 }
 .skip-link:focus {
@@ -114,6 +163,7 @@ a:hover {
 }
 
 .notice {
+  margin: 0;
   background: var(--notice);
   color: var(--notice-ink);
   padding: 0.5rem 1rem;
@@ -121,26 +171,47 @@ a:hover {
   text-align: center;
 }
 
+.kicker {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0.6rem 1.1rem;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-ink);
+  padding: 0.75rem 1.5rem;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  color: #ffffff;
   font-weight: 700;
   text-decoration: none;
 }
 .button:hover {
-  color: var(--accent-ink);
+  color: #ffffff;
   filter: brightness(1.08);
 }
 .button.secondary {
-  background: transparent;
+  background: var(--outline-bg);
   color: var(--ink);
   border: 2px solid var(--ink);
+  padding: 0.65rem 1.4rem;
+}
+.button.pill {
+  border-radius: 999px;
+  background: var(--primary-bg);
+  padding: 0.55rem 1.1rem;
+}
+
+.section-title {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.6vw, 3rem);
 }
 
 /* Markdown pages */
@@ -148,15 +219,18 @@ a:hover {
   max-width: var(--prose);
 }
 .prose h1 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.1;
+  font-weight: 900;
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem);
   margin: 2.5rem 0 1rem;
 }
 .prose h2 {
+  font-weight: 800;
+  font-size: 1.75rem;
   margin-top: 2.25rem;
-  line-height: 1.2;
 }
 .prose h3 {
+  font-weight: 800;
+  font-size: 1.3rem;
   margin-top: 1.75rem;
 }
 .prose table {
@@ -173,12 +247,12 @@ a:hover {
   vertical-align: top;
 }
 .prose th {
-  background: var(--surface);
+  background: var(--section);
 }
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-  background: var(--surface);
+  background: var(--section);
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
