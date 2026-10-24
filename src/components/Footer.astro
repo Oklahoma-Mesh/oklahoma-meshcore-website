@@ -32,7 +32,7 @@ const nav = await getNav();
       <div>
         <p class="head">Community</p>
         <ul>
-          <li><a href={site.links.discord}>Discord</a></li>
+          <li><a href={site.links.discord} target="_blank" rel="noopener">Discord<span class="visually-hidden"> (opens in a new tab)</span></a></li>
           <li><a href={wikiHref}>Wiki</a></li>
           {site.links.github && <li><a href={site.links.github}>Source code</a></li>}
           {site.links.email && <li><a href={`mailto:${site.links.email}`}>Email</a></li>}
