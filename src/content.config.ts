@@ -13,6 +13,8 @@ const pages = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    /** Shorter label for menus and the footer, when the title is long. */
+    navTitle: z.string().optional(),
     description: z.string(),
     section: z.enum(sectionIds),
     order: z.number(),

@@ -1,5 +1,6 @@
 ---
 title: Our settings and channels
+navTitle: Settings and channels
 description: The radio settings, channels and naming conventions everyone on %NETWORK_NAME% uses.
 section: join
 order: 3

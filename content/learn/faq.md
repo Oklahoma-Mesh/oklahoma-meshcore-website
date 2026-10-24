@@ -1,5 +1,6 @@
 ---
 title: Frequently asked questions
+navTitle: FAQ
 description: Cost, licences, privacy, range and the legal questions people ask before joining %NETWORK_NAME%.
 section: learn
 order: 4

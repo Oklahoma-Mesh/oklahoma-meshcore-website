@@ -1,5 +1,6 @@
 ---
 title: Recommended hardware
+navTitle: Hardware
 description: Which radios to buy to get on %NETWORK_NAME%, and the common mistakes to avoid.
 section: join
 order: 1

@@ -34,7 +34,9 @@ const { umamiScript, websiteId } = site.analytics;
     <meta property="og:type" content="website" />
     {site.staging && <meta name="robots" content="noindex, nofollow" />}
     <!-- Apply a saved theme choice before first paint, so there's no flash of the wrong theme. -->
+    <!-- Also marks that JavaScript runs, so the header can swap its plain links for menus (see Header.astro). -->
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         const saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
