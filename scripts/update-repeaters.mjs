@@ -10,7 +10,7 @@
 import { rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const base = process.env.CORESCOPE_URL ?? 'https://corescope.tulsa-mesh.com';
+const base = process.env.CORESCOPE_URL ?? 'https://corescope.oklahomamesh.org';
 const outFile = process.env.OUT_FILE ?? fileURLToPath(new URL('../src/data/repeaters.json', import.meta.url));
 const refreshHours = Number(process.env.REFRESH_HOURS ?? 0);
 const bounds = { west: -103.05, east: -94.4, south: 33.6, north: 37.05 }; // Oklahoma, plus a little margin

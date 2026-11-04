@@ -1,4 +1,4 @@
-// Everything that changes when the network gets its name or moves domain lives here.
+// Everything that changes if the network's name or domain changes lives here.
 // Pages and components read from this file; nothing else should type the name or a URL.
 
 /** Which build this is. CI sets SITE_ENV=prod for the main branch and dev for everything else. */
@@ -8,13 +8,13 @@ const env: 'dev' | 'prod' = process.env.SITE_ENV === 'prod' ? 'prod' : 'dev';
 const launched = false;
 
 const urls = {
-  prod: 'https://oklahoma.tulsa-mesh.com',
-  dev: 'https://dev-oklahoma.tulsa-mesh.com',
+  prod: 'https://oklahomamesh.org',
+  dev: 'https://dev.oklahomamesh.org',
 };
 
 export const site = {
-  /** Placeholder until the community picks a name. */
-  name: 'Network Name',
+  /** Chosen by community vote, 2026-11. */
+  name: 'Oklahoma Mesh',
   tagline: 'A community MeshCore network for Oklahoma',
   description:
     'A volunteer-built, off-grid text-messaging network across Oklahoma, using MeshCore radios.',
@@ -28,7 +28,7 @@ export const site = {
 
   links: {
     discord: 'https://discord.com/invite/NxNzcfeES',
-    coreScope: 'https://corescope.tulsa-mesh.com',
+    coreScope: 'https://corescope.oklahomamesh.org',
     /** Empty until the wiki exists; pages then link to /wiki/ (a "coming soon" page). */
     wiki: '',
     github: '',

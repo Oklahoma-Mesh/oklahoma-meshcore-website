@@ -1,5 +1,5 @@
 # CI for the website image (same flow as budget / pbs-client / seerrDecider).
-# Branches: work merges into `dev` (-> dev-oklahoma.tulsa-mesh.com); `dev` merges into `main` (-> prod).
+# Branches: work merges into `dev` (-> dev.oklahomamesh.org); `dev` merges into `main` (-> oklahomamesh.org).
 #  - Pull requests: type-check and build only, nothing pushed. A PR into main must come from dev.
 #  - Push to dev:  build with SITE_ENV=dev,  push git.witgaming.net/tyler/oklahoma-meshcore-website:dev-<sha7>-<UTC ts>
 #  - Push to main: build with SITE_ENV=prod, push ...:main-<sha7>-<UTC ts>
