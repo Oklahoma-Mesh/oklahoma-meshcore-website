@@ -27,7 +27,7 @@ export const site = {
   staging: env === 'dev' || !launched,
 
   links: {
-    discord: 'https://discord.com/invite/NxNzcfeES',
+    discord: 'https://discord.com/invite/UKDBJyf4kj',
     coreScope: 'https://corescope.oklahomamesh.org',
     /** Empty until the wiki exists; pages then link to /wiki/ (a "coming soon" page). */
     wiki: '',
