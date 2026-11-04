@@ -1,0 +1,42 @@
+---
+// Landing page for people arriving from the old Tulsa Mesh addresses (Caddy sends them here). Not in the menus,
+// the footer or search engines: it only exists for those visitors. If they came from a CoreScope view, the
+// script below keeps it: browsers carry the #/... part of the old address through the redirect.
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+const coreScopeHost = new URL(site.links.coreScope).host;
+---
+
+<Base title="We've moved" description={`Tulsa Mesh is now part of ${site.name}.`} noindex>
+  <div class="prose">
+    <h1>We've moved</h1>
+    <p>
+      Tulsa Mesh is now part of <strong>{site.name}</strong>, a statewide MeshCore network. Same people, same radios
+      and settings, just a bigger map.
+    </p>
+    <p>
+      CoreScope, the live map of nodes and messages you were looking for, now lives at <a href={site.links.coreScope}>{coreScopeHost}</a>.
+      Please update your bookmarks.
+    </p>
+    <p class="actions">
+      <a class="button" href={site.links.coreScope} data-corescope-link>Open CoreScope <span aria-hidden="true">→</span></a>
+      <a class="button secondary" href="/">About {site.name}</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  // Coming from e.g. corescope-old/#/nodes? Send the button to the same view on the new CoreScope.
+  const link = document.querySelector<HTMLAnchorElement>('[data-corescope-link]');
+  if (link && location.hash.startsWith('#/')) link.href = new URL(location.hash, link.href).href;
+</script>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>
