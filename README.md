@@ -1,9 +1,9 @@
-# Oklahoma MeshCore network website
+# Oklahoma Mesh website
 
-The public website for Oklahoma's community MeshCore network. The network is still choosing its name, so the site
-uses the placeholder "Network Name" for now. It's an [Astro](https://astro.build) static site served by nginx.
+The public website for Oklahoma Mesh, Oklahoma's community MeshCore network. It's an [Astro](https://astro.build)
+static site served by nginx.
 
-Preview: https://oklahoma.tulsa-mesh.com · Plan and decisions: [PLAN.md](PLAN.md)
+Site: https://oklahomamesh.org · Plan and decisions: [PLAN.md](PLAN.md)
 
 ## Working on it
 
@@ -39,8 +39,8 @@ and includes draft pages.
 
 | Branch | Site | Notes |
 |---|---|---|
-| `dev` | https://dev-oklahoma.tulsa-mesh.com | Every change lands here first. Always shows the "development site" banner. |
-| `main` | https://oklahoma.tulsa-mesh.com | Production. Only takes merges from `dev`, after checking the dev site. |
+| `dev` | https://dev.oklahomamesh.org | Every change lands here first. Always shows the "development site" banner. |
+| `main` | https://oklahomamesh.org | Production. Only takes merges from `dev`, after checking the dev site. |
 
 So the flow is: open a pull request into `dev` → review and merge → check the dev site → open a pull request from
 `dev` into `main` → merge. CI fails any pull request into `main` that doesn't come from `dev`.
@@ -54,8 +54,8 @@ The build reads `SITE_ENV` (`dev` or `prod`, set by CI from the branch). Until `
    CI type-checks, builds the image, and pushes
    `git.witgaming.net/tyler/oklahoma-meshcore-website:<branch>-<sha>-<time>`.
 2. Flux image automation in the `kubes` repo picks up the newest tag for each branch and rolls it out
-   (`apps/tulsa-mesh/website.yaml`; reference copy in `deploy/kubes/website.yaml`).
-3. Caddy → Traefik → the `website` or `website-dev` Service. The Caddy blocks are in `deploy/caddy.txt`.
+   (`apps/tulsa-mesh/website.yaml` and `website-dev.yaml`; how it's set up: `docs/apps/tulsa-mesh.md`).
+3. Caddy → Traefik → the `website` or `website-dev` Service. The Caddy blocks are in kubes `apps/caddy/Caddyfile`.
 
 ## Contributing
 
