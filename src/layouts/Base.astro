@@ -11,9 +11,11 @@ interface Props {
   description?: string;
   /** Full-width page (the homepage): main content isn't wrapped in the page-width column. */
   wide?: boolean;
+  /** Keep search engines off this page even after launch (e.g. landing pages nothing links to). */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, wide = false } = Astro.props;
+const { title, description = site.description, wide = false, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, site.url);
 const { umamiScript, websiteId } = site.analytics;
@@ -32,7 +34,7 @@ const { umamiScript, websiteId } = site.analytics;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
-    {site.staging && <meta name="robots" content="noindex, nofollow" />}
+    {(site.staging || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <!-- Apply a saved theme choice before first paint, so there's no flash of the wrong theme. -->
     <!-- Also marks that JavaScript runs, so the header can swap its plain links for menus (see Header.astro). -->
     <script is:inline>
