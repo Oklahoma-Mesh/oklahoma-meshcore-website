@@ -14,7 +14,7 @@ const meetup = site.nextMeetup;
     <div class="wrap hero-grid">
       <div class="hero-text">
         <p class="kicker">A MeshCore network for Oklahoma</p>
-        <h1>Text across Oklahoma. No towers, no plan, no grid.</h1>
+        <h1>Text across Oklahoma. No cell towers, no plan, no grid.</h1>
         <p class="lede">
           {site.name} is a community-built network of small radios on rooftops, towers and hilltops. They pass
           messages to each other, hop by hop, so you can text without cell service or the internet.
@@ -35,7 +35,8 @@ const meetup = site.nextMeetup;
       <h2 id="learn-title" class="section-title">What is MeshCore?</h2>
       <p>
         MeshCore is free, open-source firmware for small LoRa radios. Put enough of them on high places and they form
-        a network that carries text messages a long way, using almost no power.
+        a network that carries text messages a long way, using almost no power. It is text only: no calls, photos or web
+        browsing.
       </p>
     </div>
     <ul class="features">
@@ -43,7 +44,7 @@ const meetup = site.nextMeetup;
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20 V10"></path><path d="M8.5 6.5 a5 5 0 0 1 7 0"></path><path d="M6 4 a8.5 8.5 0 0 1 12 0"></path><circle cx="12" cy="9.5" r="1.4"></circle><path d="M8 20 h8"></path>
         </svg>
-        <h3>Radios, not towers</h3>
+        <h3>Radios, not cell towers</h3>
         <p>Repeaters on rooftops and hills listen for messages and pass them along. Each one extends the network for everyone.</p>
       </li>
       <li>
@@ -77,13 +78,7 @@ const meetup = site.nextMeetup;
         <li>
           <span class="num" aria-hidden="true">2</span>
           <h3>Set it up</h3>
-          <p>Flash MeshCore as a Companion and choose the <b>USA/Canada (Recommended)</b> preset:</p>
-          <dl class="settings">
-            <div><dt>Frequency</dt><dd>910.525 MHz</dd></div>
-            <div><dt>Bandwidth</dt><dd>62.5 kHz</dd></div>
-            <div><dt>Spreading factor</dt><dd>7</dd></div>
-            <div><dt>Coding rate</dt><dd>5</dd></div>
-          </dl>
+          <p>Install the MeshCore firmware and choose the <b>USA/Canada (Recommended)</b> preset. The guide walks you through each step.</p>
           <a href="/join/setup/">Full setup guide <span aria-hidden="true">→</span></a>
         </li>
         <li>
@@ -119,8 +114,8 @@ const meetup = site.nextMeetup;
         ) : (
           <>
             <h2>Come meet the mesh</h2>
-            <p>We get together in person to build antennas, test coverage and help newcomers set up. Bring a radio or just bring questions.</p>
-            <a href={site.links.discord} target="_blank" rel="noopener">Meetups are announced on Discord <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+            <p>Meetups are planned and announced on Discord.</p>
+            <a href={site.links.discord} target="_blank" rel="noopener">Join the Discord <span aria-hidden="true">→</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           </>
         )
       }
@@ -249,24 +244,6 @@ const meetup = site.nextMeetup;
     line-height: 1;
     color: var(--accent);
   }
-  .settings {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin: 0;
-    padding: 0.9rem 1rem;
-    border-radius: 10px;
-    background: var(--settings);
-  }
-  .settings dt {
-    font-size: 0.8125rem;
-    color: var(--subtle);
-  }
-  .settings dd {
-    margin: 0;
-    font-weight: 700;
-  }
-
   .involved {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
