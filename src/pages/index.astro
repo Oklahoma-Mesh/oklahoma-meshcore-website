@@ -4,9 +4,35 @@
 import Base from '../layouts/Base.astro';
 import LiveStats from '../components/LiveStats.astro';
 import RepeaterMap from '../components/RepeaterMap.astro';
+import { Image } from 'astro:assets';
 import { site } from '../site.config';
+import mingo from '../assets/photos/Mingo.jpg';
+import tower from '../assets/photos/SSSTower.jpg';
+import rooftop from '../assets/photos/RegencyPark.jpeg';
 
 const meetup = site.nextMeetup;
+
+// Real installs. Captions name the kind of place and the area, not the exact site.
+const photos = [
+  {
+    src: mingo,
+    position: 'center',
+    alt: 'A small green repeater box with two short antennas, strapped to a street light pole above a highway.',
+    caption: 'On a city street light in south Tulsa',
+  },
+  {
+    src: tower,
+    position: 'top',
+    alt: 'A repeater and a tall white antenna on a mast at the railing of a water tower, high above a neighbourhood.',
+    caption: 'On top of a Tulsa water tower',
+  },
+  {
+    src: rooftop,
+    position: 'bottom',
+    alt: 'A small solar-powered repeater on a thin pole fixed to the chimney of a house.',
+    caption: "On a member's rooftop in Tulsa",
+  },
+];
 ---
 
 <Base wide>
@@ -63,6 +89,32 @@ const meetup = site.nextMeetup;
       </li>
     </ul>
     <a class="more" href="/learn/how-a-mesh-works/">How a mesh works, step by step <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="wrap block photos" aria-labelledby="photos-title">
+    <div class="intro">
+      <h2 id="photos-title" class="section-title">Already on the air</h2>
+      <p>Every repeater is put up by a volunteer. Most are about the size of a paperback.</p>
+    </div>
+    <ul class="gallery">
+      {
+        photos.map((photo) => (
+          <li>
+            <figure>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={800}
+                widths={[400, 800]}
+                sizes="(min-width: 60rem) 24rem, (min-width: 38rem) 45vw, 92vw"
+                style={`object-position: ${photo.position}`}
+              />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="join" aria-labelledby="join-title">
@@ -208,6 +260,35 @@ const meetup = site.nextMeetup;
   .more {
     align-self: flex-start;
     font-weight: 700;
+  }
+
+  .photos {
+    padding-top: 0;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery figure {
+    margin: 0;
+  }
+  .gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 6 / 7;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--section);
+  }
+  .gallery figcaption {
+    margin-top: 0.6rem;
+    font-weight: 600;
+    color: var(--muted);
   }
 
   .join {
