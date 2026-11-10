@@ -1,5 +1,5 @@
 name: Oklahoma City
 order: 2
-status: forming
+status: active
 center: { lat: 35.468, lon: -97.516 }
 meshMapperUrl: https://okc.meshmapper.net

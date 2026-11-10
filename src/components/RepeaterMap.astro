@@ -11,7 +11,7 @@ import repeaters from '../data/repeaters.json';
 import { project, stateOutline as outline } from '../lib/map';
 
 const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
-const regions = (await getCollection('regions')).map((r) => {
+const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order).map((r) => {
   const c = project(r.data.center.lon, r.data.center.lat);
   const [dx, dy] = r.data.labelOffset;
   return { name: r.data.name, forming: r.data.status === 'forming', ...c, lx: c.x + dx, ly: c.y + dy };
@@ -52,7 +52,7 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
   </svg>
   <figcaption>
     <span><span class="key dot"></span>Repeater seen by CoreScope</span>
-    <span><span class="key ring"></span>Region forming</span>
+    {forming.length > 0 && <span><span class="key ring"></span>Region forming</span>}
     <span class="updated">Positions rounded to about 1 km · updated <span data-updated>{repeaters.updated}</span></span>
   </figcaption>
 </figure>
