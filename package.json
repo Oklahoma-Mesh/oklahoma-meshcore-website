@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "update-map": "node scripts/update-repeaters.mjs"
+    "update-map": "node scripts/update-repeaters.mjs",
+    "make-og": "node scripts/make-og.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.4",
