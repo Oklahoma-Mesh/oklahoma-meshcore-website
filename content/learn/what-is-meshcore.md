@@ -14,8 +14,8 @@ internet service or the power grid.
 
 ## How it works, in one minute
 
-**Your radio.** Most people carry a pocket-sized radio called a *companion*. It pairs with the free MeshCore app on
-your phone over Bluetooth. You type a message in the app, the radio sends it over the air, and the phone's cell
+**Your radio.** Most people carry a pocket-sized radio called a *companion*. It pairs with the MeshCore app on your
+phone over Bluetooth. You type a message in the app, the radio sends it over the air, and the phone's cell
 connection is never used.
 
 **The repeaters.** On rooftops, towers and hilltops, members have installed *repeaters*: weatherproof radios, often
@@ -23,15 +23,17 @@ solar-powered, that listen for messages and pass them along. A message can hop f
 reaches the person you're writing to.
 
 **The radio waves.** The radios use **LoRa**, a long-range, low-power kind of radio. It sends small amounts of data a
-long way on very little power. That's why a repeater can run for days on a small solar panel and battery, and why
-the network suits text, not photos or calls.
+long way on very little power. That's why a repeater can run on a small solar panel, and keep going for days on its
+battery when there's no sun. It's also why the network suits text, not photos or calls.
+
+Want the longer version? [How a mesh works](/learn/how-a-mesh-works/) follows one message step by step.
 
 ## What you can do with it
 
 - **Send direct messages** to other people on the mesh.
 - **Talk in channels**: group chats. Everyone on the network shares the *Public* channel. Groups can make their own.
 - **Post to room servers**: shared message boards that hold posts for people who were offline.
-- **See who's around**: radios announce themselves, so your contact list fills up as the network hears you.
+- **See who's around**: radios announce themselves, so your contact list fills up as your radio hears them.
 
 ## Why people in Oklahoma care
 
@@ -39,7 +41,7 @@ the network suits text, not photos or calls.
   replace 911 or emergency services, but it can keep neighbours, families and volunteers talking.
 - **Gaps in coverage.** Lakes, back roads, rural land and big events where the cell network gets overloaded.
 - **It's ours.** No company runs it, and there's no bill. Every repeater is put up by someone in the community.
-- **It's fun.** Building antennas, finding the best high spot, seeing your message hop across the state. There's a
+- **It's fun.** Building antennas, finding the best high spot, seeing your message hop across the network. There's a
   lot to tinker with.
 
 ## What it isn't
