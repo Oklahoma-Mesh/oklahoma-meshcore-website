@@ -262,3 +262,75 @@ a:hover {
   border-inline-start: 4px solid var(--line);
   color: var(--muted);
 }
+
+/* Diagrams drawn inline in the Markdown pages (see content/learn/how-a-mesh-works.md). */
+.diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.diagram figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.diagram .ground {
+  stroke: var(--map-stroke);
+  stroke-width: 2;
+}
+.diagram .thing {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--card);
+}
+.diagram .thing .box {
+  fill: var(--link);
+  stroke: var(--link);
+}
+.diagram .bt {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 2 3;
+}
+.diagram .hop {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.diagram .hop-head {
+  fill: var(--accent);
+}
+.diagram .back {
+  stroke: var(--link);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.diagram .back-head {
+  fill: var(--link);
+}
+.diagram .step circle {
+  fill: var(--accent-bg);
+}
+.diagram .step text {
+  fill: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  text-anchor: middle;
+}
+.diagram .name text {
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  text-anchor: middle;
+}

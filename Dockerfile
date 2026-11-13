@@ -8,6 +8,9 @@ ENV ASTRO_TELEMETRY_DISABLED=1 \
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# Refresh the repeater snapshot (the map's fallback and the dots on the /og.png link-preview card). If
+# CoreScope can't be reached, the committed snapshot is used.
+RUN node scripts/update-repeaters.mjs || echo "CoreScope unreachable: building with the committed snapshot"
 RUN npx astro check && npm run build
 
 FROM nginxinc/nginx-unprivileged:1.30-alpine
