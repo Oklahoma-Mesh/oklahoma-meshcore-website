@@ -3,7 +3,8 @@
 // Dots: rendered from the snapshot in src/data/repeaters.json (`npm run update-map`), then redrawn in the
 // browser from /data/repeaters.json, which the pod's companion container refreshes every 12 hours. If that
 // file is missing or fails to load, the built-in snapshot stays.
-// Active regions are labelled at their cluster; forming regions get a dashed ring. Region status is set
+// Regions aren't labelled on the map (the dots speak for themselves, and labels collided with them on
+// phones); they are named in the map's text description. Forming regions get a dashed ring. Status is set
 // by hand in each region file: CoreScope only sees what its observers hear, so "no dots" doesn't mean
 // "no repeaters".
 import { getCollection } from 'astro:content';
@@ -13,8 +14,7 @@ import { project, stateOutline as outline } from '../lib/map';
 const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
 const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order).map((r) => {
   const c = project(r.data.center.lon, r.data.center.lat);
-  const [dx, dy] = r.data.labelOffset;
-  return { name: r.data.name, forming: r.data.status === 'forming', ...c, lx: c.x + dx, ly: c.y + dy };
+  return { name: r.data.name, forming: r.data.status === 'forming', ...c };
 });
 const forming = regions.filter((r) => r.forming).map((r) => r.name);
 const active = regions.filter((r) => !r.forming).map((r) => r.name);
@@ -40,13 +40,6 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
             <circle cx={r.x} cy={r.y} r="4"></circle>
           </g>
         ))
-    }
-    {
-      regions.map((r) => (
-        <text x={r.lx} y={r.ly} text-anchor={r.lx === r.x ? 'middle' : 'start'} class="label">
-          {r.name}
-        </text>
-      ))
     }
     <text x="120" y="160" text-anchor="middle" class="note">Your town next?</text>
   </svg>
@@ -128,12 +121,6 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
     stroke-width: 2;
     stroke-dasharray: 4 4;
   }
-  .label {
-    fill: var(--ink);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 20px;
-  }
   .note {
     fill: var(--map-note);
     font-family: var(--font-body);
@@ -169,13 +156,10 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
   .updated {
     flex-basis: 100%;
   }
-  /* The SVG scales down to roughly 0.4x on a phone; enlarge its text so labels stay about 13px on screen. */
+  /* The SVG scales down to roughly 0.4x on a phone; enlarge its text so the note stays readable. */
   @media (max-width: 640px) {
     .map {
       padding: 1rem 0.75rem 0.9rem;
-    }
-    .label {
-      font-size: 32px;
     }
     .note {
       font-size: 26px;

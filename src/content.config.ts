@@ -30,8 +30,6 @@ const regions = defineCollection({
     order: z.number(),
     status: z.enum(['active', 'forming']),
     center: z.object({ lat: z.number(), lon: z.number() }),
-    /** Where the map label sits relative to the centre, in map units. Default: centred below. */
-    labelOffset: z.tuple([z.number(), z.number()]).default([0, 40]),
     meshMapperUrl: z.url().optional(),
     meetup: z.string().optional(),
   }),

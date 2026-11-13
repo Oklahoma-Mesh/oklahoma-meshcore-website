@@ -2,5 +2,4 @@ name: Oklahoma City
 order: 2
 status: active
 center: { lat: 35.468, lon: -97.516 }
-labelOffset: [0, -16] # above the centre: the first repeaters are to the south
 meshMapperUrl: https://okc.meshmapper.net
