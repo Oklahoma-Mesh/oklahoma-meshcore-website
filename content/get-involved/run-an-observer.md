@@ -3,7 +3,6 @@ title: Run an observer
 description: An observer listens to the mesh and reports what it hears, which is what puts repeaters on the %NETWORK_NAME% live map. Here's how to set one up.
 section: get-involved
 order: 2
-draft: true
 ---
 
 An **observer** is a radio that listens to the mesh and reports what it hears over the internet. Those reports are
