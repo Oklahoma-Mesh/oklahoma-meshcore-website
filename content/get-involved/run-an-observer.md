@@ -15,8 +15,6 @@ If you have a spare radio, Wi-Fi and a few minutes, this is one of the most usef
 ## What you need
 
 - **A radio that has Wi-Fi.** Most of our observers are Heltec V3 boards, which are inexpensive and easy to find.
-  [TODO: the firmware limits boards without extra memory (PSRAM), such as the Heltec V3, to two brokers. Confirm
-  whether those boards use slot 3 as written below, or replace slot 2.]
 - **Wi-Fi where the radio will live**, and power. An observer needs the internet, so it usually sits at home, not on
   a hilltop.
 - **A computer or Android phone with Chrome or Edge** for the first setup. Safari can't do it.
@@ -30,9 +28,10 @@ Be sure you're comfortable with this before you start.
 - **Every packet it hears on the air**, along with how strongly it heard it. Direct messages stay encrypted. Messages
   on the *Public* channel can be read by anyone, on the air or on the map.
 - **Its own name and public key**, and your nearest airport code, which sorts observers by region.
-- [TODO: confirm whether the observer's position is published, and how to leave it out.]
+- **Its position, if you've set one.** If you don't want to share where the radio is, don't set a position on it.
 
-By default the firmware below also reports to public MeshCore analyzer sites, not only to ours.
+By default the firmware below also reports to the public MeshCore analyzer and map. That's worth keeping: it puts
+Oklahoma on the wider MeshCore map as well as ours.
 
 ## Set it up
 
@@ -65,6 +64,11 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
    reboot
    ```
 
+   The firmware has numbered slots, one per place it reports to. The number doesn't matter. Slots 1 and 2 come set
+   to the public MeshCore analyzers, so this uses slot 3 and leaves them alone. Some boards, the Heltec V3 among
+   them, can only report to two places at once. On those, use slot 2 (`mqtt2` in place of `mqtt3`) so the radio
+   still reports to one public analyzer as well as ours.
+
 There's no account or password. The radio proves who it is with its own MeshCore key.
 
 A freshly flashed radio can also be set up without a cable: it starts a Wi-Fi hotspot called `MeshCore-Setup-XXXX`,
@@ -73,21 +77,18 @@ with a setup page at `http://192.168.4.1`.
 ## Check that it worked
 
 Open [CoreScope](%CORESCOPE_URL%) and go to its **Observers** page. Your radio should be listed by name, with your
-airport code as its region and a status of **Online**. Observers check in about once a minute, so it shouldn't take
-long. [TODO: confirm how long a new observer takes to appear.]
+airport code as its region and a status of **Online**. A new observer shows up within about a minute.
 
 If it doesn't show up, ask on [Discord](%DISCORD_URL%). Someone has almost certainly hit the same snag.
 
 ## Good to know
 
-- **Decide whether it should repeat.** With the Repeater role, an observer passes messages along like any other
-  repeater. That helps if it sits somewhere high. Indoors and low down it mostly adds radio chatter, so most of our
-  observers are *listeners*: they report what they hear but don't repeat. To make yours a listener:
+- **Turn repeating off, unless it's mounted as a repeater.** With the Repeater role, an observer passes messages
+  along like any other repeater. That's right for a radio put up high on purpose. Indoors and low down it only adds
+  radio chatter, so an observer at home should be a *listener*: it reports what it hears but doesn't repeat.
 
   ```
   set repeat off
   ```
-
-  [TODO: confirm this is the advice we want to give, and the command.]
 - **Name it clearly.** Most members put "Observer" in the name. See our [naming guide](/join/settings/).
 - **It needs to stay on.** An observer only reports while it has power and Wi-Fi.

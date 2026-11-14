@@ -64,4 +64,6 @@ everything when firmware moves past v1.18.
   checked, so the `mqtt3.*` commands come from our own CoreScope instructions, not from that site.
 - Broker (login by MeshCore key, the "audience" check, topics by airport code and public key):
   https://github.com/michaelhart/meshcore-mqtt-broker
-- ⚠ Not yet sourced: whether an observer publishes its position; which boards can report to a third broker.
+- From our own observers (Tyler, 2026-11-14): an observer reports its position if one is set; a new observer
+  appears in CoreScope within about a minute; observers run with repeat off unless mounted as a repeater.
+- ⚠ Not yet checked against the firmware's docs: `set repeat off`, and using `mqtt2.*` on two-broker boards.
