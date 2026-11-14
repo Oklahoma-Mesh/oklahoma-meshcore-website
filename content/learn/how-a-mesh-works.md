@@ -3,7 +3,6 @@ title: How a mesh works
 description: Companions, repeaters, room servers and hops. How a message gets from your pocket to someone across town.
 section: learn
 order: 2
-draft: true
 ---
 
 ## The three kinds of radio

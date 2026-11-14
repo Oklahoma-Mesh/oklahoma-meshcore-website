@@ -3,7 +3,6 @@ title: What is MeshCore?
 description: MeshCore turns small, low-power radios into a text-messaging network that works without cell service or the internet.
 section: learn
 order: 1
-draft: true
 ---
 
 MeshCore is free, open-source software for small, inexpensive radios. Put enough of those radios in high places
