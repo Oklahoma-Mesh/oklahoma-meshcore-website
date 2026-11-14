@@ -56,3 +56,12 @@ everything when firmware moves past v1.18.
 - That the app is entirely free.
 - That hosts need no permits and carry no liability (Austin's statement is a community view, not legal advice).
 - Anything negative about Meshtastic beyond the honest tradeoffs.
+
+## Observers (gathered 2026-11-14)
+
+- Observer firmware flasher (roles, browser support, Wi-Fi and MQTT commands, default analyzer presets, hotspot
+  setup, two-broker limit without PSRAM): https://observer.gessaman.com/ ⚠ its full guide didn't load when
+  checked, so the `mqtt3.*` commands come from our own CoreScope instructions, not from that site.
+- Broker (login by MeshCore key, the "audience" check, topics by airport code and public key):
+  https://github.com/michaelhart/meshcore-mqtt-broker
+- ⚠ Not yet sourced: whether an observer publishes its position; which boards can report to a third broker.
