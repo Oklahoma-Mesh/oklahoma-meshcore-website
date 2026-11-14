@@ -2,7 +2,7 @@
 title: I found a node
 description: Found a small box with an antenna and a %NETWORK_NAME% label, or a lost radio? Here's what it is and what to do.
 section: get-involved
-order: 2
+order: 3
 draft: true
 ---
 
