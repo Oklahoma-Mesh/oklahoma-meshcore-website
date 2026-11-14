@@ -66,4 +66,5 @@ everything when firmware moves past v1.18.
   https://github.com/michaelhart/meshcore-mqtt-broker
 - From our own observers (Tyler, 2026-11-14): an observer reports its position if one is set; a new observer
   appears in CoreScope within about a minute; observers run with repeat off unless mounted as a repeater.
-- ⚠ Not yet checked against the firmware's docs: `set repeat off`, and using `mqtt2.*` on two-broker boards.
+- `set repeat off` makes a node listen-only (confirmed by Tyler, 2026-11-14).
+- ⚠ Not yet confirmed: using `mqtt2.*` in place of `mqtt3.*` on two-broker boards such as the Heltec V3.
