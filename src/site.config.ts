@@ -27,7 +27,8 @@ export const site = {
   staging: env === 'dev' || !launched,
 
   links: {
-    discord: 'https://discord.com/invite/UKDBJyf4kj',
+    /** Our short link; it redirects to the current Discord invite, so a new invite needs no change here. */
+    discord: 'https://okme.sh/discord',
     coreScope: 'https://corescope.oklahomamesh.org',
     /** Empty until the wiki exists; pages then link to /wiki/ (a "coming soon" page). */
     wiki: '',
