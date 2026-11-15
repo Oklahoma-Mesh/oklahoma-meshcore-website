@@ -2,4 +2,4 @@ name: Oklahoma City
 order: 2
 status: active
 center: { lat: 35.468, lon: -97.516 }
-meshMapperUrl: https://okc.meshmapper.net
+meshMapperUrl: https://okc.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz&cm=std&lat=35.39427&lon=-97.94232&zoom=9.33
