@@ -2,4 +2,4 @@ name: Tulsa
 order: 1
 status: active
 center: { lat: 36.154, lon: -95.993 }
-meshMapperUrl: https://tul.meshmapper.net
+meshMapperUrl: https://tul.meshmapper.net/?preset=all&m=std&l=rep.rcov.nz.nzb&cm=std&lat=36.11305&lon=-95.99425&zoom=10.04
