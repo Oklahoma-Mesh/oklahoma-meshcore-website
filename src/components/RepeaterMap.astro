@@ -1,5 +1,5 @@
 ---
-// Statewide map: Oklahoma's outline, repeater positions and the regions from src/data/regions.
+// Statewide map: Oklahoma's outline, repeater and room server positions and the regions from src/data/regions.
 // Dots: rendered from the snapshot in src/data/repeaters.json (`npm run update-map`), then redrawn in the
 // browser from /data/repeaters.json, which the pod's companion container refreshes every 12 hours. If that
 // file is missing or fails to load, the built-in snapshot stays.
@@ -9,9 +9,11 @@
 // "no repeaters".
 import { getCollection } from 'astro:content';
 import repeaters from '../data/repeaters.json';
-import { project, stateOutline as outline } from '../lib/map';
+import { diamond, mapLabel, project, stateOutline as outline, type RepeaterSnapshot } from '../lib/map';
 
-const dots = repeaters.points.map(([lon, lat]) => project(lon, lat));
+const snapshot = repeaters as RepeaterSnapshot;
+const dots = snapshot.points.map(([lon, lat]) => project(lon, lat));
+const rooms = (snapshot.rooms ?? []).map(([lon, lat]) => project(lon, lat));
 const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b.data.order).map((r) => {
   const c = project(r.data.center.lon, r.data.center.lat);
   return { name: r.data.name, forming: r.data.status === 'forming', ...c };
@@ -22,7 +24,7 @@ const active = regions.filter((r) => !r.forming).map((r) => r.name);
 const labelTail =
   (active.length ? `, clustered around ${active.join(' and ')}` : '') +
   (forming.length ? `. Forming: ${forming.join(', ')}.` : '.');
-const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.length === 1 ? '' : 's'}${labelTail}`;
+const label = mapLabel(dots.length, rooms.length, labelTail);
 ---
 
 <figure class="map" data-repeater-map data-label-tail={labelTail}>
@@ -30,6 +32,9 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
     <path class="state" d={outline}></path>
     <g class="dots" data-dots>
       {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r="3.4"></circle>)}
+    </g>
+    <g class="rooms" data-rooms>
+      {rooms.map((d) => <path d={diamond(d.x, d.y, 4.6)}></path>)}
     </g>
     {
       regions
@@ -44,14 +49,15 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
     <text x="120" y="160" text-anchor="middle" class="note">Your town next?</text>
   </svg>
   <figcaption>
-    <span><span class="key dot"></span>Repeater seen by CoreScope</span>
+    <span><span class="key dot"></span>Repeater</span>
+    <span><span class="key room"></span>Room server</span>
     {forming.length > 0 && <span><span class="key ring"></span>Region forming</span>}
-    <span class="updated">Only shows repeaters sharing their location · positions rounded to about 1 km · updated <span data-updated>{repeaters.updated}</span></span>
+    <span class="updated">Seen by CoreScope · only shows nodes sharing their location · positions rounded to about 1 km · updated <span data-updated>{repeaters.updated}</span></span>
   </figcaption>
 </figure>
 
 <script>
-  import { project, type RepeaterSnapshot } from '../lib/map';
+  import { diamond, mapLabel, project, type RepeaterSnapshot } from '../lib/map';
 
   const SVG = 'http://www.w3.org/2000/svg';
 
@@ -74,10 +80,18 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
           return dot;
         }),
       );
-      map.querySelector('svg')?.setAttribute(
-        'aria-label',
-        `Map of Oklahoma showing ${data.points.length} repeater location${data.points.length === 1 ? '' : 's'}${map.dataset.labelTail ?? ''}`,
+      const rooms = Array.isArray(data.rooms) ? data.rooms : [];
+      map.querySelector('[data-rooms]')?.replaceChildren(
+        ...rooms.map(([lon, lat]) => {
+          const { x, y } = project(lon, lat);
+          const mark = document.createElementNS(SVG, 'path');
+          mark.setAttribute('d', diamond(x, y, 4.6));
+          return mark;
+        }),
       );
+      map
+        .querySelector('svg')
+        ?.setAttribute('aria-label', mapLabel(data.points.length, rooms.length, map.dataset.labelTail ?? ''));
       const updated = map.querySelector('[data-updated]');
       if (updated && data.updated) updated.textContent = data.updated;
     } catch {
@@ -111,6 +125,11 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
   .dots {
     fill: var(--accent);
     fill-opacity: 0.9;
+  }
+  .rooms {
+    fill: var(--link);
+    stroke: var(--card);
+    stroke-width: 1;
   }
   .forming {
     fill: var(--link);
@@ -149,6 +168,13 @@ const label = `Map of Oklahoma showing ${dots.length} repeater location${dots.le
     width: 10px;
     height: 10px;
     background: var(--accent);
+  }
+  .key.room {
+    width: 9px;
+    height: 9px;
+    border-radius: 0;
+    background: var(--link);
+    transform: rotate(45deg);
   }
   .key.ring {
     border: 2px dashed var(--link);
