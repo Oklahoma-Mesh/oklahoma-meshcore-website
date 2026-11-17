@@ -23,7 +23,7 @@ npm run build    # static site into dist/
 | **Name, domain, links, staging flag, analytics** | `src/site.config.ts`, the only place they're written |
 | **Page text** | `content/**/*.md`. Conventions in [content/README.md](content/README.md); facts in `content/SOURCES.md` |
 | **Regions** (homepage map, Network page coverage maps) | `src/data/regions/*.yaml`, one file per region; `status` (active/forming) is set by hand |
-| **Map repeater dots** | Built-in snapshot `src/data/repeaters.json` (`npm run update-map`). In the cluster, a companion container in each pod runs `scripts/update-repeaters.mjs` every 12 hours and the map redraws from `/data/repeaters.json`. Repeaters only, rounded to ~1 km. |
+| **Map repeater and room server marks** | Built-in snapshot `src/data/repeaters.json` (`npm run update-map`). In the cluster, a companion container in each pod runs `scripts/update-repeaters.mjs` every 12 hours and the map redraws from `/data/repeaters.json`. Repeaters and room servers only (never companions), rounded to ~1 km. |
 | Layout, header, footer | `src/layouts/Base.astro`, `src/components/` |
 | Colours, fonts, dark mode | `src/styles/global.css` (theme variables) |
 | Homepage, Network page | `src/pages/index.astro`, `src/pages/network/index.astro` |

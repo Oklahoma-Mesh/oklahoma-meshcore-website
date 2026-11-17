@@ -7,7 +7,7 @@ import type { APIRoute } from "astro";
 import opentype from "opentype.js";
 import sharp from "sharp";
 import repeaters from "../data/repeaters.json";
-import { project, stateOutline } from "../lib/map";
+import { diamond, project, stateOutline, type RepeaterSnapshot } from "../lib/map";
 import { site } from "../site.config";
 
 async function font(pkg: string, file: string) {
@@ -62,7 +62,12 @@ export const GET: APIRoute = async () => {
   // "Oklahoma Mesh" goes on two lines in the gap under the panhandle; the last word takes the accent colour.
   const words = site.name.split(" ");
   const last = words.pop() ?? "";
-  const dots = repeaters.points
+  const snapshot = repeaters as RepeaterSnapshot;
+  const rooms = (snapshot.rooms ?? [])
+    .map(([lon, lat]) => project(lon, lat))
+    .map((p) => `<path d="${diamond(p.x, p.y, 4.8)}"/>`)
+    .join("");
+  const dots = snapshot.points
     .map(([lon, lat]) => project(lon, lat))
     .map(
       (p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6"/>`,
@@ -77,6 +82,7 @@ export const GET: APIRoute = async () => {
   <g transform="translate(96 96) scale(1.47)">
     <path d="${stateOutline}" fill="#f4eee6" stroke="#c9b9a6" stroke-width="2" stroke-linejoin="round"/>
     <g fill="#a63d27" fill-opacity="0.9">${dots}</g>
+    <g fill="#1f5fa8" stroke="#f4eee6" stroke-width="1">${rooms}</g>
   </g>
   ${text(black, words.join(" "), 96, 286, 60, "#1a1d21")}
   ${text(black, last, 96, 350, 60, "#a63d27")}
