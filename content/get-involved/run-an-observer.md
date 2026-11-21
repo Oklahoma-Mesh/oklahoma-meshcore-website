@@ -89,5 +89,7 @@ If it doesn't show up, ask on [Discord](%DISCORD_URL%). Someone has almost certa
   ```
   set repeat off
   ```
+  If it *is* mounted as a repeater, set it up like one: see
+  [Repeater setup](/join/repeater-setup/).
 - **Name it clearly.** Most members put "Observer" in the name. See our [naming guide](/join/settings/).
 - **It needs to stay on.** An observer only reports while it has power and Wi-Fi.

@@ -3,7 +3,7 @@ title: Our settings and channels
 navTitle: Settings and channels
 description: The radio settings, channels and naming conventions everyone on %NETWORK_NAME% uses.
 section: join
-order: 3
+order: 4
 draft: true
 ---
 
@@ -20,6 +20,8 @@ Every radio on the network has to use the same radio settings, or they can't hea
 | Coding rate | **5** |
 
 Pick the preset by name in the app rather than typing the values in.
+
+Repeaters have a few more settings of their own. See [Repeater setup](/join/repeater-setup/).
 
 If the network's settings ever change, everyone has to switch together, or the network splits in two. Any change will
 be announced on [Discord](%DISCORD_URL%) well in advance, and this page updated.

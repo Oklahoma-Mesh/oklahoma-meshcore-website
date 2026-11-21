@@ -57,6 +57,20 @@ everything when firmware moves past v1.18.
 - That hosts need no permits and carry no liability (Austin's statement is a community view, not legal advice).
 - Anything negative about Meshtastic beyond the honest tradeoffs.
 
+## Repeater configuration (gathered 2026-11-20)
+
+- Model for `join/repeater-setup.md`, and the source of every setting name, command, reference value
+  and "why" on it: OKI Mesh, "Repeater Configuration" (revision 20):
+  https://docs.okimesh.org/books/meshcore-I9o/page/repeater-configuration. Our wording is our own.
+- ⚠ From that page only, not checked against the firmware or the official CLI docs: a freshly flashed repeater is
+  off our frequency until the preset is set (OKI says it defaults to the UK preset); a blank guest password gives
+  read-only access; default `txdelay` is 0.5; every repeater retransmits each flood packet once and the delay
+  settings only change timing; what `rxdelay`, `agc.reset.interval`, `loop.detect`, `powersaving`, `radio.rxgain`
+  and `multi.acks` do.
+- ⚠ `set name` is on our page but not on OKI's. Check it against https://docs.meshcore.io/cli_commands/.
+- Decided by Tyler, 2026-11-20: `path.hash.mode 2`; two fixed profiles (backbone, local) plus mobile, not OKI's
+  three; all other tuning values left as TODO for Tyler to tune.
+
 ## Observers (gathered 2026-11-14)
 
 - Observer firmware flasher (roles, browser support, Wi-Fi and MQTT commands, default analyzer presets, hotspot

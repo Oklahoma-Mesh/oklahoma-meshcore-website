@@ -29,7 +29,8 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `learn/why-meshcore.md` | The honest MeshCore vs Meshtastic answer |
 | `learn/faq.md` | Cost, licences, privacy, range, legality |
 | `join/hardware.md` | A short list of recommended radios, plus what to avoid |
-| `join/setup.md` | From box to first message |
+| `join/setup.md` | Companion setup: from box to first message |
+| `join/repeater-setup.md` | Repeater setup: settings and commands for repeater operators |
 | `join/settings.md` | Our radio settings, channels and naming |
 | `join/guidelines.md` | Community guidelines |
 | `get-involved/host-a-repeater.md` | FAQ for property owners |

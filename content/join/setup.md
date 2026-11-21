@@ -1,5 +1,5 @@
 ---
-title: Setup guide
+title: Companion setup
 description: From a radio in a box to your first message on %NETWORK_NAME%, step by step.
 section: join
 order: 2
@@ -7,6 +7,8 @@ draft: true
 ---
 
 This guide sets up a **companion** radio, the kind you pair with your phone. Allow about 30 minutes.
+
+Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 ## What you need
 

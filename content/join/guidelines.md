@@ -2,7 +2,7 @@
 title: Community guidelines
 description: How we keep %NETWORK_NAME% friendly, useful and welcome to everyone.
 section: join
-order: 4
+order: 5
 draft: true
 ---
 
