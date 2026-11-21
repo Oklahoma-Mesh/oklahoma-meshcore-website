@@ -62,14 +62,28 @@ everything when firmware moves past v1.18.
 - Model for `join/repeater-setup.md`, and the source of every setting name, command, reference value
   and "why" on it: OKI Mesh, "Repeater Configuration" (revision 20):
   https://docs.okimesh.org/books/meshcore-I9o/page/repeater-configuration. Our wording is our own.
-- ⚠ From that page only, not checked against the firmware or the official CLI docs: a freshly flashed repeater is
-  off our frequency until the preset is set (OKI says it defaults to the UK preset); a blank guest password gives
-  read-only access; default `txdelay` is 0.5; every repeater retransmits each flood packet once and the delay
-  settings only change timing; what `rxdelay`, `agc.reset.interval`, `loop.detect`, `powersaving`, `radio.rxgain`
-  and `multi.acks` do.
-- ⚠ `set name` is on our page but not on OKI's. Check it against https://docs.meshcore.io/cli_commands/.
-- Decided by Tyler, 2026-11-20: `path.hash.mode 2`; two fixed profiles (backbone, local) plus mobile, not OKI's
-  three; all other tuning values left as TODO for Tyler to tune.
+- Checked against the official CLI docs (https://docs.meshcore.io/cli_commands/, 2026-11-20): `set name` (names
+  are cut to 23 bytes when a position is advertised, 31 otherwise); `flood.advert.interval` is in hours, range
+  3 to 168, default 47; `advert.interval` 0 means off; `loop.detect` takes `off`, `minimal`, `moderate` or
+  `strict` (there is no "medium"); power saving is `powersaving on`, with no `set`; `radio.rxgain` defaults to on;
+  `multi.acks` is 0 or 1; repeater defaults `txdelay 0.5`, `direct.txdelay 0.3`, `rxdelay 0`; `path.hash.mode 1`
+  is a 2-byte hash (mode 2 is 3 bytes); `agc.reset.interval` is in seconds, 0 to 1020, default 0.
+- ⚠ From the OKI page only: a freshly flashed repeater is off our frequency until the preset is set (OKI says it
+  defaults to the UK preset); every repeater retransmits each flood packet once and the delay settings only change
+  timing; why an AGC reset helps; when to use `powersaving`, `radio.rxgain off` and `multi.acks`.
+- ⚠ Guest password: OKI says a blank one gives read-only access on a repeater. The CLI docs describe
+  `guest.password` under a Room Server build flag, so confirm it behaves this way on a repeater.
+- Decided by Tyler, 2026-11-20: 2-byte path hashes on repeaters and companions alike, so `path.hash.mode 1` (OKI uses mode 2, 3 bytes); flood advert every 35 hours; zero-hop advert off; loop
+  detection at the middle level (`moderate`); no regions for now; OKI's reasons for the optional settings accepted;
+  profiles and delays match OKI's three tiers plus mobile: backbone 0.4 / 0.4 / 3, regional 0.8 / 0.6 / 3, local 1.2 / 0.8 / 3, mobile 2 / 1 / 5 (`txdelay` / `direct.txdelay` / `rxdelay`). `agc.reset.interval 500`, as OKI.
+
+## Companion setup (2026-11-20)
+
+- A radio's name is sent along with each message, so a longer name leaves less room for the message (Tyler,
+  2026-11-20). ⚠ Not checked against the payload docs; it may apply to channel messages only.
+- Companions set their path size to 2 bytes (Tyler, 2026-11-20). The ID counts (256 for 1 byte, 65,536 for 2)
+  are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network settings, "Default path hash size" (Tyler, 2026-11-20).
+- No naming convention is agreed, and the site doesn't suggest one for now (Tyler, 2026-11-20).
 
 ## Observers (gathered 2026-11-14)
 

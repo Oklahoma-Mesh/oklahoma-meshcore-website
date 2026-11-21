@@ -40,17 +40,16 @@ There are three ways in. Use whichever suits you:
 | Setting | Value | Command | Why |
 |---|---|---|---|
 | Radio preset | **USA/Canada (Recommended)** | `set radio 910.525,62.5,7,5` | Every radio on the network has to match. See [our settings](/join/settings/). |
-| Name | See our [naming guide](/join/settings/#naming-your-radio) | `set name YourRepeaterName` | A clear name tells people where a repeater is and what it does. |
+| Name | Short and clear | `set name YourRepeaterName` | A clear name tells people where a repeater is and what it does. A name longer than 23 characters gets cut off when the repeater shares its position. |
 | Owner info | Your email, callsign or Discord name | `set owner.info YourContactInfo` | So someone can reach you if the repeater needs attention. |
 | Position | Roughly where it is | `set lat 36.15` and `set lon -95.99` | Helps with coverage planning and troubleshooting. It doesn't need to be exact; use an approximate spot if the host prefers. |
 | Admin password | A strong one, not used anywhere else | `set password YourPassword` | Anyone with this password can change the repeater's settings. |
 | Guest password | Leave blank | `set guest.password` | A blank guest password lets anyone look at the repeater's status, owner info and neighbour list, but not change anything. |
-| Path hash mode | **2** | `set path.hash.mode 2` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. |
-| Flood advert interval | [TODO: tune. OKI Mesh uses 47] | `set flood.advert.interval [TODO]` | How often the repeater announces itself across the whole mesh. Announcements use airtime that messages need, so less often is better. |
-| Zero-hop advert interval | [TODO: tune. OKI Mesh uses 0, which is off] | `set advert.interval [TODO]` | How often it announces itself to radios in direct range only. |
-| AGC reset interval | [TODO: tune. OKI Mesh uses 500] | `set agc.reset.interval [TODO]` | Resets the receiver every so often, so it doesn't gradually go "deaf". |
-| Loop detection | [TODO: tune. OKI Mesh uses `minimal`] | `set loop.detect [TODO]` | Stops a message from circling between repeaters. |
-| Regions | [TODO: decide whether we use region scopes, and which] | [TODO] | Limits how far some messages spread, so local chatter stays local. |
+| Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as we ask of companions. |
+| Flood advert interval | **35** (hours) | `set flood.advert.interval 35` | How often the repeater announces itself across the whole mesh. Announcements use airtime that messages need, so they should be rare. |
+| Zero-hop advert interval | **0** (off) | `set advert.interval 0` | This is a second announcement that only reaches radios in direct range. The flood advert already covers them, so it isn't needed. |
+| AGC reset interval | **500** (seconds) | `set agc.reset.interval 500` | Resets the receiver every so often, so it doesn't gradually go "deaf". |
+| Loop detection | **moderate** | `set loop.detect moderate` | Stops a message from circling between repeaters. The choices are `off`, `minimal`, `moderate` and `strict`. |
 
 ## Optional settings
 
@@ -58,13 +57,13 @@ These depend on the site. Leave them alone unless one of them describes your rep
 
 | Setting | Command | When to use it |
 |---|---|---|
-| Power saving | `set powersaving on` | [TODO: confirm. OKI Mesh recommends it for solar or battery repeaters on power-hungry boards such as the Heltec V3, especially in winter.] |
-| Receive gain boost | `set radio.rxgain off` | [TODO: confirm. OKI Mesh suggests turning it off on repeaters with an added amplifier (LNA), or at sites with a lot of radio noise.] |
-| Extra acknowledgements | `set multi.acks 0` or `1` | [TODO: tune. OKI Mesh uses 0 in towns to cut congestion, and 1 in rural areas so delivery receipts get through.] |
+| Power saving | `powersaving on` | Solar or battery repeaters on power-hungry boards such as the Heltec V3, especially in winter. The radio sleeps between transmissions. |
+| Receive gain boost | `set radio.rxgain off` | Repeaters with an added amplifier (LNA), or at sites with a lot of radio noise. It's on by default, and these may hear better with it off. |
+| Extra acknowledgements | `set multi.acks 0` or `1` | Use `0` in towns, to cut congestion. Use `1` in rural areas, so delivery receipts are more likely to get through. |
 
 ## Pick a profile
 
-On top of the settings above, each repeater gets one of three profiles. A profile only changes **timing**: how long a
+On top of the settings above, each repeater gets one of four profiles. A profile only changes **timing**: how long a
 repeater waits before passing a message along. The best-placed repeaters go first, so a message crosses the state in
 fewer, longer hops.
 
@@ -76,20 +75,31 @@ A repeater on a tower, tall building or hilltop that links towns together. There
 **Please talk to us on [Discord](%DISCORD_URL%) before setting a repeater up as backbone.**
 
 ```
-set txdelay [TODO]
-set direct.txdelay [TODO]
-set rxdelay [TODO]
+set txdelay 0.4
+set direct.txdelay 0.4
+set rxdelay 3
+```
+
+### Regional
+
+A well-placed repeater that covers a whole town or a wide area, but isn't one of the backbone links. Think of a
+water tower, a tall mast or a good rooftop.
+
+```
+set txdelay 0.8
+set direct.txdelay 0.6
+set rxdelay 3
 ```
 
 ### Local
 
-Everything else: a repeater on a house, garage or small mast that fills in coverage for a neighbourhood or town. If
-you're not sure, this is the one.
+Everything else: a repeater on a house, garage or small mast that fills in coverage for a neighbourhood. If you're
+not sure, this is the one.
 
 ```
-set txdelay [TODO]
-set direct.txdelay [TODO]
-set rxdelay [TODO]
+set txdelay 1.2
+set direct.txdelay 0.8
+set rxdelay 3
 ```
 
 ### Mobile
@@ -98,14 +108,13 @@ A repeater in a vehicle, or one you carry to an event. It waits the longest, so 
 **Please don't run a mobile repeater where there's already good coverage.** There it only adds radio chatter.
 
 ```
-set txdelay [TODO]
-set direct.txdelay [TODO]
-set rxdelay [TODO]
+set txdelay 2
+set direct.txdelay 1
+set rxdelay 5
 ```
 
-[TODO: tune the profile values. For reference, OKI Mesh uses three fixed tiers plus mobile: backbone `txdelay 0.4`,
-`direct.txdelay 0.4`; regional `0.8`, `0.6`; local `1.2`, `0.8`; mobile `2`, `1`. Their `rxdelay` is `3` on fixed
-repeaters and `5` on mobile ones. The firmware's default `txdelay` is 0.5.]
+These are the same values our neighbours at OKI Mesh use for their own four profiles. For
+comparison, a freshly flashed repeater starts at `txdelay 0.5`, `direct.txdelay 0.3` and `rxdelay 0` (off).
 
 ### What the timing settings do
 

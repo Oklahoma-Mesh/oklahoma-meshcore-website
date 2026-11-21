@@ -8,6 +8,9 @@ draft: true
 
 This guide sets up a **companion** radio, the kind you pair with your phone. Allow about 30 minutes.
 
+A companion is your own personal radio. It sends and receives your messages, and the app on your phone is its
+screen and keyboard. It doesn't pass other people's messages along; that's the job of repeaters.
+
 Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 ## What you need
@@ -19,6 +22,9 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 - The **MeshCore app** on your phone: search "MeshCore" by Liam Cottle in the App Store or Google Play
 
 ## 1. Install the firmware
+
+Firmware is the software that runs on the radio itself. Your radio may arrive with different software on it, or
+none at all, so the first job is to put MeshCore on it. You do this once, from a web page, over the USB cable.
 
 1. Plug the radio into your computer.
 2. Open the official flasher: **[flasher.meshcore.io](https://flasher.meshcore.io)**.
@@ -32,12 +38,20 @@ reset button** to get ready for flashing.
 
 ## 2. Pair it with the app
 
+From here on you don't need the computer. The radio talks to your phone over Bluetooth, and the app is where you
+read and write messages.
+
 1. Open the MeshCore app and tap to connect a device.
 2. Pick your radio from the Bluetooth list and pair it.
-3. **Set your name.** This is what everyone on the mesh sees. A first name or handle plus your town works well,
-   e.g. `Sam - Broken Arrow`. [TODO: agree a naming convention.]
+3. **Set your name.** This is what everyone on the mesh sees, so pick something people will recognise you by.
+
+**Keep your name short.** Your name is sent along with each message you send, and a message can only be so long.
+The longer your name, the less room is left for what you want to say.
 
 ## 3. Set the radio settings
+
+Radios can only hear each other if they're all tuned the same way. MeshCore bundles the settings that matter into a
+named **preset**, so you pick one thing and the rest follows.
 
 In the app's radio settings, choose the preset **USA/Canada (Recommended)**. That sets:
 
@@ -51,10 +65,22 @@ In the app's radio settings, choose the preset **USA/Canada (Recommended)**. Tha
 Don't change individual values on a companion unless the community has agreed a change. Every radio on the network
 has to match. See [our settings](/join/settings/) for why, and for news of any changes.
 
+**Then set your path size to 2 bytes.** In the app, tap the **settings cog**, open **Network settings**, and set
+**Default path hash size** to **2 bytes**. Every message
+carries a list of the repeaters it passed through, each one written as a short ID. With the default 1-byte IDs there
+are only 256 to go round, so two repeaters can end up with the same one and messages can take a wrong turn. With
+2 bytes there are over 65,000.
+
 ## 4. Say hello
 
-1. **Send an advert** (a "flood advert") so the network learns you exist.
-2. Open the **Public** channel and post something like `Hello from Owasso!`
+An **advert** is a short announcement your radio sends to say "I'm here". It carries your name and your radio's
+public key, which other radios need before they can message you directly. If you've set a position on the radio,
+that goes out too, so read about [location sharing](/join/settings/#location-sharing) first.
+
+1. **Send an advert.** Choose the **flood** advert, which is passed along by repeaters across the whole network. The
+   other kind only reaches radios in direct range of you.
+2. Open the **Public** channel and post something like `Hello from Owasso!` Anyone can read Public, so treat it like
+   a noticeboard.
 3. If you see **"Heard X repeats"**, a repeater picked you up and you're on the mesh.
 
 Don't worry if your contact list starts empty. It fills in as other radios and repeaters announce themselves, which
