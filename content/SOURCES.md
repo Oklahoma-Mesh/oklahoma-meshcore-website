@@ -35,7 +35,7 @@ everything when firmware moves past v1.18.
 | Channel messages carry no sender signature | Payload docs |
 | DMs: X25519 key agreement + AES-128; a third-party review calls it obfuscation with authentication rather than high-assurance crypto | Payload docs; Utils.cpp; ⚠ treat as "encrypted, not bulletproof" |
 | Adverts carry name, optional position and public key; location can be omitted (`gps advert none`, `set lat/lon`) | FAQ; CLI docs |
-| App: free, with paid Remote Management on mobile ($7.99 on iOS) ⚠ price may change | App Store listing |
+| App: free. Remote Management on mobile works without paying, after a wait of about 10 seconds; paying removes the wait ($7.99 on iOS ⚠ price may change) | Tyler, 2026-11-20; App Store listing |
 | Flasher needs Chrome or Edge (Web Serial) | FAQ; https://mesh.dod.ngo/meshcore/flash/ |
 | Heltec V3 Bluetooth range is very short; ESP32 boards draw several times more power than nRF52 | FAQ; https://eastmesh.au/blog/1.html |
 | Repeater power: nRF52 board roughly 2–3 Wh/day at modest traffic; example solar 3–10 W panel | https://eastmesh.au/blog/1.html; https://austinmesh.org/devices/ |
@@ -84,6 +84,17 @@ everything when firmware moves past v1.18.
 - Companions set their path size to 2 bytes (Tyler, 2026-11-20). The ID counts (256 for 1 byte, 65,536 for 2)
   are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network settings, "Default path hash size" (Tyler, 2026-11-20).
 - No naming convention is agreed, and the site doesn't suggest one for now (Tyler, 2026-11-20).
+
+## Channels (2026-11-20)
+
+- Test messages go in `#test`, and the site links a page of well-known channels (Tyler, 2026-11-20).
+- ⚠ Not sourced: that a channel named with a `#` can be joined by anyone who knows the name, with no key to
+  share. Neither the official FAQ, docs.meshcore.io nor OKI's pages describe hashtag channels. Confirm in the app.
+- Adding a channel: three-dot menu, Add channel, Join a hashtag channel, enter the name. Names are case-sensitive
+  and ours are all lowercase; the app fills in the `#`; `#test` and `#testing` are both in use and we steer people to `#test` (Tyler, 2026-11-20).
+- Our other open channels: #tulwx, #gardens, #tulnet, #meshmarket, #chickens, #nightowls, #testing, #bot,
+  #weather, #wx (Tyler's channel list, 2026-11-20). From Tyler, 2026-11-20: #tulnet works with chatterback.net's net tracking; the weather channels carry forecast broadcasts with different scopes; #meshmarket is a classifieds. ⚠ #bot, #gardens, #chickens and #nightowls are our reading of the names.
+- Public's key is published, and channel messages always flood: official FAQ.
 
 ## Observers (gathered 2026-11-14)
 

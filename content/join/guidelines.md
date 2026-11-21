@@ -2,7 +2,7 @@
 title: Community guidelines
 description: How we keep %NETWORK_NAME% friendly, useful and welcome to everyone.
 section: join
-order: 5
+order: 6
 draft: true
 ---
 
@@ -19,8 +19,8 @@ and at meetups.
 
 Every message uses airtime that everyone shares, and the network has limited capacity.
 
-- **Keep Public chatty but light.** Greetings, signal checks and conversation are great. Walls of text and repeated
-  posts aren't.
+- **Keep Public chatty but light.** Greetings and conversation are great. Walls of text and repeated posts aren't.
+- **Test in #test.** Signal checks and test messages go in the [#test channel](/join/channels/), not Public.
 - **Don't spam adverts.** Send one when you set up or move, not on a loop.
 - **No automated bots or scripts** on shared channels without agreement on Discord first. [TODO: bot guidelines]
 - **Use the agreed settings.** A radio on different settings can't hear the network, and can get in the way of it.

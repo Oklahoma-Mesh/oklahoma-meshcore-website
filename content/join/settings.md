@@ -3,7 +3,7 @@ title: Our settings and channels
 navTitle: Settings and channels
 description: The radio settings, channels and naming conventions everyone on %NETWORK_NAME% uses.
 section: join
-order: 4
+order: 5
 draft: true
 ---
 
@@ -28,14 +28,8 @@ be announced on [Discord](%DISCORD_URL%) well in advance, and this page updated.
 
 ## Channels
 
-| Channel | What it's for |
-|---|---|
-| **Public** | The default channel everyone shares. Say hello, ask for signal checks, chat. **Readable by anyone.** |
-| [TODO: e.g. a statewide channel] | [TODO] |
-| [TODO: regional channels, e.g. Tulsa, OKC] | [TODO] |
-| [TODO: a test channel for signal checks, if wanted] | [TODO] |
-
-Channel keys for any non-public channels are shared on [Discord](%DISCORD_URL%), not here.
+Everyone shares the **Public** channel for conversation, and **#test** for test messages and signal checks. See
+[Channels](/join/channels/) for the full list and how to add them.
 
 ## Naming your radio
 

@@ -31,6 +31,7 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `join/hardware.md` | A short list of recommended radios, plus what to avoid |
 | `join/setup.md` | Companion setup: from box to first message |
 | `join/repeater-setup.md` | Repeater setup: settings and commands for repeater operators |
+| `join/channels.md` | Well-known channels (Public, #test) and how to add them |
 | `join/settings.md` | Our radio settings, channels and naming |
 | `join/guidelines.md` | Community guidelines |
 | `get-involved/host-a-repeater.md` | FAQ for property owners |

@@ -79,9 +79,11 @@ that goes out too, so read about [location sharing](/join/settings/#location-sha
 
 1. **Send an advert.** Choose the **flood** advert, which is passed along by repeaters across the whole network. The
    other kind only reaches radios in direct range of you.
-2. Open the **Public** channel and post something like `Hello from Owasso!` Anyone can read Public, so treat it like
-   a noticeboard.
-3. If you see **"Heard X repeats"**, a repeater picked you up and you're on the mesh.
+2. **Add the #test channel.** It's the place for test messages. [Channels](/join/channels/) shows how to add it.
+3. **Send a test message** in #test, such as `Test from Owasso`. If you see **"Heard X repeats"**, a repeater picked
+   you up and you're on the mesh.
+4. **Say hello** in the **Public** channel, with something like `Hello from Owasso!` Anyone can read Public, so
+   treat it like a noticeboard.
 
 Don't worry if your contact list starts empty. It fills in as other radios and repeaters announce themselves, which
 can take a day or two.
@@ -89,7 +91,7 @@ can take a day or two.
 ## 5. Come meet everyone
 
 Join us on **[Discord](%DISCORD_URL%)**. Tell us where you are and what you heard. We'll help you test coverage,
-improve your setup, and find the right channels.
+improve your setup, and find the right [channels](/join/channels/).
 
 ## Troubleshooting
 
@@ -97,5 +99,5 @@ improve your setup, and find the right channels.
 |---|---|
 | Flasher can't find the radio | Different (data) USB cable; Chrome or Edge; double-press reset on nRF52 radios |
 | App keeps disconnecting | Keep the phone close; some boards (e.g. Heltec V3) have very short Bluetooth range |
-| No "heard repeats" | Move up and near a window, or go outside; check the [coverage map](/network/#coverage); confirm the preset |
+| No "heard repeats" | Move up and near a window, or go outside, and try again in #test; check the [coverage map](/network/#coverage); confirm the preset |
 | Sent a message, no reply | The other person may be out of range. Direct messages retry automatically. |

@@ -30,8 +30,7 @@ There are three ways in. Use whichever suits you:
 
 - **The web config tool** at [config.meshcore.io](https://config.meshcore.io), over a USB cable. Best for first
   setup.
-- **The MeshCore app**, over the air, once the repeater is up. Log in to the repeater with its admin password. On
-  phones, remote management is a paid feature of the app.
+- **The MeshCore app**, over the air, once the repeater is up. Log in to the repeater with its admin password.
 - **Typed commands** (the "CLI"), from either of the above. A few settings can only be changed this way, so the
   command for every setting is listed below.
 
@@ -130,8 +129,9 @@ other out.
 
 ## Check your work
 
-Log in to the repeater from the MeshCore app and look at its settings, or ask on [Discord](%DISCORD_URL%) and
-someone will check that it's being heard. If an [observer](/get-involved/run-an-observer/) can hear it, it will
+Log in to the repeater from the MeshCore app and look at its settings. Then, from a companion radio nearby, send
+a message in the **#test** channel and look for **"Heard X repeats"**. [Channels](/join/channels/) explains how to add
+#test. You can also ask on [Discord](%DISCORD_URL%) and someone will check that it's being heard. If an [observer](/get-involved/run-an-observer/) can hear it, it will
 also show up on the [live map](/network/).
 
 ## Thanks and references
