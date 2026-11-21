@@ -48,28 +48,29 @@ read and write messages.
 **Keep your name short.** Your name is sent along with each message you send, and a message can only be so long.
 The longer your name, the less room is left for what you want to say.
 
-## 3. Set the radio settings
+## 3. Set two settings
+
+There are two things to set in the app, and both matter.
+
+| Setting | Where to find it | Set it to |
+|---|---|---|
+| **Radio preset** | The app's radio settings | **USA/Canada (Recommended)** |
+| **Default path hash size** | Settings cog, then **Network settings** | **2 bytes** |
+
+### Radio preset
 
 Radios can only hear each other if they're all tuned the same way. MeshCore bundles the settings that matter into a
-named **preset**, so you pick one thing and the rest follows.
-
-In the app's radio settings, choose the preset **USA/Canada (Recommended)**. That sets:
-
-| Setting | Value |
-|---|---|
-| Frequency | 910.525 MHz |
-| Bandwidth | 62.5 kHz |
-| Spreading factor | 7 |
-| Coding rate | 5 |
+named **preset**, so you pick one thing and the rest follows. Ours sets the frequency to 910.525 MHz, the bandwidth
+to 62.5 kHz, the spreading factor to 7 and the coding rate to 5.
 
 Don't change individual values on a companion unless the community has agreed a change. Every radio on the network
 has to match. See [our settings](/join/settings/) for why, and for news of any changes.
 
-**Then set your path size to 2 bytes.** In the app, tap the **settings cog**, open **Network settings**, and set
-**Default path hash size** to **2 bytes**. Every message
-carries a list of the repeaters it passed through, each one written as a short ID. With the default 1-byte IDs there
-are only 256 to go round, so two repeaters can end up with the same one and messages can take a wrong turn. With
-2 bytes there are over 65,000.
+### Default path hash size
+
+Every message carries a list of the repeaters it passed through, each one written as a short ID. With the default
+1-byte IDs there are only 256 to go round, so two repeaters can end up with the same one and messages can take a
+wrong turn. With 2 bytes there are over 65,000.
 
 ## 4. Say hello
 

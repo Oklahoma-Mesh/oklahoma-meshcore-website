@@ -68,11 +68,11 @@ everything when firmware moves past v1.18.
   `strict` (there is no "medium"); power saving is `powersaving on`, with no `set`; `radio.rxgain` defaults to on;
   `multi.acks` is 0 or 1; repeater defaults `txdelay 0.5`, `direct.txdelay 0.3`, `rxdelay 0`; `path.hash.mode 1`
   is a 2-byte hash (mode 2 is 3 bytes); `agc.reset.interval` is in seconds, 0 to 1020, default 0.
-- ⚠ From the OKI page only: a freshly flashed repeater is off our frequency until the preset is set (OKI says it
-  defaults to the UK preset); every repeater retransmits each flood packet once and the delay settings only change
+- Confirmed by Tyler, 2026-11-20: a freshly flashed repeater starts on European settings, so it's off our
+  frequency until the preset is set; a blank guest password is right for a repeater; repeaters can't be reached
+  over Bluetooth.
+- ⚠ From the OKI page only: every repeater retransmits each flood packet once and the delay settings only change
   timing; why an AGC reset helps; when to use `powersaving`, `radio.rxgain off` and `multi.acks`.
-- ⚠ Guest password: OKI says a blank one gives read-only access on a repeater. The CLI docs describe
-  `guest.password` under a Room Server build flag, so confirm it behaves this way on a repeater.
 - Decided by Tyler, 2026-11-20: 2-byte path hashes on repeaters and companions alike, so `path.hash.mode 1` (OKI uses mode 2, 3 bytes); flood advert every 35 hours; zero-hop advert off; loop
   detection at the middle level (`moderate`); no regions for now; OKI's reasons for the optional settings accepted;
   profiles and delays match OKI's three tiers plus mobile: backbone 0.4 / 0.4 / 3, regional 0.8 / 0.6 / 3, local 1.2 / 0.8 / 3, mobile 2 / 1 / 5 (`txdelay` / `direct.txdelay` / `rxdelay`). `agc.reset.interval 500`, as OKI.
@@ -88,12 +88,14 @@ everything when firmware moves past v1.18.
 ## Channels (2026-11-20)
 
 - Test messages go in `#test`, and the site links a page of well-known channels (Tyler, 2026-11-20).
-- ⚠ Not sourced: that a channel named with a `#` can be joined by anyone who knows the name, with no key to
-  share. Neither the official FAQ, docs.meshcore.io nor OKI's pages describe hashtag channels. Confirm in the app.
+- A `#` channel's key is derived from its name, so the same word and casing gives everyone the same key, and
+  anyone who knows the name can read everything (Tyler, 2026-11-20; not in the official docs).
+- #bot is simply a channel for bots; how to call a bot isn't standardised, so the site doesn't say. There are no
+  community private channels, and the site doesn't mention any (Tyler, 2026-11-20).
 - Adding a channel: three-dot menu, Add channel, Join a hashtag channel, enter the name. Names are case-sensitive
   and ours are all lowercase; the app fills in the `#`; `#test` and `#testing` are both in use and we steer people to `#test` (Tyler, 2026-11-20).
 - Our other open channels: #tulwx, #gardens, #tulnet, #meshmarket, #chickens, #nightowls, #testing, #bot,
-  #weather, #wx (Tyler's channel list, 2026-11-20). From Tyler, 2026-11-20: #tulnet works with chatterback.net's net tracking; the weather channels carry forecast broadcasts with different scopes; #meshmarket is a classifieds. ⚠ #bot, #gardens, #chickens and #nightowls are our reading of the names.
+  #weather, #wx (Tyler's channel list, 2026-11-20). From Tyler, 2026-11-20: #tulnet works with chatterback.net's net tracking; the weather channels carry forecast broadcasts with different scopes; #meshmarket is a classifieds. ⚠ #gardens, #chickens and #nightowls are our reading of the names.
 - Public's key is published, and channel messages always flood: official FAQ.
 
 ## Observers (gathered 2026-11-14)

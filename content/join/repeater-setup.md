@@ -16,13 +16,16 @@ Using the same settings as everyone else is what keeps the mesh quick and reliab
 **Putting a repeater somewhere high or far-reaching?** Tell us on [Discord](%DISCORD_URL%) first. We'll help you pick
 the right profile and make sure it works well with the repeaters around it.
 
+**A repeater has no Bluetooth.** You can't pair your phone with it the way you would a companion, or a Meshtastic
+node. You set it up over a USB cable, and after that you reach it over the mesh itself, from a companion radio.
+
 ## Before you start
 
 1. **Flash the repeater firmware.** Open [flasher.meshcore.io](https://flasher.meshcore.io) in Chrome or Edge, choose
    your board, and choose **Repeater**.
-2. **Set the radio preset straight away, while it's still plugged in.** Choose **USA/Canada (Recommended)**. Until
-   you do, the repeater isn't on our frequency, so nobody can reach it over the air, and you'd have to fetch it back
-   down to fix it.
+2. **Set the radio preset straight away, while it's still plugged in.** Choose **USA/Canada (Recommended)**. A
+   freshly flashed repeater starts on European settings, not ours. Until you change it, nobody here can reach it
+   over the air, and you'd have to fetch it back down to fix it.
 
 ## Where to change settings
 
@@ -30,7 +33,8 @@ There are three ways in. Use whichever suits you:
 
 - **The web config tool** at [config.meshcore.io](https://config.meshcore.io), over a USB cable. Best for first
   setup.
-- **The MeshCore app**, over the air, once the repeater is up. Log in to the repeater with its admin password.
+- **The MeshCore app**, once the repeater is up. Your phone talks to your companion radio, and the companion reaches
+  the repeater over the mesh. Log in to the repeater with its admin password.
 - **Typed commands** (the "CLI"), from either of the above. A few settings can only be changed this way, so the
   command for every setting is listed below.
 
