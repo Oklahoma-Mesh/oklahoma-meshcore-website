@@ -3,7 +3,6 @@ title: Companion setup
 description: From a radio in a box to your first message on %NETWORK_NAME%, step by step.
 section: join
 order: 2
-draft: true
 ---
 
 This guide sets up a **companion** radio, the kind you pair with your phone. Allow about 30 minutes.
@@ -54,8 +53,8 @@ There are two things to set in the app, and both matter.
 
 | Setting | Where to find it | Set it to |
 |---|---|---|
-| **Radio preset** | The app's radio settings | **USA/Canada (Recommended)** |
-| **Default path hash size** | Settings cog, then **Network settings** | **2 bytes** |
+| **Radio preset** | Settings cog, then **Radio Settings** | **USA/Canada (Recommended)** |
+| **Default path hash size** | Settings cog, then **Network Settings** | **2 bytes** |
 
 ### Radio preset
 
@@ -63,8 +62,9 @@ Radios can only hear each other if they're all tuned the same way. MeshCore bund
 named **preset**, so you pick one thing and the rest follows. Ours sets the frequency to 910.525 MHz, the bandwidth
 to 62.5 kHz, the spreading factor to 7 and the coding rate to 5.
 
-Don't change individual values on a companion unless the community has agreed a change. Every radio on the network
-has to match. See [our settings](/join/settings/) for why, and for news of any changes.
+The preset is all you need. Radios with different values can't hear each other, so it's best to leave the individual
+numbers as the preset sets them. [Our settings](/join/settings/) explains why, and is where any changes will be
+announced.
 
 ### Default path hash size
 

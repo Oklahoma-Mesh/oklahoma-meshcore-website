@@ -3,7 +3,6 @@ title: Repeater setup
 description: The settings every %NETWORK_NAME% repeater should use, with the commands to set them and the reason for each.
 section: join
 order: 3
-draft: true
 ---
 
 This page is for people **setting up a repeater**. If you're setting up a radio to pair with your phone, you want
@@ -16,7 +15,7 @@ Using the same settings as everyone else is what keeps the mesh quick and reliab
 **Putting a repeater somewhere high or far-reaching?** Tell us on [Discord](%DISCORD_URL%) first. We'll help you pick
 the right profile and make sure it works well with the repeaters around it.
 
-**A repeater has no Bluetooth.** You can't pair your phone with it the way you would a companion, or a Meshtastic
+**A repeater doesn't talk over Bluetooth.** You can't pair your phone with it the way you would a companion, or a Meshtastic
 node. You set it up over a USB cable, and after that you reach it over the mesh itself, from a companion radio.
 
 ## Before you start
