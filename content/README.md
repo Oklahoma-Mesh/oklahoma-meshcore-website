@@ -32,7 +32,7 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `join/setup.md` | Companion setup: from box to first message |
 | `join/repeater-setup.md` | Repeater setup: settings and commands for repeater operators |
 | `join/channels.md` | Well-known channels (Public, #test) and how to add them |
-| `join/settings.md` | Our radio settings, channels and naming |
+| `join/settings.md` | Our radio settings, path hash size, names and location sharing |
 | `join/guidelines.md` | Community guidelines |
 | `get-involved/host-a-repeater.md` | FAQ for property owners |
 | `get-involved/run-an-observer.md` | How to report what your radio hears to CoreScope |
