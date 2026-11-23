@@ -2,7 +2,7 @@
 // if one exists, otherwise an automatic list of the section's pages.
 export const sections = [
   { id: 'learn', title: 'Learn', blurb: 'What MeshCore is, how a mesh works, and answers to common questions.' },
-  { id: 'join', title: 'Join', blurb: 'Pick a radio, set it up, and send your first message.' },
+  { id: 'join', title: 'Join', blurb: 'Pick a radio, set up a companion or a repeater, and send your first message.' },
   { id: 'get-involved', title: 'Get involved', blurb: 'Host a repeater, run an observer, or report a node you found.' },
   { id: 'about', title: 'About', blurb: 'Who we are and who our neighbours are.' },
 ] as const;

@@ -44,7 +44,7 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
    plug the radio in over USB, choose your board, and pick **Repeater**. Leave the version on the normal release.
    If the radio already runs MeshCore and you want to keep its identity, leave **Erase device** unticked.
 2. **Match our radio settings.** They are the same as for every radio on the network: see
-   [Settings and channels](/join/settings/).
+   [Our settings](/join/settings/).
 3. **Give it your Wi-Fi.** In the flasher's console:
 
    ```
@@ -89,5 +89,7 @@ If it doesn't show up, ask on [Discord](%DISCORD_URL%). Someone has almost certa
   ```
   set repeat off
   ```
-- **Name it clearly.** Most members put "Observer" in the name. See our [naming guide](/join/settings/).
+  If it *is* mounted as a repeater, set it up like one: see
+  [Repeater setup](/join/repeater-setup/).
+- **Name it clearly.** Most members put "Observer" in the name.
 - **It needs to stay on.** An observer only reports while it has power and Wi-Fi.

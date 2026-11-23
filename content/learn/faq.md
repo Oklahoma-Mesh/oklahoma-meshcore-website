@@ -13,7 +13,8 @@ draft: true
 
 The software is free. A starter companion radio typically costs [TODO: price range once our hardware list is
 final]. There's no subscription and no bill. The MeshCore phone app is free to download. Its *Remote Management*
-feature, used to administer repeaters, is a paid in-app purchase on mobile. You don't need it to send messages.
+feature, used to administer repeaters, makes you wait about ten seconds before it opens unless you pay to unlock
+it. You don't need it to send messages.
 
 ### Do I need a ham radio licence?
 
