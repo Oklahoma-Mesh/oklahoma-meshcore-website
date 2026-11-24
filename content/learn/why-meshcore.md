@@ -34,11 +34,6 @@ repeaters away.
 The tradeoff is real: MeshCore works best when people **build and place repeaters on purpose**. That's the work
 we've signed up for.
 
-## If you already run Meshtastic
-
-You're welcome here. Plenty of people run both on separate radios. There are active Meshtastic networks in
-Oklahoma too, and we'd rather be good neighbours than rivals.
-
 Ready to try it? Start with [Companion radios](/join/hardware/).
 
 <!-- Sources: austinmesh.org/about/meshcore-vs-meshtastic (MeshCore-focused, so we keep the comparison balanced);
