@@ -14,7 +14,7 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 ## What you need
 
-- A supported **915 MHz** radio (see [recommended hardware](/join/hardware/))
+- A supported **915 MHz** radio (see [Companion radios](/join/hardware/))
 - A **USB cable that carries data**. Some cheap cables only charge, and they're the #1 cause of "it won't connect".
 - A computer with **Chrome or Edge**. The flasher uses a browser feature (Web Serial) that Firefox and Safari don't
   have.
@@ -71,6 +71,8 @@ announced.
 Every message carries a list of the repeaters it passed through, each one written as a short ID. With the default
 1-byte IDs there are only 256 to go round, so two repeaters can end up with the same one and messages can take a
 wrong turn. With 2 bytes there are over 65,000.
+
+This needs MeshCore firmware newer than v1.13.0, which a freshly flashed radio already has.
 
 ## 4. Say hello
 

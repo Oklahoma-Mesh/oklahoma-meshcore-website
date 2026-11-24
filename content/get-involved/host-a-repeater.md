@@ -6,12 +6,14 @@ order: 1
 draft: true
 ---
 
-A **repeater** is a small radio that passes text messages along for everyone on the network. Height is everything:
-one repeater on a tall building or hill can connect a whole town. That's why we're asking.
+We're a volunteer group building a text-messaging network that keeps working when storms take out power and cell
+service. See [About](/about/). The network runs on **repeaters**: small radios that pass text messages along for
+everyone. Height is everything: one repeater on a tall building or hill can connect a whole town. That's why we're
+interested in yours.
 
 ## The short version
 
-- It's **small**: about the size of a Wi-Fi router, plus an antenna. Usually under a couple of pounds.
+- It's **small**: a box about the size of a paperback, plus an antenna. Usually under a couple of pounds.
 - It's **self-contained**: most run on their own small solar panel and battery. No internet connection needed.
 - It's **low power**: it transmits in short bursts at a fraction of a watt.
 - It's **yours to say no to**: you can ask us to remove it at any time, for any reason.
@@ -20,30 +22,34 @@ one repeater on a tall building or hill can connect a whole town. That's why we'
 
 ### What does it look like?
 
-A weatherproof box about the size of a paperback book or a Wi-Fi router, with an antenna about [TODO: typical length]
-long, and often a small solar panel. [TODO: photo of one of our installs]
+A weatherproof box about the size of a paperback, with an antenna about [TODO: typical length] long, and often a
+small solar panel. [TODO: photo of one of our installs]
 
 ### How is it mounted? Will you drill into my building?
 
-Usually not. Repeaters can be clamped to an existing pole, railing, mast or vent pipe, or set on a weighted base. We
-agree the mounting with you before anything is installed, and we don't run cables into the building.
-[TODO: our standard mounting options]
+Usually not. A repeater can be held to an existing pole, mast or railing with U-bolts, hose clamps or magnets. We
+agree the mounting with you before anything goes up. [TODO: our standard mounting options]
 
 ### Does it need power or internet?
 
-**No internet.** For power, most of our repeaters have their own solar panel and battery. Where an outdoor outlet is
-handy, a repeater can also run from mains power. It uses only a few watt-hours a day, less than a small LED nightlight
-left on all day.
+**No internet.** For power, most repeaters have their own solar panel and battery, and need nothing from the
+building. Where an outdoor outlet is handy, a repeater can run from that. It draws very little, a few watt-hours
+a day for the boards we use most.
 
-### Will it interfere with my Wi-Fi, TV, phone or radios?
+### Will it interfere with my Wi-Fi, TV, phone or other equipment?
 
-It uses a different frequency band from Wi-Fi, cell service and TV, and transmits briefly at low power, so
-interference is unlikely. If you ever suspect a problem, tell us and we'll come check, or remove it.
+It uses a different frequency band from Wi-Fi, cell service and TV. It shares its band with things like smart meters
+and some smart-home devices, which are all built to share it, and it transmits briefly at low power. Interference is
+unlikely. If you ever suspect a problem, tell us and we'll switch it off and look into it.
 
 ### Is it safe to be around?
 
 It transmits at low power, typically a fraction of a watt, in short bursts, from a spot away from where people spend
 time. [TODO: have someone qualified review a short RF-exposure statement before publishing.]
+
+### What about lightning and storms?
+
+[TODO: have someone qualified review a short answer on lightning, grounding and wind before publishing.]
 
 ### How often will you need to visit?
 
@@ -69,13 +75,15 @@ rules.]
 
 [TODO: confirm once the site-details policy is decided. Proposed:]
 
-- **Public on our website:** a nickname for the site and the town. **Your name, photo or business only if you'd like
-  the credit.**
-- **Never published:** your exact address, access details or contact information.
-- **Over the air:** repeaters can broadcast a map position. We can set it to an **approximate** location, or none at
-  all, if you prefer.
+- **On the public map:** the repeater appears as a dot on our public [live map](/network/). We can place the dot
+  approximately (the right part of town, not your building), or leave it off.
+- **On our website:** a nickname for the site and the town. **Your name, photo or business only if you'd like the
+  credit.**
+- **Not on our website:** your address, access details or contact information.
 
 ## Interested?
 
-Tell us about your spot on [Discord](%DISCORD_URL%) or by email at [TODO: contact address]. We'll check whether the
-location would help the network, answer your questions, and only install anything with your explicit permission.
+Tell us about your spot on [Discord](%DISCORD_URL%). We'll look at the map with you, tell you honestly whether the
+spot would help, and answer your questions. Nothing goes up without your say-so.
+
+<!-- TODO: add a contact email here once the team has one. Property owners shouldn't need a Discord account. -->

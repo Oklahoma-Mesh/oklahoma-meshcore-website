@@ -2,7 +2,7 @@
 title: Channels
 description: The well-known channels on %NETWORK_NAME%, what each one is for, and how to add them to your radio.
 section: join
-order: 4
+order: 5
 ---
 
 A **channel** is a group chat. Everyone who has the same channel on their radio sees what's posted there.

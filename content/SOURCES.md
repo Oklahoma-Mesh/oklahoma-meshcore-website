@@ -30,7 +30,7 @@ everything when firmware moves past v1.18.
 | Companion = messenger client for the app; Repeater forwards packets; Room Server = simple BBS | Official FAQ |
 | Companions don't relay on the public mesh (by default; off-grid client-repeat mode exists) | Repo README; off-grid post |
 | First message to a contact floods; later messages follow a learned path; channels always flood | Official FAQ; CLI docs |
-| Firmware hop limit 64 | Official FAQ |
+| Firmware hop limit 64 with 1-byte path hashes, 32 with 2-byte (our setting), 21 with 3-byte | Official FAQ; CLI docs, `path.hash.mode` |
 | Public channel key is published, so treat Public as readable by anyone | Official FAQ |
 | Channel messages carry no sender signature | Payload docs |
 | DMs: X25519 key agreement + AES-128; a third-party review calls it obfuscation with authentication rather than high-assurance crypto | Payload docs; Utils.cpp; ⚠ treat as "encrypted, not bulletproof" |
@@ -80,9 +80,10 @@ everything when firmware moves past v1.18.
 ## Companion setup (2026-11-20)
 
 - A radio's name is sent along with each message, so a longer name leaves less room for the message (Tyler,
-  2026-11-20). ⚠ Not checked against the payload docs; it may apply to channel messages only.
+  2026-11-20). The payload docs show the name in channel messages only, not direct messages; Tyler chose to
+  keep the simpler wording (2026-11-23).
 - Companions set their path size to 2 bytes (Tyler, 2026-11-20). The ID counts (256 for 1 byte, 65,536 for 2)
-  are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network settings, "Default path hash size" (Tyler, 2026-11-20).
+  are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network Settings, "Default path hash size" (Tyler, 2026-11-20).
 - No naming convention is agreed, and the site doesn't suggest one for now (Tyler, 2026-11-20).
 
 ## Channels (2026-11-20)
@@ -109,3 +110,36 @@ everything when firmware moves past v1.18.
   appears in CoreScope within about a minute; observers run with repeat off unless mounted as a repeater.
 - `set repeat off` makes a node listen-only (confirmed by Tyler, 2026-11-14).
 - ⚠ Not yet confirmed: using `mqtt2.*` in place of `mqtt3.*` on two-broker boards such as the Heltec V3.
+
+## Draft-page review (2026-11-23)
+
+Three reviewers (newcomer, fact-checker, editor) went through the draft pages. What changed, and where it came from:
+
+- 2-byte path hashes need firmware newer than v1.13.0: CLI docs, "v1.13.0 firmware and older will drop packets with
+  multibyte path ID/hashes".
+- Meshtastic hop limit: 3 by default, 7 at most (meshtastic.org/docs/configuration/radio/lora/). Meshtastic has
+  followed a known next hop for direct messages since 2.6 (meshtastic.org/blog/meshtastic-2-6-preview/), so the site
+  no longer presents route-following as a MeshCore difference.
+- The FAQ no longer asks "Is this legal?". It answers "Do I need a licence?" only (Tyler, 2026-11-23). The open
+  question about the 62.5 kHz preset stays under "Claims we deliberately do not make".
+- Ham licence: 47 CFR 97.113(a)(4) bars messages encoded to obscure their meaning.
+- Hardware is split into Companion radios and Repeater hardware (Tyler, 2026-11-23). Repeater options are ordered by
+  price and effort, not called tiers, so they aren't confused with the repeater profiles; a cheaper repeater that is
+  better placed can outperform a dearer one (Tyler).
+- Prices are rough ranges from a web search on 2026-11-23, not from the makers' own stores: ⚠ check before launch.
+  Atlavox Beacon $236 to $260 (nodakmesh.org, ameridroid.com, atlavox.com; Tyler gave $240); SenseCAP Solar Node
+  P1-Pro $90 to $120 (launch price $89.90 per hackster.io; muzi.works $119); T1000-E $40 to $60, ThinkNode M1 $50 to
+  $60, Heltec V4 $20 to $35, Heltec T114 $30 to $45 (nodakmesh.org/meshcore/devices and others).
+- The People's Repeater: a design by Black Flag built from a $10 solar garden light, about $35 in all
+  (printables.com/model/1768397, meshmap.me/the-peoples-repeater/). ⚠ Not built or tested by us.
+- Heltec V4 comes in a 28 dBm high-power version (heltec.org/project/wifi-lora-32-v4/). ⚠ What power MeshCore's V4
+  build sets was not checked.
+- T1000-E battery "up to 2 days" (Seeed, figure given for Meshtastic). T-Deck: runs separate firmware, unlock about
+  $10 (MeshCore FAQ).
+- Host a repeater: mounting by U-bolts, hose clamps or magnets is from Austin Mesh's property-owner FAQ. "A few
+  watt-hours a day" holds for nRF52 boards (about 2.3 Wh); Heltec V3 and V4 draw about 10 (eastmesh.au/blog/1.html).
+  The band is shared with smart meters and Z-Wave devices (reviewer's own knowledge, not sourced).
+- ⚠ Not checked: whether CoreScope shows `#` channels as well as Public; where the companion location setting is in
+  the app and its default.
+- Parked in `content/_parked/` (Tyler, 2026-11-23): Similar networks, to return as a similar MeshCore networks page;
+  Found a node. Host a repeater stays a draft until its open questions are settled. No contact email yet.
