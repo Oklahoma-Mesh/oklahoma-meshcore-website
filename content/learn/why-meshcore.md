@@ -36,8 +36,8 @@ we've signed up for.
 
 ## If you already run Meshtastic
 
-You're welcome here. Plenty of people run both on separate radios. Oklahoma also has an active Meshtastic network,
-and we'd rather be good neighbours than rivals.
+You're welcome here. Plenty of people run both on separate radios. There are active Meshtastic networks in
+Oklahoma too, and we'd rather be good neighbours than rivals.
 
 Ready to try it? Start with [Companion radios](/join/hardware/).
 
