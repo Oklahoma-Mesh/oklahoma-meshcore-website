@@ -71,7 +71,7 @@ fewer, longer hops.
 
 Every repeater still passes along each message it hears, exactly once. The profile only decides who goes first.
 
-### Backbone
+### Backbone (Tier 1)
 
 A repeater on a tower, tall building or hilltop that links towns together. There are only a few of these.
 **Please talk to us on [Discord](%DISCORD_URL%) before setting a repeater up as backbone.**
@@ -82,7 +82,7 @@ set direct.txdelay 0.4
 set rxdelay 3
 ```
 
-### Regional
+### Regional (Tier 2)
 
 A well-placed repeater that covers a whole town or a wide area, but isn't one of the backbone links. Think of a
 water tower, a tall mast or a good rooftop.
@@ -93,7 +93,7 @@ set direct.txdelay 0.6
 set rxdelay 3
 ```
 
-### Local
+### Local (Tier 3)
 
 Everything else: a repeater on a house, garage or small mast that fills in coverage for a neighbourhood. If you're
 not sure, this is the one.
@@ -104,7 +104,7 @@ set direct.txdelay 0.8
 set rxdelay 3
 ```
 
-### Mobile
+### Mobile (Tier 4)
 
 A repeater in a vehicle, or one you carry to an event. It waits the longest, so it never talks over a fixed repeater.
 **Please don't run a mobile repeater where there's already good coverage.** There it only adds radio chatter.
