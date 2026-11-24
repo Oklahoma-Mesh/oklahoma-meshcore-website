@@ -55,8 +55,8 @@ range. Where you're standing matters far more than which radio you hold.
 | **Heltec V4** | $20 to $35 | A bare board, inexpensive and popular with tinkerers. | Uses more battery than the others here. |
 
 **Want a radio that works without a phone?** Radios like the LilyGO T-Deck Plus have their own keyboard and screen.
-They cost more, they run their own MeshCore firmware, and a few features need a paid unlock (about $10). It's worth
-asking on [Discord](%DISCORD_URL%) before you buy one.
+They cost more and run their own MeshCore firmware, with a few to choose from. It's worth asking on
+[Discord](%DISCORD_URL%) before you buy one.
 
 ## What a bare board needs
 

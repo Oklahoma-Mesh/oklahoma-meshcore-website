@@ -176,3 +176,5 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   location-sharing note and the "if the settings change" note moved into those pages.
 - Coming from Meshtastic: the encryption keys are not part of Meshtastic's settings export and have to be exported
   separately (Tyler, 2026-11-23).
+- Companion radios no longer mentions the T-Deck's paid unlock: there are free firmwares for standalone radios too
+  (Tyler, 2026-11-23).
