@@ -68,11 +68,6 @@ A **bare board** is the circuit board on its own, with no case. To use one you n
 
 A case is up to you. Some people buy one, some print one, and some go without.
 
-## One to skip as a companion
-
-The **Heltec V3** is fine as a repeater or an observer, but its Bluetooth range is very short, which makes it
-awkward as an everyday companion.
-
 ## Next
 
 Once your radio arrives, [Companion setup](/join/setup/) takes you from the box to your first message.
