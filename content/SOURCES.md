@@ -172,3 +172,5 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   full erase and the region set again (d-central.tech). "Erase device" is the checkbox name on observer.gessaman.com;
   ⚠ confirm it reads the same on flasher.meshcore.io. ⚠ Whether the erase fully clears nRF52 boards is unclear
   (one open pull request says it does not). Adverts are sent only when the user asks: MeshCore FAQ 2.4.
+- Our settings is parked (Tyler, 2026-11-23): its content already lived in Companion setup and Repeater setup. The
+  location-sharing note and the "if the settings change" note moved into those pages.

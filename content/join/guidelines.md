@@ -2,7 +2,7 @@
 title: Community guidelines
 description: How we keep %NETWORK_NAME% friendly, useful and welcome to everyone.
 section: join
-order: 5
+order: 4
 ---
 
 %NETWORK_NAME% is a group of people who like radios, sharing a network we build together.
@@ -23,8 +23,8 @@ Every message uses a little airtime, and all of us share it. A bit of thought go
 - **Try #test for testing.** The [#test channel](/join/channels/) is a good place for signal checks and test
   messages.
 - **Go easy on adverts.** One when you set up or move is plenty.
-- **Stick with the shared settings.** A radio on different settings can't hear the rest of us. They're all on
-  [Our settings](/join/settings/).
+- **Stick with the shared settings.** A radio on different settings can't hear the rest of us. They're in
+  [Companion setup](/join/setup/) and [Repeater setup](/join/repeater-setup/).
 
 ## Respect privacy
 

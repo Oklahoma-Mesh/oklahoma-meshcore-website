@@ -2,7 +2,7 @@
 title: Coming from Meshtastic
 description: How to move a radio from Meshtastic to MeshCore, as a companion or a repeater, and how to go back.
 section: join
-order: 8
+order: 7
 draft: true
 ---
 

@@ -32,7 +32,6 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `join/hardware.md` | Companion radios: what to buy as a first radio |
 | `join/setup.md` | Companion setup: from box to first message |
 | `join/channels.md` | Well-known channels (Public, #test) and how to add them |
-| `join/settings.md` | Our radio settings, path hash size, names and location sharing |
 | `join/guidelines.md` | Community guidelines |
 | `join/repeater-hardware.md` | Repeater hardware: three ways to buy or build a repeater |
 | `join/repeater-setup.md` | Repeater setup: settings and commands for repeater operators |
@@ -47,4 +46,5 @@ Set aside for later, in `_parked/` (not built, not linked):
 |---|---|
 | `_parked/similar-networks.md` | To come back as a "similar MeshCore networks" page once researched |
 | `_parked/found-a-node.md` | Promised more than a group of users can; needs a rethink and a contact address |
+| `_parked/settings.md` | "Our settings": everything in it now lives in the two setup pages |
 | `_parked/host-a-repeater-full.md` | The full property-owner FAQ; waiting on cost, liability, safety and site-details answers |

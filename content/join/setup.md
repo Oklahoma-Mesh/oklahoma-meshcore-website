@@ -62,8 +62,10 @@ named **preset**, so you pick one thing and the rest follows. Ours sets the freq
 to 62.5 kHz, the spreading factor to 7 and the coding rate to 5.
 
 The preset is all you need. Radios with different values can't hear each other, so it's best to leave the individual
-numbers as the preset sets them. [Our settings](/join/settings/) explains why, and is where any changes will be
-announced.
+numbers as the preset sets them.
+
+If we ever change these settings, it only works if most of us switch around the same time. So we'd talk it over on
+[Discord](%DISCORD_URL%) first and give plenty of notice.
 
 ### Default path hash size
 
@@ -77,7 +79,8 @@ This needs MeshCore firmware v1.14 or newer.
 
 An **advert** is a short announcement your radio sends to say "I'm here". It carries your name and your radio's
 public key, which other radios need before they can message you directly. If you've set a position on the radio,
-that goes out too, so read about [location sharing](/join/settings/#location-sharing) first.
+that goes out too. Anyone listening can see it, and it shows up on our public [live map](/network/), so leave
+location sharing off unless you want people to see where you are.
 
 1. **Send an advert.** Choose the **flood** advert, which is passed along by repeaters across the whole network. The
    other kind only reaches radios in direct range of you.
