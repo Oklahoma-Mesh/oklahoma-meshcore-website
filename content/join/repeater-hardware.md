@@ -34,8 +34,8 @@ coverage is thin and what has worked.
 Another common home build uses a RAK WisBlock (RAK4631) board with a small solar panel, a battery and a weatherproof
 box.
 
-Whichever you choose, it needs our settings before it goes up, even if it was sold with MeshCore on it. Do
-[Repeater setup](/join/repeater-setup/) on the bench first.
+Whichever you choose, it needs to match everyone else's settings to be heard, even if it was sold with MeshCore on
+it. Run through [Repeater setup](/join/repeater-setup/) before it goes up.
 
 ## Good to know
 
