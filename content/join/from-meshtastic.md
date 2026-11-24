@@ -57,7 +57,6 @@ A few things will surprise you if you know Meshtastic.
   companion.
 - **Your radio only announces itself when you tell it to.** In MeshCore that's called sending an *advert*, and
   Companion setup shows you how.
-- **Everyone uses the same radio settings.** There's one preset to pick, not a choice of several.
 - **Channels are joined by name.** See [Channels](/join/channels/).
 
 ## Going back
