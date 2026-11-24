@@ -6,8 +6,8 @@ order: 1
 draft: true
 ---
 
-We're a volunteer group building a text-messaging network that keeps working when storms take out power and cell
-service. See [About](/about/). The network runs on **repeaters**: small radios that pass text messages along for
+We're a volunteer group building a text-messaging network that's built to keep working when storms take out power and
+cell service. See [About](/about/). The network runs on **repeaters**: small radios that pass text messages along for
 everyone. Height is everything: one repeater on a tall building or hill can connect a whole town. That's why we're
 interested in yours.
 

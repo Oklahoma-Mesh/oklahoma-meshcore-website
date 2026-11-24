@@ -115,7 +115,7 @@ everything when firmware moves past v1.18.
 
 Three reviewers (newcomer, fact-checker, editor) went through the draft pages. What changed, and where it came from:
 
-- 2-byte path hashes need firmware newer than v1.13.0: CLI docs, "v1.13.0 firmware and older will drop packets with
+- 2-byte path hashes need firmware 1.14 or newer ("This feature was added in firmware 1.14"): CLI docs, "v1.13.0 firmware and older will drop packets with
   multibyte path ID/hashes".
 - Meshtastic hop limit: 3 by default, 7 at most (meshtastic.org/docs/configuration/radio/lora/). Meshtastic has
   followed a known next hop for direct messages since 2.6 (meshtastic.org/blog/meshtastic-2-6-preview/), so the site
@@ -126,14 +126,21 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
 - Hardware is split into Companion radios and Repeater hardware (Tyler, 2026-11-23). Repeater options are ordered by
   price and effort, not called tiers, so they aren't confused with the repeater profiles; a cheaper repeater that is
   better placed can outperform a dearer one (Tyler).
-- Prices are rough ranges from a web search on 2026-11-23, not from the makers' own stores: ⚠ check before launch.
+- Prices are rough ranges. A second pass on 2026-11-23 checked the makers' stores: T1000-E $39.90 (Seeed), ThinkNode M1
+  $53.90 (Elecrow), Heltec T114 $17.90 to $33.70 and V4 $21.90 to $29.50 (heltec.org), Beacon preconfigured for
+  MeshCore $259.77 and sold out (atlavox.com), P1-Pro for MeshCore $93.90 (Seeed; the plain P1 at $72.90 has no
+  batteries or GPS). First-pass figures, from a web search:
   Atlavox Beacon $236 to $260 (nodakmesh.org, ameridroid.com, atlavox.com; Tyler gave $240); SenseCAP Solar Node
   P1-Pro $90 to $120 (launch price $89.90 per hackster.io; muzi.works $119); T1000-E $40 to $60, ThinkNode M1 $50 to
   $60, Heltec V4 $20 to $35, Heltec T114 $30 to $45 (nodakmesh.org/meshcore/devices and others).
 - The People's Repeater: a design by Black Flag built from a $10 solar garden light, about $35 in all
-  (printables.com/model/1768397, meshmap.me/the-peoples-repeater/). ⚠ Not built or tested by us.
-- Heltec V4 comes in a 28 dBm high-power version (heltec.org/project/wifi-lora-32-v4/). ⚠ What power MeshCore's V4
-  build sets was not checked.
+  (printables.com/model/1768397). ⚠ The $35 is the designer's own figure; no parts list was seen, and the page
+  refuses automated fetches. Whether anyone here has built one is not recorded.
+- Heltec V4 comes in a 28 dBm high-power version (heltec.org/project/wifi-lora-32-v4/). MeshCore's V4 build defaults
+  to about 22 dBm (variants/heltec_v4/platformio.ini in meshcore-dev/MeshCore). 28 dBm is still under the 1 W limit,
+  so the V4 is not an example of a board over the limit.
+- LoRa coding rate travels in the packet header, so a mismatched coding rate alone doesn't stop reception
+  (reviewer's own knowledge, not sourced); the settings page names only frequency, bandwidth and spreading factor.
 - T1000-E battery "up to 2 days" (Seeed, figure given for Meshtastic). T-Deck: runs separate firmware, unlock about
   $10 (MeshCore FAQ).
 - Host a repeater: mounting by U-bolts, hose clamps or magnets is from Austin Mesh's property-owner FAQ. "A few

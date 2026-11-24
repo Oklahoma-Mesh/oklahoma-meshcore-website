@@ -20,16 +20,16 @@ join us, install MeshCore. A radio running Meshtastic won't see our network.
 | **Who relays messages** | Only repeaters, by default | Every radio, by default |
 | **Designed around** | Fixed repeaters, placed on purpose | Every radio helping out, so a group can bring radios and it just works |
 | **Needs** | People to build and place repeaters | Little to no infrastructure to get started |
-| **How far a message can travel** | Up to 32 hops on our settings | 3 hops by default, 7 at most |
+| **Most hops a message can make** | Up to 32 hops on our settings | 3 hops by default, 7 at most |
 | **Extras such as sensors and location tracking** | Growing | Richer today |
 
 ## Why we chose MeshCore
 
 We want a network that can link towns across Oklahoma. Two things about MeshCore suit that.
 
-Only repeaters rebroadcast, so the airwaves stay quieter as more people join. And a message can cross many more
-repeaters before it stops: up to 32 hops on our settings, against Meshtastic's limit of 7. That matters when the
-next town is several repeaters away.
+Companions don't rebroadcast, so adding users doesn't add relays. And a message can cross more repeaters before it
+stops: up to 32 hops on our settings, where Meshtastic allows 7 at most. That matters when the next town is several
+repeaters away.
 
 The tradeoff is real: MeshCore works best when people **build and place repeaters on purpose**. That's the work
 we've signed up for.

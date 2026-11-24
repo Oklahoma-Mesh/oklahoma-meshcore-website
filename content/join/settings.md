@@ -21,8 +21,8 @@ We all use MeshCore's **USA/Canada (Recommended)** preset:
 | Coding rate | **5** |
 
 The frequency is where on the dial we talk. The other three set the trade-off between how fast a message is sent
-and how far it carries. A radio with any one of them set differently can't hear the rest of us, which is why we all
-use the same four.
+and how far it carries. A radio with the frequency, bandwidth or spreading factor set differently can't hear the
+rest of us, which is why we all use the same preset.
 
 You never need to type them. In the app, tap the settings cog, then **Radio Settings**, and pick the preset by name.
 The four values follow. On a repeater you set them with one command: see [Repeater setup](/join/repeater-setup/).
@@ -39,7 +39,8 @@ The longer ID has a small cost: a message can make up to 32 hops, where the shor
 - **Repeaters:** `set path.hash.mode 1`. Repeaters have a few more settings of their own, all listed in
   [Repeater setup](/join/repeater-setup/).
 
-2-byte IDs need MeshCore firmware newer than v1.13.0. A freshly flashed radio already has it.
+2-byte IDs need MeshCore firmware v1.14 or newer, on your radio and on the repeaters along the way. Older
+repeaters drop these messages.
 
 ## If the settings change
 

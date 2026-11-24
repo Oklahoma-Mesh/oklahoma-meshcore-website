@@ -11,8 +11,9 @@ draft: true
 
 ### How much does it cost?
 
-A starter radio costs roughly $20 to $60, once. See [Companion radios](/join/hardware/). The software is free, and
-there's no subscription and no bill.
+A ready-to-use starter radio costs roughly $40 to $60, once. Bare boards start around $20 if you're happy to add a
+case and battery yourself. See [Companion radios](/join/hardware/). The software is free, and there's no
+subscription and no bill.
 
 The MeshCore phone app is free too. It has one optional paid unlock, which people who manage repeaters use. You
 don't need it to send messages.
@@ -24,8 +25,8 @@ many wireless gadgets.
 
 ### Do I need a smartphone?
 
-You need something to run the app: a phone, a tablet or a computer. Most people use the phone app. For the
-first-time setup you also need a computer with Chrome or Edge. There are a few standalone radios with their own
+You need something to run the app: a phone, a tablet or a computer. Most people use the phone app. Unless your
+radio comes with MeshCore already on it, you also need a computer with Chrome or Edge for the first-time setup. There are a few standalone radios with their own
 keyboard and screen, too.
 
 ### Will it work at my house?
@@ -80,9 +81,9 @@ still growing. In an emergency, call 911 if you can.
 
 ### Can I use a high-power radio or a big antenna?
 
-Some boards can transmit more power than the FCC allows in this band, and adding a high-gain antenna to one of those
-takes it further over. The simple way to stay inside the limit is a stock radio at its default power with a modest
-antenna. If you're thinking of going bigger, people on [Discord](%DISCORD_URL%) can help you work out the numbers.
+A few high-power boards and add-on amplifiers can exceed the FCC limit for this band, and a high-gain antenna can
+push even an ordinary radio over it. The simple way to stay inside the limit is a stock radio at its default power
+with a modest antenna. If you're thinking of going bigger, people on [Discord](%DISCORD_URL%) can help you work out the numbers.
 
 ### I have a ham licence. Can I run more power?
 
