@@ -21,6 +21,7 @@ A radio runs one or the other, never both at once. Plenty of people keep one rad
 - **Check it's a 915 MHz radio.** If it works on Meshtastic in the US, it is.
 - **Save your Meshtastic settings.** Putting MeshCore on the radio replaces Meshtastic and everything you set up in
   it. If you might go back, export your configuration from the Meshtastic app first.
+- **Save your encryption keys too.** They aren't included in the settings export, so export them separately.
 
 ## Put MeshCore on it
 
@@ -62,4 +63,4 @@ A few things will surprise you if you know Meshtastic.
 ## Going back
 
 You can go back at any time. Use Meshtastic's own web flasher, choose a full erase again, and set your region
-afterwards. If you exported your configuration, you can load it back in from the Meshtastic app.
+afterwards. If you exported your configuration and your keys, you can load them back in from the Meshtastic app.

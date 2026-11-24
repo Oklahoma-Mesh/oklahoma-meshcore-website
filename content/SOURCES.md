@@ -174,3 +174,5 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   (one open pull request says it does not). Adverts are sent only when the user asks: MeshCore FAQ 2.4.
 - Our settings is parked (Tyler, 2026-11-23): its content already lived in Companion setup and Repeater setup. The
   location-sharing note and the "if the settings change" note moved into those pages.
+- Coming from Meshtastic: the encryption keys are not part of Meshtastic's settings export and have to be exported
+  separately (Tyler, 2026-11-23).
