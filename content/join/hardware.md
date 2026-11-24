@@ -6,14 +6,14 @@ order: 1
 draft: true
 ---
 
-<!-- TODO: these are radios other MeshCore networks suggest. Swap in what members here actually carry.
-     Prices are rough ranges looked up 2026-11-23 (see SOURCES.md) and will drift. -->
+<!-- TODO: swap in what members here actually carry. Prices are rough, looked up 2026-11-23 (see SOURCES.md),
+     and will drift. No shop links for now (Tyler, 2026-11-23). -->
 
 A **companion** is the radio you carry. It pairs with your phone, and you type your messages in an app. It's where
 almost everyone starts. If you want to put up a repeater, see [Repeater hardware](/join/repeater-hardware/).
 
-There's no official list. These are radios other MeshCore networks suggest. Ask on [Discord](%DISCORD_URL%) what
-people here carry and what they'd buy again.
+**Already have a Meshtastic radio?** You may not need to buy anything. See
+[Coming from Meshtastic](/join/from-meshtastic/).
 
 ## Before you buy
 
@@ -25,24 +25,47 @@ people here carry and what they'd buy again.
   like the T1000-E, come as one model that covers both 868 and 915 MHz.
 - **You'll also need** a USB cable that carries data, and a computer with Chrome or Edge for the first setup.
 
-## Radios to look at
+## Start here
 
-All of these run MeshCore and send and receive the same messages. Paying more gets you a case, a battery and less
-assembly, not more range. Where you're standing matters far more than which radio you hold.
+If you just want something that works, either of these is a good first radio. Both come in a case with a battery,
+so there's nothing to assemble.
 
-Most of these are sold with other software on them, so you put MeshCore on yourself. [Companion setup](/join/setup/)
-shows how.
+| Radio | Roughly | What it is |
+|---|---|---|
+| **Seeed Wio Tracker L1 Pro** | $45 | A small handheld with a screen and an antenna you can unscrew and swap. |
+| **Seeed SenseCAP MeshTracker X1** | $55 | A radio the size of a credit card, for a pocket or a bag. |
+
+Some radios are sold in a MeshCore version and a Meshtastic version. Either works, but with the MeshCore one
+there's less to do. If yours comes with other software on it, [Companion setup](/join/setup/) shows how to put
+MeshCore on.
+
+## Other radios people use
+
+There's no official list. These are radios other MeshCore networks suggest. Ask on [Discord](%DISCORD_URL%) what
+people here carry and what they'd buy again.
+
+They all send and receive the same messages. Paying more gets you a case, a battery and less assembly, not more
+range. Where you're standing matters far more than which radio you hold.
 
 | Radio | Roughly | What you get | Good to know |
 |---|---|---|---|
 | **Seeed SenseCAP T1000-E** | $40 to $60 | The size of a credit card, in a sealed case with the battery built in. No assembly. | A day or two per charge. Small built-in antenna, and not much to tinker with. |
 | **Elecrow ThinkNode M1** | $50 to $60 | A case, a screen and a battery. No assembly. | Larger than the T1000-E. |
-| **Heltec T114** | $18 to $35 | A bare board that is easy on its battery. | You add the case and battery yourself. |
-| **Heltec V4** | $20 to $35 | A bare board, inexpensive and popular with tinkerers. | You add the case and battery. Uses more battery than the others here. |
+| **Heltec T114** | $18 to $35 | A bare board that is easy on its battery. | See below for what a bare board needs. |
+| **Heltec V4** | $20 to $35 | A bare board, inexpensive and popular with tinkerers. | Uses more battery than the others here. |
 
 **Want a radio that works without a phone?** Radios like the LilyGO T-Deck Plus have their own keyboard and screen.
 They cost more, they run their own MeshCore firmware, and a few features need a paid unlock (about $10). It's worth
 asking on [Discord](%DISCORD_URL%) before you buy one.
+
+## What a bare board needs
+
+A **bare board** is the circuit board on its own, with no case. To use one you need two things:
+
+- **An antenna.** One almost always comes in the bag with the board.
+- **Power.** A USB port on your computer will do. To carry it around, add a small lithium battery.
+
+A case is up to you. Some people buy one, some print one, and some go without.
 
 ## One to skip as a companion
 

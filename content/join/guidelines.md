@@ -2,7 +2,7 @@
 title: Community guidelines
 description: How we keep %NETWORK_NAME% friendly, useful and welcome to everyone.
 section: join
-order: 7
+order: 5
 ---
 
 %NETWORK_NAME% is a group of people who like radios, sharing a network we build together.

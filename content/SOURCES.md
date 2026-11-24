@@ -150,3 +150,25 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   the app and its default.
 - Parked in `content/_parked/` (Tyler, 2026-11-23): Similar networks, to return as a similar MeshCore networks page;
   Found a node. Host a repeater stays a draft until its open questions are settled. No contact email yet.
+
+## Later the same day (2026-11-23)
+
+- Tyler's decisions: the "If you already run Meshtastic" section is dropped from Why MeshCore, and no Meshtastic
+  network in Oklahoma is named; the comparison table stays as it is; no shop links on the hardware pages yet; Join
+  runs companion pages, shared pages, repeater pages, then Coming from Meshtastic; naming advice is one line
+  everywhere ("what everyone on the mesh sees; shorter is better"); Host a repeater is a short page pointing at
+  Discord, with email to come, and the full FAQ is parked.
+- Companion "start here" picks and prices are Tyler's: Seeed Wio Tracker L1 Pro, about $45, detachable antenna;
+  Seeed SenseCAP MeshTracker X1, about $55, card-sized. A web search the same day found $39.90 to $47 for the L1 Pro
+  (2000 mAh battery, 1.3 inch screen, sold in a MeshCore version with companion firmware, per robotshop.com) and
+  $49.90 for the X1 (nodakmesh.org; MeshCore support from firmware 1.17.0 per meshamerica.com). ⚠ Not checked on
+  Seeed's own store.
+- A bare board needs the antenna that almost always ships with it and a power source: a computer's USB port or a
+  lithium battery (Tyler).
+- Coming from Meshtastic: ⚠ from other networks' guides, not tested by us. Full erase when moving from Meshtastic,
+  and never when only updating MeshCore (d-central.tech/meshcore-guide, loraproject.ie/meshcore-for-mt); the erase
+  can take minutes (phillymesh.net/2026/09/02/how-to-flash-meshcore); export the Meshtastic config first
+  (phillymesh.net); re-pair Bluetooth afterwards (myembeddedstuff.com); going back is Meshtastic's flasher with a
+  full erase and the region set again (d-central.tech). "Erase device" is the checkbox name on observer.gessaman.com;
+  ⚠ confirm it reads the same on flasher.meshcore.io. ⚠ Whether the erase fully clears nRF52 boards is unclear
+  (one open pull request says it does not). Adverts are sent only when the user asks: MeshCore FAQ 2.4.

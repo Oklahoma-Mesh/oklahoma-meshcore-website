@@ -34,7 +34,8 @@ repeaters away.
 The tradeoff is real: MeshCore works best when people **build and place repeaters on purpose**. That's the work
 we've signed up for.
 
-Ready to try it? Start with [Companion radios](/join/hardware/).
+Ready to try it? Start with [Companion radios](/join/hardware/). If you already have a Meshtastic radio, see
+[Coming from Meshtastic](/join/from-meshtastic/).
 
 <!-- Sources: austinmesh.org/about/meshcore-vs-meshtastic (MeshCore-focused, so we keep the comparison balanced);
      MeshCore CLI docs (hop limit by path hash mode); Meshtastic LoRa docs (hop limit). See SOURCES.md. -->

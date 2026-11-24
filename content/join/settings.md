@@ -2,7 +2,7 @@
 title: Our settings
 description: The radio settings everyone on %NETWORK_NAME% uses, and a few things worth knowing about names and location.
 section: join
-order: 6
+order: 4
 draft: true
 ---
 
@@ -49,9 +49,8 @@ two. So we'd talk it over on [Discord](%DISCORD_URL%) first, give plenty of noti
 
 ## Naming your radio
 
-Call your radio whatever you like. Two things are worth knowing. **Shorter is better:** your name is sent along
-with each message you send, so the longer your name, the less room is left for the message. And **your name is
-public:** anyone listening can see it.
+Call your radio whatever you like. It's what everyone on the mesh sees. Shorter is better: your name is sent along
+with each message, so a long name leaves less room for what you want to say.
 
 ## Location sharing
 

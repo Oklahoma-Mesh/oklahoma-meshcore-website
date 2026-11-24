@@ -24,6 +24,7 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 Firmware is the software that runs on the radio itself. Your radio may arrive with different software on it, or
 none at all, so the first job is to put MeshCore on it. You do this once, from a web page, over the USB cable.
+If the radio has been running Meshtastic, see [Coming from Meshtastic](/join/from-meshtastic/) first.
 
 1. Plug the radio into your computer.
 2. Open the official flasher: **[flasher.meshcore.io](https://flasher.meshcore.io)**.
@@ -42,10 +43,8 @@ read and write messages.
 
 1. Open the MeshCore app and tap to connect a device.
 2. Pick your radio from the Bluetooth list and pair it.
-3. **Set your name.** This is what everyone on the mesh sees, so pick something people will recognise you by.
-
-**Keep your name short.** Your name is sent along with each message you send, and a message can only be so long.
-The longer your name, the less room is left for what you want to say.
+3. **Set your name.** This is what everyone on the mesh sees. Shorter is better: your name is sent along with each
+   message, so a long name leaves less room for what you want to say.
 
 ## 3. Set two settings
 
@@ -94,7 +93,7 @@ can take a day or two.
 ## 5. Come meet everyone
 
 Join us on **[Discord](%DISCORD_URL%)**. Tell us where you are and what you heard. We'll help you test coverage,
-improve your setup, and find the right [channels](/join/channels/).
+improve your setup, and find the right [Channels](/join/channels/).
 
 ## Troubleshooting
 

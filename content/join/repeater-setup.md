@@ -2,7 +2,7 @@
 title: Repeater setup
 description: The settings every %NETWORK_NAME% repeater should use, with the commands to set them and the reason for each.
 section: join
-order: 4
+order: 7
 ---
 
 This page is for people **setting up a repeater**. If you're setting up a radio to pair with your phone, you want
@@ -43,7 +43,7 @@ There are three ways in. Use whichever suits you:
 | Setting | Value | Command | Why |
 |---|---|---|---|
 | Radio preset | **USA/Canada (Recommended)** | `set radio 910.525,62.5,7,5` | Every radio on the network has to match. See [our settings](/join/settings/). |
-| Name | Short and clear | `set name YourRepeaterName` | A clear name tells people where a repeater is and what it does. A name longer than 23 characters gets cut off when the repeater shares its position. |
+| Name | Short | `set name YourRepeaterName` | This is what everyone on the mesh sees. Shorter is better, and a name longer than 23 characters gets cut off when the repeater shares its position. |
 | Owner info | Your email, callsign or Discord name | `set owner.info YourContactInfo` | So someone can reach you if the repeater needs attention. |
 | Position | Roughly where it is | `set lat 36.15` and `set lon -95.99` | Helps with coverage planning and troubleshooting. It doesn't need to be exact; use an approximate spot if the host prefers. |
 | Admin password | A strong one, not used anywhere else | `set password YourPassword` | Anyone with this password can change the repeater's settings. |
