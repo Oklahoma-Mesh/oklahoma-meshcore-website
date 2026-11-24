@@ -178,3 +178,5 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   separately (Tyler, 2026-11-23).
 - Companion radios no longer mentions the T-Deck's paid unlock: there are free firmwares for standalone radios too
   (Tyler, 2026-11-23).
+- Bare boards: an antenna upgrade is generally recommended, though one usually ships with the board (Tyler,
+  2026-11-23). No particular antenna is named.

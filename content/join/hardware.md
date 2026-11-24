@@ -62,7 +62,8 @@ They cost more and run their own MeshCore firmware, with a few to choose from. I
 
 A **bare board** is the circuit board on its own, with no case. To use one you need two things:
 
-- **An antenna.** One almost always comes in the bag with the board.
+- **An antenna.** One almost always comes in the bag with the board, and it's enough to get started. A better one
+  is a common first upgrade and generally worth it.
 - **Power.** A USB port on your computer will do. To carry it around, add a small lithium battery.
 
 A case is up to you. Some people buy one, some print one, and some go without.
