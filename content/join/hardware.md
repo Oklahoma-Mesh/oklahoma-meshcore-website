@@ -3,7 +3,6 @@ title: Companion radios
 description: Which radio to buy as your first radio on %NETWORK_NAME%, from a ready-to-use card to a bare board.
 section: join
 order: 1
-draft: true
 ---
 
 <!-- TODO: swap in what members here actually carry. Prices are rough, looked up 2026-11-23 (see SOURCES.md),

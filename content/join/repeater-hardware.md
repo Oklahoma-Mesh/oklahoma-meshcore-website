@@ -3,7 +3,6 @@ title: Repeater hardware
 description: Three ways to get a repeater for %NETWORK_NAME%, from a ready-made solar unit to a build its designer puts at about $35.
 section: join
 order: 5
-draft: true
 ---
 
 <!-- TODO: add the builds members here have actually put up, a parts list, and the wiki link (%WIKI_URL%).

@@ -4,7 +4,6 @@ navTitle: FAQ
 description: Cost, licences, privacy, range and the other questions people ask before joining %NETWORK_NAME%.
 section: learn
 order: 4
-draft: true
 ---
 
 ## Getting started

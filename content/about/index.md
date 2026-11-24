@@ -3,7 +3,6 @@ title: About %NETWORK_NAME%
 description: What %NETWORK_NAME% is, what we're building, and how to reach us.
 section: about
 order: 1
-draft: true
 ---
 
 %NETWORK_NAME% is a volunteer community building an off-grid text-messaging network across Oklahoma, using

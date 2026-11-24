@@ -3,7 +3,6 @@ title: Host a repeater
 description: Have a tall building, a tower or a hilltop? Here's how to offer a spot for a %NETWORK_NAME% repeater.
 section: get-involved
 order: 1
-draft: true
 ---
 
 <!-- The fuller property-owner FAQ is set aside in content/_parked/host-a-repeater-full.md until its open
@@ -12,13 +11,12 @@ draft: true
 A **repeater** is a small radio that passes text messages along for everyone on the network. Height matters most:
 one repeater on a tall building or a hill can cover a whole town.
 
-So if you have a high spot, you can help, even if you don't have a radio and don't want to run one.
+So if you have a high spot, you can help, even if you don't have a radio and don't want to manage one.
 
 ## What a repeater is like
 
 - It's **small**: a box about the size of a paperback, plus an antenna.
-- It's **self-contained**: most run on their own small solar panel and battery, and none need an internet
-  connection.
+- It's **self-contained**: most run on their own small solar panel and battery.
 - It **stays yours to decide**: nothing goes up without your say-so, and it comes down whenever you ask.
 
 ## Have a spot?

@@ -3,7 +3,6 @@ title: Why MeshCore?
 description: Why %NETWORK_NAME% runs MeshCore rather than Meshtastic, and why both are good projects.
 section: learn
 order: 3
-draft: true
 ---
 
 If you've heard of off-grid mesh radios, you've probably heard of **Meshtastic**. It's another open-source project
