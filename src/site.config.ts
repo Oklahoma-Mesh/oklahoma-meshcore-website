@@ -4,8 +4,8 @@
 /** Which build this is. CI sets SITE_ENV=prod for the main branch and dev for everything else. */
 const env: 'dev' | 'prod' = process.env.SITE_ENV === 'prod' ? 'prod' : 'dev';
 
-/** Flip to true at launch. Until then prod is a preview too. */
-const launched = false;
+/** True once the site is launched (2026-11). While false, prod is a preview too. The dev site is always a preview. */
+const launched = true;
 
 const urls = {
   prod: 'https://oklahomamesh.org',
