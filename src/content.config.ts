@@ -3,12 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { sectionIds } from './lib/sections';
 
-// Site pages are plain Markdown in /content (README.md and SOURCES.md there are editor notes, not pages).
+// Site pages are plain Markdown in /content (README.md and SOURCES.md there are editor notes, not pages;
+// content/_parked holds pages set aside for later, which are not built).
 // content/learn/faq.md -> /learn/faq/ ; content/about/index.md -> /about/
 const pages = defineCollection({
   loader: glob({
     base: './content',
-    pattern: ['**/*.md', '!README.md', '!SOURCES.md'],
+    pattern: ['**/*.md', '!README.md', '!SOURCES.md', '!_parked/**'],
     generateId: ({ entry }) => entry.replace(/\.md$/, '').replace(/(^|\/)index$/, ''),
   }),
   schema: z.object({

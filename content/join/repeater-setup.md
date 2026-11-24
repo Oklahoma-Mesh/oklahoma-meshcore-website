@@ -2,12 +2,13 @@
 title: Repeater setup
 description: The settings every %NETWORK_NAME% repeater should use, with the commands to set them and the reason for each.
 section: join
-order: 3
+order: 6
 ---
 
 This page is for people **setting up a repeater**. If you're setting up a radio to pair with your phone, you want
 [Companion setup](/join/setup/). If you own a building or tower and someone has asked to put a repeater on it, see
-[Host a repeater](/get-involved/host-a-repeater/).
+[Host a repeater](/get-involved/host-a-repeater/). Still choosing what to buy or build? See
+[Repeater hardware](/join/repeater-hardware/).
 
 A repeater passes messages along for everyone, so one badly set repeater can slow the network down for a whole town.
 Using the same settings as everyone else is what keeps the mesh quick and reliable.
@@ -41,13 +42,13 @@ There are three ways in. Use whichever suits you:
 
 | Setting | Value | Command | Why |
 |---|---|---|---|
-| Radio preset | **USA/Canada (Recommended)** | `set radio 910.525,62.5,7,5` | Every radio on the network has to match. See [our settings](/join/settings/). |
-| Name | Short and clear | `set name YourRepeaterName` | A clear name tells people where a repeater is and what it does. A name longer than 23 characters gets cut off when the repeater shares its position. |
+| Radio preset | **USA/Canada (Recommended)** | `set radio 910.525,62.5,7,5` | Radios can only hear each other if these match. If we ever change them, we'd talk it over on Discord first and give plenty of notice. |
+| Name | Short | `set name YourRepeaterName` | This is what everyone on the mesh sees. Shorter is better, and a name longer than 23 characters gets cut off when the repeater shares its position. |
 | Owner info | Your email, callsign or Discord name | `set owner.info YourContactInfo` | So someone can reach you if the repeater needs attention. |
 | Position | Roughly where it is | `set lat 36.15` and `set lon -95.99` | Helps with coverage planning and troubleshooting. It doesn't need to be exact; use an approximate spot if the host prefers. |
 | Admin password | A strong one, not used anywhere else | `set password YourPassword` | Anyone with this password can change the repeater's settings. |
 | Guest password | Leave blank | `set guest.password` | A blank guest password lets anyone look at the repeater's status, owner info and neighbour list, but not change anything. |
-| Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as we ask of companions. |
+| Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as companions use. Needs firmware v1.14 or newer. |
 | Flood advert interval | **35** (hours) | `set flood.advert.interval 35` | How often the repeater announces itself across the whole mesh. Announcements use airtime that messages need, so they should be rare. |
 | Zero-hop advert interval | **0** (off) | `set advert.interval 0` | This is a second announcement that only reaches radios in direct range. The flood advert already covers them, so it isn't needed. |
 | AGC reset interval | **500** (seconds) | `set agc.reset.interval 500` | Resets the receiver every so often, so it doesn't gradually go "deaf". |
@@ -71,7 +72,7 @@ fewer, longer hops.
 
 Every repeater still passes along each message it hears, exactly once. The profile only decides who goes first.
 
-### Backbone
+### Backbone (Tier 1)
 
 A repeater on a tower, tall building or hilltop that links towns together. There are only a few of these.
 **Please talk to us on [Discord](%DISCORD_URL%) before setting a repeater up as backbone.**
@@ -82,7 +83,7 @@ set direct.txdelay 0.4
 set rxdelay 3
 ```
 
-### Regional
+### Regional (Tier 2)
 
 A well-placed repeater that covers a whole town or a wide area, but isn't one of the backbone links. Think of a
 water tower, a tall mast or a good rooftop.
@@ -93,7 +94,7 @@ set direct.txdelay 0.6
 set rxdelay 3
 ```
 
-### Local
+### Local (Tier 3)
 
 Everything else: a repeater on a house, garage or small mast that fills in coverage for a neighbourhood. If you're
 not sure, this is the one.
@@ -104,7 +105,7 @@ set direct.txdelay 0.8
 set rxdelay 3
 ```
 
-### Mobile
+### Mobile (Tier 4)
 
 A repeater in a vehicle, or one you carry to an event. It waits the longest, so it never talks over a fixed repeater.
 **Please don't run a mobile repeater where there's already good coverage.** There it only adds radio chatter.

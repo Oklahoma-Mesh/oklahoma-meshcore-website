@@ -14,7 +14,7 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 ## What you need
 
-- A supported **915 MHz** radio (see [recommended hardware](/join/hardware/))
+- A supported **915 MHz** radio (see [Companion radios](/join/hardware/))
 - A **USB cable that carries data**. Some cheap cables only charge, and they're the #1 cause of "it won't connect".
 - A computer with **Chrome or Edge**. The flasher uses a browser feature (Web Serial) that Firefox and Safari don't
   have.
@@ -24,6 +24,7 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 Firmware is the software that runs on the radio itself. Your radio may arrive with different software on it, or
 none at all, so the first job is to put MeshCore on it. You do this once, from a web page, over the USB cable.
+If the radio has been running Meshtastic, see [Coming from Meshtastic](/join/from-meshtastic/) first.
 
 1. Plug the radio into your computer.
 2. Open the official flasher: **[flasher.meshcore.io](https://flasher.meshcore.io)**.
@@ -42,10 +43,8 @@ read and write messages.
 
 1. Open the MeshCore app and tap to connect a device.
 2. Pick your radio from the Bluetooth list and pair it.
-3. **Set your name.** This is what everyone on the mesh sees, so pick something people will recognise you by.
-
-**Keep your name short.** Your name is sent along with each message you send, and a message can only be so long.
-The longer your name, the less room is left for what you want to say.
+3. **Set your name.** This is what everyone on the mesh sees. Shorter is better: your name is sent along with each
+   message, so a long name leaves less room for what you want to say.
 
 ## 3. Set two settings
 
@@ -63,8 +62,10 @@ named **preset**, so you pick one thing and the rest follows. Ours sets the freq
 to 62.5 kHz, the spreading factor to 7 and the coding rate to 5.
 
 The preset is all you need. Radios with different values can't hear each other, so it's best to leave the individual
-numbers as the preset sets them. [Our settings](/join/settings/) explains why, and is where any changes will be
-announced.
+numbers as the preset sets them.
+
+If we ever change these settings, it only works if most of us switch around the same time. So we'd talk it over on
+[Discord](%DISCORD_URL%) first and give plenty of notice.
 
 ### Default path hash size
 
@@ -72,11 +73,14 @@ Every message carries a list of the repeaters it passed through, each one writte
 1-byte IDs there are only 256 to go round, so two repeaters can end up with the same one and messages can take a
 wrong turn. With 2 bytes there are over 65,000.
 
+This needs MeshCore firmware v1.14 or newer.
+
 ## 4. Say hello
 
 An **advert** is a short announcement your radio sends to say "I'm here". It carries your name and your radio's
 public key, which other radios need before they can message you directly. If you've set a position on the radio,
-that goes out too, so read about [location sharing](/join/settings/#location-sharing) first.
+that goes out too. Anyone listening can see it, and it shows up on our public [live map](/network/), so leave
+location sharing off unless you want people to see where you are.
 
 1. **Send an advert.** Choose the **flood** advert, which is passed along by repeaters across the whole network. The
    other kind only reaches radios in direct range of you.
@@ -92,7 +96,7 @@ can take a day or two.
 ## 5. Come meet everyone
 
 Join us on **[Discord](%DISCORD_URL%)**. Tell us where you are and what you heard. We'll help you test coverage,
-improve your setup, and find the right [channels](/join/channels/).
+improve your setup, and find the right [Channels](/join/channels/).
 
 ## Troubleshooting
 

@@ -30,7 +30,7 @@ everything when firmware moves past v1.18.
 | Companion = messenger client for the app; Repeater forwards packets; Room Server = simple BBS | Official FAQ |
 | Companions don't relay on the public mesh (by default; off-grid client-repeat mode exists) | Repo README; off-grid post |
 | First message to a contact floods; later messages follow a learned path; channels always flood | Official FAQ; CLI docs |
-| Firmware hop limit 64 | Official FAQ |
+| Firmware hop limit 64 with 1-byte path hashes, 32 with 2-byte (our setting), 21 with 3-byte | Official FAQ; CLI docs, `path.hash.mode` |
 | Public channel key is published, so treat Public as readable by anyone | Official FAQ |
 | Channel messages carry no sender signature | Payload docs |
 | DMs: X25519 key agreement + AES-128; a third-party review calls it obfuscation with authentication rather than high-assurance crypto | Payload docs; Utils.cpp; ⚠ treat as "encrypted, not bulletproof" |
@@ -80,9 +80,10 @@ everything when firmware moves past v1.18.
 ## Companion setup (2026-11-20)
 
 - A radio's name is sent along with each message, so a longer name leaves less room for the message (Tyler,
-  2026-11-20). ⚠ Not checked against the payload docs; it may apply to channel messages only.
+  2026-11-20). The payload docs show the name in channel messages only, not direct messages; Tyler chose to
+  keep the simpler wording (2026-11-23).
 - Companions set their path size to 2 bytes (Tyler, 2026-11-20). The ID counts (256 for 1 byte, 65,536 for 2)
-  are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network settings, "Default path hash size" (Tyler, 2026-11-20).
+  are from the CLI docs' `path.hash.mode` entry. In the app it's the settings cog, Network Settings, "Default path hash size" (Tyler, 2026-11-20).
 - No naming convention is agreed, and the site doesn't suggest one for now (Tyler, 2026-11-20).
 
 ## Channels (2026-11-20)
@@ -109,3 +110,73 @@ everything when firmware moves past v1.18.
   appears in CoreScope within about a minute; observers run with repeat off unless mounted as a repeater.
 - `set repeat off` makes a node listen-only (confirmed by Tyler, 2026-11-14).
 - ⚠ Not yet confirmed: using `mqtt2.*` in place of `mqtt3.*` on two-broker boards such as the Heltec V3.
+
+## Draft-page review (2026-11-23)
+
+Three reviewers (newcomer, fact-checker, editor) went through the draft pages. What changed, and where it came from:
+
+- 2-byte path hashes need firmware 1.14 or newer ("This feature was added in firmware 1.14"): CLI docs, "v1.13.0 firmware and older will drop packets with
+  multibyte path ID/hashes".
+- Meshtastic hop limit: 3 by default, 7 at most (meshtastic.org/docs/configuration/radio/lora/). Meshtastic has
+  followed a known next hop for direct messages since 2.6 (meshtastic.org/blog/meshtastic-2-6-preview/), so the site
+  no longer presents route-following as a MeshCore difference.
+- The FAQ no longer asks "Is this legal?". It answers "Do I need a licence?" only (Tyler, 2026-11-23). The open
+  question about the 62.5 kHz preset stays under "Claims we deliberately do not make".
+- Ham licence: 47 CFR 97.113(a)(4) bars messages encoded to obscure their meaning.
+- Hardware is split into Companion radios and Repeater hardware (Tyler, 2026-11-23). Repeater options are ordered by
+  price and effort, not called tiers, so they aren't confused with the repeater profiles; a cheaper repeater that is
+  better placed can outperform a dearer one (Tyler).
+- Prices are rough ranges. A second pass on 2026-11-23 checked the makers' stores: T1000-E $39.90 (Seeed), ThinkNode M1
+  $53.90 (Elecrow), Heltec T114 $17.90 to $33.70 and V4 $21.90 to $29.50 (heltec.org), Beacon preconfigured for
+  MeshCore $259.77 and sold out (atlavox.com), P1-Pro for MeshCore $93.90 (Seeed; the plain P1 at $72.90 has no
+  batteries or GPS). First-pass figures, from a web search:
+  Atlavox Beacon $236 to $260 (nodakmesh.org, ameridroid.com, atlavox.com; Tyler gave $240); SenseCAP Solar Node
+  P1-Pro $90 to $120 (launch price $89.90 per hackster.io; muzi.works $119); T1000-E $40 to $60, ThinkNode M1 $50 to
+  $60, Heltec V4 $20 to $35, Heltec T114 $30 to $45 (nodakmesh.org/meshcore/devices and others).
+- The People's Repeater: a design by Black Flag built from a $10 solar garden light, about $35 in all
+  (printables.com/model/1768397). ⚠ The $35 is the designer's own figure; no parts list was seen, and the page
+  refuses automated fetches. Whether anyone here has built one is not recorded.
+- Heltec V4 comes in a 28 dBm high-power version (heltec.org/project/wifi-lora-32-v4/). MeshCore's V4 build defaults
+  to about 22 dBm (variants/heltec_v4/platformio.ini in meshcore-dev/MeshCore). 28 dBm is still under the 1 W limit,
+  so the V4 is not an example of a board over the limit.
+- LoRa coding rate travels in the packet header, so a mismatched coding rate alone doesn't stop reception
+  (reviewer's own knowledge, not sourced); the settings page names only frequency, bandwidth and spreading factor.
+- T1000-E battery "up to 2 days" (Seeed, figure given for Meshtastic). T-Deck: runs separate firmware, unlock about
+  $10 (MeshCore FAQ).
+- Host a repeater: mounting by U-bolts, hose clamps or magnets is from Austin Mesh's property-owner FAQ. "A few
+  watt-hours a day" holds for nRF52 boards (about 2.3 Wh); Heltec V3 and V4 draw about 10 (eastmesh.au/blog/1.html).
+  The band is shared with smart meters and Z-Wave devices (reviewer's own knowledge, not sourced).
+- ⚠ Not checked: whether CoreScope shows `#` channels as well as Public; where the companion location setting is in
+  the app and its default.
+- Parked in `content/_parked/` (Tyler, 2026-11-23): Similar networks, to return as a similar MeshCore networks page;
+  Found a node. Host a repeater stays a draft until its open questions are settled. No contact email yet.
+
+## Later the same day (2026-11-23)
+
+- Tyler's decisions: the "If you already run Meshtastic" section is dropped from Why MeshCore, and no Meshtastic
+  network in Oklahoma is named; the comparison table stays as it is; no shop links on the hardware pages yet; Join
+  runs companion pages, shared pages, repeater pages, then Coming from Meshtastic; naming advice is one line
+  everywhere ("what everyone on the mesh sees; shorter is better"); Host a repeater is a short page pointing at
+  Discord, with email to come, and the full FAQ is parked.
+- Companion "start here" picks and prices are Tyler's: Seeed Wio Tracker L1 Pro, about $45, detachable antenna;
+  Seeed SenseCAP MeshTracker X1, about $55, card-sized. A web search the same day found $39.90 to $47 for the L1 Pro
+  (2000 mAh battery, 1.3 inch screen, sold in a MeshCore version with companion firmware, per robotshop.com) and
+  $49.90 for the X1 (nodakmesh.org; MeshCore support from firmware 1.17.0 per meshamerica.com). ⚠ Not checked on
+  Seeed's own store.
+- A bare board needs the antenna that almost always ships with it and a power source: a computer's USB port or a
+  lithium battery (Tyler).
+- Coming from Meshtastic: ⚠ from other networks' guides, not tested by us. Full erase when moving from Meshtastic,
+  and never when only updating MeshCore (d-central.tech/meshcore-guide, loraproject.ie/meshcore-for-mt); the erase
+  can take minutes (phillymesh.net/2026/09/02/how-to-flash-meshcore); export the Meshtastic config first
+  (phillymesh.net); re-pair Bluetooth afterwards (myembeddedstuff.com); going back is Meshtastic's flasher with a
+  full erase and the region set again (d-central.tech). "Erase device" is the checkbox name on observer.gessaman.com;
+  ⚠ confirm it reads the same on flasher.meshcore.io. ⚠ Whether the erase fully clears nRF52 boards is unclear
+  (one open pull request says it does not). Adverts are sent only when the user asks: MeshCore FAQ 2.4.
+- Our settings is parked (Tyler, 2026-11-23): its content already lived in Companion setup and Repeater setup. The
+  location-sharing note and the "if the settings change" note moved into those pages.
+- Coming from Meshtastic: the encryption keys are not part of Meshtastic's settings export and have to be exported
+  separately (Tyler, 2026-11-23).
+- Companion radios no longer mentions the T-Deck's paid unlock: there are free firmwares for standalone radios too
+  (Tyler, 2026-11-23).
+- Bare boards: an antenna upgrade is generally recommended, though one usually ships with the board (Tyler,
+  2026-11-23). No particular antenna is named.

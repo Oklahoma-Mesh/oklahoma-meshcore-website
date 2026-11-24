@@ -1,5 +1,6 @@
 ---
 // Main navigation. Wide screens: each section opens a menu on click (not hover), its landing page first.
+// A section with no pages under it (only its landing page) is a plain link, like Wiki.
 // Narrow screens: one Menu button, sections expand in place. Without JavaScript the section names are plain links
 // to the landing pages and nothing is hidden. Built from src/lib/nav.ts, like the footer.
 import { site, wikiHref } from '../site.config';
@@ -33,7 +34,14 @@ const here = (href: string) => (href === current ? 'page' : undefined);
     <nav aria-label="Main" id="site-menu" class="menu" data-menu>
       <ul class="sections">
         {
-          nav.map((s) => (
+          nav.map((s) =>
+            s.items.length === 0 ? (
+              <li class="section">
+                <a class="top" href={s.href} aria-current={current.startsWith(s.href) ? 'page' : undefined}>
+                  {s.title}
+                </a>
+              </li>
+            ) : (
             <li class="section" data-section>
               <a class="top no-js-only" href={s.href} aria-current={current.startsWith(s.href) ? 'page' : undefined}>
                 {s.title}
@@ -64,7 +72,8 @@ const here = (href: string) => (href === current ? 'page' : undefined);
                 ))}
               </ul>
             </li>
-          ))
+            ),
+          )
         }
         <li class="section">
           <a class="top" href={wikiHref} aria-current={current.startsWith('/wiki') ? 'page' : undefined}>Wiki</a>

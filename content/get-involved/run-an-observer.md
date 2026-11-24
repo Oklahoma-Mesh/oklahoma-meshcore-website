@@ -43,8 +43,8 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
 1. **Flash the observer firmware.** Open [observer.gessaman.com](https://observer.gessaman.com/) in Chrome or Edge,
    plug the radio in over USB, choose your board, and pick **Repeater**. Leave the version on the normal release.
    If the radio already runs MeshCore and you want to keep its identity, leave **Erase device** unticked.
-2. **Match our radio settings.** They are the same as for every radio on the network: see
-   [Our settings](/join/settings/).
+2. **Match our radio settings.** They are the same as for every repeater on the network: see
+   [Repeater setup](/join/repeater-setup/).
 3. **Give it your Wi-Fi.** In the flasher's console:
 
    ```

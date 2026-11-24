@@ -1,54 +1,72 @@
 ---
-title: Recommended hardware
-navTitle: Hardware
-description: Which radios to buy to get on %NETWORK_NAME%, and the common mistakes to avoid.
+title: Companion radios
+description: Which radio to buy as your first radio on %NETWORK_NAME%, from a ready-to-use card to a bare board.
 section: join
 order: 1
-draft: true
 ---
 
-<!-- TODO: the community should agree on 2–3 companion picks and 1–2 repeater builds that members here have
-     actually used, with typical prices. The candidates below are what other MeshCore networks recommend. -->
+<!-- TODO: swap in what members here actually carry. Prices are rough, looked up 2026-11-23 (see SOURCES.md),
+     and will drift. No shop links for now (Tyler, 2026-11-23). -->
 
-## The one rule: buy the 915 MHz version
+A **companion** is the radio you carry. It pairs with your phone, and you type your messages in an app. It's where
+almost everyone starts. If you want to put up a repeater, see [Repeater hardware](/join/repeater-hardware/).
 
-Many of these radios come in several versions for different countries. **In the US you need the 915 MHz (US915)
-version.** An 868 MHz or 433 MHz radio won't work on our network.
+**Already have a Meshtastic radio?** You may not need to buy anything. See
+[Coming from Meshtastic](/join/from-meshtastic/).
 
-## Your first radio (a companion)
+## Before you buy
 
-Start with a **companion**: a small radio that pairs with your phone. Look for one that's supported by the
-[official MeshCore flasher](https://flasher.meshcore.io).
+- **Check the coverage.** A companion needs a repeater within range, or it has nobody to talk to. Look at the
+  [coverage map](/network/#coverage). If there's none near you, ask on [Discord](%DISCORD_URL%) before you buy. You
+  might be the person who starts coverage in your town, but that means putting up a repeater as well.
+- **Get the 915 MHz version.** Many of these radios are sold in versions for different countries. In the US you need
+  the 915 MHz one (sometimes written US915). An 868 MHz or 433 MHz radio won't work on our network. A few radios,
+  like the T1000-E, come as one model that covers both 868 and 915 MHz.
+- **You'll also need** a USB cable that carries data, and a computer with Chrome or Edge for the first setup.
 
-| Radio | Why people like it | Good to know |
+## Start here
+
+If you just want something that works, either of these is a good first radio. Both come in a case with a battery,
+so there's nothing to assemble.
+
+| Radio | Roughly | What it is |
 |---|---|---|
-| **Seeed SenseCAP T1000-E** | Credit-card size, rugged case, long battery life | Not much to tinker with; small built-in antenna |
-| **Elecrow ThinkNode M1** | Ready to use, with a case and screen | [TODO: local experience] |
-| **Heltec V4** | Inexpensive and popular with tinkerers | A bare board: you'll want a case and a better antenna. Uses more power than the nRF52 radios. |
-| **Heltec T114** | Low power, good for DIY | A bare board; some assembly expected |
+| **Seeed Wio Tracker L1 Pro** | $45 | A small handheld with a screen and an antenna you can unscrew and swap. |
+| **Seeed SenseCAP MeshTracker X1** | $55 | A radio the size of a credit card, for a pocket or a bag. |
 
-[TODO: our picks and typical prices]
+Some radios are sold in a MeshCore version and a Meshtastic version. Either works, but with the MeshCore one
+there's less to do. If yours comes with other software on it, [Companion setup](/join/setup/) shows how to put
+MeshCore on.
 
-**Want a radio that works without a phone?** Devices like the LilyGO T-Deck Plus have their own keyboard and screen.
-They cost more and some features need extra firmware, so ask on Discord first.
+## Other radios people use
 
-## Building a repeater
+There's no official list. These are radios other MeshCore networks suggest. Ask on [Discord](%DISCORD_URL%) what
+people here carry and what they'd buy again.
 
-Repeaters are what make the network work. Before you buy, please **talk to us on Discord**. A repeater in the right
-place is worth ten in the wrong one, and we can help you pick a site and settings.
+They all send and receive the same messages. Paying more gets you a case, a battery and less assembly, not more
+range. Where you're standing matters far more than which radio you hold.
 
-Common starting points other networks use:
+| Radio | Roughly | What you get | Good to know |
+|---|---|---|---|
+| **Seeed SenseCAP T1000-E** | $40 to $60 | The size of a credit card, in a sealed case with the battery built in. No assembly. | A day or two per charge. Small built-in antenna, and not much to tinker with. |
+| **Elecrow ThinkNode M1** | $50 to $60 | A case, a screen and a battery. No assembly. | Larger than the T1000-E. |
+| **Heltec T114** | $18 to $35 | A bare board that is easy on its battery. | See below for what a bare board needs. |
+| **Heltec V4** | $20 to $35 | A bare board, inexpensive and popular with tinkerers. | Uses more battery than the others here. |
 
-- **A ready-made solar repeater**, such as the SenseCAP Solar Node P1 Pro or an Atlavox Beacon
-- **A DIY build** around a RAK WisBlock (RAK4631) board, a small solar panel, a battery and a weatherproof box
+**Want a radio that works without a phone?** Radios like the LilyGO T-Deck Plus have their own keyboard and screen.
+They cost more and run their own MeshCore firmware, with a few to choose from. It's worth asking on
+[Discord](%DISCORD_URL%) before you buy one.
 
-[TODO: our recommended repeater build(s), parts list and wiki link: %WIKI_URL%]
+## What a bare board needs
 
-## Things to avoid
+A **bare board** is the circuit board on its own, with no case. To use one you need two things:
 
-- **Wrong frequency.** See the one rule above.
-- **Heltec V3 as your everyday companion.** Its Bluetooth range is very short, which causes frustrating disconnects.
-- **High-power boards, unless you know what you're doing.** Some radios can transmit well above what the FCC allows in
-  this band, and wrong settings can damage the hardware. Check with us first.
-- **Little rubber antennas outdoors.** For anything on a roof or mast, use a proper outdoor (fibreglass) antenna.
-- **GPS on a fixed repeater.** It doesn't move, so GPS just drains the battery.
+- **An antenna.** One almost always comes in the bag with the board, and it's enough to get started. A better one
+  is a common first upgrade and generally worth it.
+- **Power.** A USB port on your computer will do. To carry it around, add a small lithium battery.
+
+A case is up to you. Some people buy one, some print one, and some go without.
+
+## Next
+
+Once your radio arrives, [Companion setup](/join/setup/) takes you from the box to your first message.

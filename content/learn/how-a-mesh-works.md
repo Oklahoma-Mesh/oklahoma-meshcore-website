@@ -80,6 +80,6 @@ The tradeoff: the network depends on people building repeaters. That's why we're
 ## How far can a message go?
 
 There's no single answer. It depends on height, terrain, antennas and how many repeaters are along the way. A message
-can make up to 64 hops, but in practice coverage comes down to where the repeaters are. The best way to find out is
+can make up to 32 hops on our settings, but in practice coverage comes down to where the repeaters are. The best way to find out is
 the [live network map](/network/) and the [coverage map](/network/#coverage), which is built from members driving
 around and testing.
