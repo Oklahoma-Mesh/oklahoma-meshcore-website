@@ -36,6 +36,7 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `join/repeater-hardware.md` | Repeater hardware: three ways to buy or build a repeater |
 | `join/repeater-setup.md` | Repeater setup: settings and commands for repeater operators |
 | `join/from-meshtastic.md` | Moving a radio from Meshtastic to MeshCore, and back |
+| `join/multibyte.md` | Why we use 2-byte path hashes, and how to set them on a companion or a repeater (draft) |
 | `get-involved/host-a-repeater.md` | A short page for people with a high spot to offer; points at Discord |
 | `get-involved/run-an-observer.md` | How to report what your radio hears to CoreScope |
 | `about/index.md` | Who we are |
