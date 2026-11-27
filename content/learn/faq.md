@@ -3,7 +3,7 @@ title: Frequently asked questions
 navTitle: FAQ
 description: Cost, licences, privacy, range and the other questions people ask before joining %NETWORK_NAME%.
 section: learn
-order: 4
+order: 5
 ---
 
 ## Getting started

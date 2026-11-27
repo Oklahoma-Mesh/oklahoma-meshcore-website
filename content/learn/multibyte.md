@@ -1,8 +1,8 @@
 ---
 title: Multibyte paths
 description: Why %NETWORK_NAME% uses 2-byte repeater IDs in message paths, and how to set them on a companion or a repeater.
-section: join
-order: 8
+section: learn
+order: 4
 draft: true
 ---
 
