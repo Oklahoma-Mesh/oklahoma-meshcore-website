@@ -180,3 +180,21 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
   (Tyler, 2026-11-23).
 - Bare boards: an antenna upgrade is generally recommended, though one usually ships with the board (Tyler,
   2026-11-23). No particular antenna is named.
+
+## Multibyte paths page (2026-11-26)
+
+- Mode numbers, ID counts and hop limits (0 = 1 byte, 256 IDs, 64 hops; 1 = 2 bytes, 65,536, 32; 2 = 3 bytes,
+  16,777,216, 21): CLI docs, `path.hash.mode`. The FAQ (3.9) says 254 usable 1-byte IDs, since 00 and FF are
+  reserved; the page uses the CLI figure.
+- The sender decides a packet's hash size; a repeater's `path.hash.mode` only sets the size in its own adverts; a
+  1.14+ repeater forwards all three sizes whatever its mode: FAQ 3.9.2 and 3.9.4, and the CLI docs.
+- Repeaters older than 1.14 silently drop 2- and 3-byte packets: FAQ 3.9.1. (The CLI docs say "v1.13.0 and older".)
+- Companion setting needs firmware 1.14 and app 1.41.0: FAQ 3.9.3. The FAQ puts it under Experimental Settings; we
+  say Network Settings, "Default path hash size", as Tyler saw it in the app on 2026-11-20.
+- The FAQ advises leaving companions on 1 byte because of pre-1.14 repeaters. We don't follow that: our mesh grew up
+  after 1.14 (Tyler, 2026-11-23). The page tells travellers to switch back to 1 byte on other networks.
+- Path room is 64 bytes, so the path grows by the hash size per hop: packet format docs.
+- Loop detection thresholds differ by hash size: CLI docs, `loop.detect`.
+- ⚠ Not from the docs: "two repeaters in range with the same ID both transmit a direct message". This is our reading
+  of how direct routing works. FAQ 3.6 only says a shared first byte "makes traceroute and path analysis harder".
+- ⚠ Not checked: the `ver` command on a repeater, and that the app has a command line once logged in.

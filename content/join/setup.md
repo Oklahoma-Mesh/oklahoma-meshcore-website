@@ -73,7 +73,7 @@ Every message carries a list of the repeaters it passed through, each one writte
 1-byte IDs there are only 256 to go round, so two repeaters can end up with the same one and messages can take a
 wrong turn. With 2 bytes there are over 65,000.
 
-This needs MeshCore firmware v1.14 or newer.
+This needs MeshCore firmware v1.14 or newer. [Multibyte paths](/learn/multibyte/) has the full story.
 
 ## 4. Say hello
 

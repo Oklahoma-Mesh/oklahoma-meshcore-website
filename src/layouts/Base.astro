@@ -16,9 +16,37 @@ interface Props {
 }
 
 const { title, description = site.description, wide = false, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : site.name;
+// The home page has no title of its own, so it gets the name and the tagline (which says "MeshCore" and "Oklahoma").
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, site.url);
 const { umamiScript, websiteId } = site.analytics;
+
+// Structured data for search engines, on the home page only: what the site is called and who is behind it.
+const isHome = Astro.url.pathname === '/';
+const sameAs = [site.links.discord, site.links.github].filter(Boolean);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      alternateName: 'Oklahoma MeshCore',
+      description: site.description,
+      publisher: { '@id': `${site.url}/#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${site.url}/#organization`,
+      name: site.name,
+      url: `${site.url}/`,
+      description: site.description,
+      areaServed: { '@type': 'State', name: 'Oklahoma' },
+      ...(sameAs.length ? { sameAs } : {}),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -40,6 +68,7 @@ const { umamiScript, websiteId } = site.analytics;
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`Map of Oklahoma with the ${site.name} repeaters marked.`} />
     <meta name="twitter:card" content="summary_large_image" />
+    {isHome && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     {(site.staging || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <!-- Apply a saved theme choice before first paint, so there's no flash of the wrong theme. -->
     <!-- Also marks that JavaScript runs, so the header can swap its plain links for menus (see Header.astro). -->
