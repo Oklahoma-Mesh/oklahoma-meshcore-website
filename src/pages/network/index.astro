@@ -9,7 +9,10 @@ const regions = (await getCollection('regions')).sort((a, b) => a.data.order - b
 const coreScopeSrc = new URL(site.coreScopeEmbedPath, site.links.coreScope).toString();
 ---
 
-<Base title="The network, live" description="Live packets, nodes and coverage maps for the network.">
+<Base
+  title="Live network map and CoreScope"
+  description={`Live packets, nodes and coverage maps for ${site.name}, the MeshCore network for Oklahoma, shown with CoreScope.`}
+>
   <div class="prose">
     <h1>The network, live</h1>
     <p>Every packet our observers hear, every repeater on the map, and where a radio can reach the mesh today.</p>
