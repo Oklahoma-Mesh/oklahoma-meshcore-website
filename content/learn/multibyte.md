@@ -3,12 +3,7 @@ title: Multibyte paths
 description: Why %NETWORK_NAME% uses 2-byte repeater IDs in message paths, and how to set them on a companion or a repeater.
 section: learn
 order: 4
-draft: true
 ---
-
-<!-- TODO: Tyler to confirm (1) the "two repeaters with the same ID both pass it along" explanation, which is our
-     reading of how routing works and isn't spelled out in the MeshCore docs, and (2) a way to check the setting
-     took, e.g. what a 2-byte path looks like in the app or on CoreScope. See SOURCES.md. -->
 
 "Multibyte" is short for **multibyte path hashes**: a longer ID for each repeater in the route a message takes. On
 %NETWORK_NAME% we use **2-byte** IDs, on companions and repeaters alike.

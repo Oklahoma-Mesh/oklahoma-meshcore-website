@@ -28,7 +28,7 @@ These are the website's pages as plain Markdown. They are written to drop into t
 | `learn/what-is-meshcore.md` | The 2-minute explanation |
 | `learn/how-a-mesh-works.md` | Roles, hops, flooding vs paths; basis for an illustrated page |
 | `learn/why-meshcore.md` | The honest MeshCore vs Meshtastic answer |
-| `learn/multibyte.md` | Why we use 2-byte path hashes, and how to set them on a companion or a repeater (draft) |
+| `learn/multibyte.md` | Why we use 2-byte path hashes, and how to set them on a companion or a repeater |
 | `learn/faq.md` | Cost, licences, privacy, range, power |
 | `join/hardware.md` | Companion radios: what to buy as a first radio |
 | `join/setup.md` | Companion setup: from box to first message |
