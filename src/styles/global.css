@@ -256,6 +256,28 @@ a:hover {
   padding: 0.1em 0.35em;
   border-radius: 4px;
 }
+/* Code blocks. The Markdown highlighter gives each block a fixed dark background and light text as inline styles,
+   which clashed with the light theme (and with the inline-code background above). Use the theme's own colours. */
+.prose pre {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--section) !important;
+  color: var(--ink) !important;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+}
+.prose pre span {
+  color: inherit !important;
+}
 .prose blockquote {
   margin: 1.25rem 0;
   padding: 0.25rem 1rem;
