@@ -109,6 +109,12 @@ everything when firmware moves past v1.18.
 - From our own observers (Tyler, 2026-11-14): an observer reports its position if one is set; a new observer
   appears in CoreScope within about a minute; observers run with repeat off unless mounted as a repeater.
 - `set repeat off` makes a node listen-only (confirmed by Tyler, 2026-11-14).
+- Admin password (2026-12-01): the default is `password` (CLI docs, `password` entry; observer.gessaman.com/webconfig:
+  "the factory default. On a real node you replace it during setup"). The command is `password <new>`, and the reply
+  echoes it back; there is no `set password` (CommonCLI.cpp in meshcore-dev/MeshCore, and the CLI docs). Repeater
+  setup said `set password` until this date, which was wrong. The hotspot setup wizard has a "new admin password"
+  step, and the hotspot itself is open: observer.gessaman.com/webconfig. ⚠ observer.gessaman.com/docs still doesn't
+  load for us, so we haven't seen that guide's own wording on passwords.
 - ⚠ Not yet confirmed: using `mqtt2.*` in place of `mqtt3.*` on two-broker boards such as the Heltec V3.
 
 ## Draft-page review (2026-11-23)

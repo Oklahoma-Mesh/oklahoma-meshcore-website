@@ -46,7 +46,7 @@ There are three ways in. Use whichever suits you:
 | Name | Short | `set name YourRepeaterName` | This is what everyone on the mesh sees. Shorter is better, and a name longer than 23 characters gets cut off when the repeater shares its position. |
 | Owner info | Your email, callsign or Discord name | `set owner.info YourContactInfo` | So someone can reach you if the repeater needs attention. |
 | Position | Roughly where it is | `set lat 36.15` and `set lon -95.99` | Helps with coverage planning and troubleshooting. It doesn't need to be exact; use an approximate spot if the host prefers. |
-| Admin password | A strong one, not used anywhere else | `set password YourPassword` | Anyone with this password can change the repeater's settings. |
+| Admin password | A strong one, not used anywhere else | `password YourPassword` | A new repeater's admin password is `password`, and everybody knows it. Anyone with the admin password can change the repeater's settings over the mesh, so change it before the repeater goes up. |
 | Guest password | Leave blank | `set guest.password` | A blank guest password lets anyone look at the repeater's status, owner info and neighbour list, but not change anything. |
 | Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as companions use. Needs firmware v1.14 or newer. See [Multibyte paths](/learn/multibyte/). |
 | Flood advert interval | **35** (hours) | `set flood.advert.interval 35` | How often the repeater announces itself across the whole mesh. Announcements use airtime that messages need, so they should be rare. |
