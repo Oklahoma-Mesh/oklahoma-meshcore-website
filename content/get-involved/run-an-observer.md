@@ -43,16 +43,26 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
 1. **Flash the observer firmware.** Open [observer.gessaman.com](https://observer.gessaman.com/) in Chrome or Edge,
    plug the radio in over USB, choose your board, and pick **Repeater**. Leave the version on the normal release.
    If the radio already runs MeshCore and you want to keep its identity, leave **Erase device** unticked.
-2. **Match our radio settings.** They are the same as for every repeater on the network: see
+2. **Change the admin password. Don't skip this step.** Every radio starts out with the same admin password,
+   `password`, and everybody knows it. Until you change it, anyone within radio reach can log in to your observer
+   over the mesh and change any setting on it. In the flasher's console:
+
+   ```
+   password YourNewPassword
+   ```
+
+   The radio answers with the new password, so you can check it took. Pick a strong one that you don't use anywhere
+   else, and keep a note of it somewhere safe.
+3. **Match our radio settings.** They are the same as for every repeater on the network: see
    [Repeater setup](/join/repeater-setup/).
-3. **Give it your Wi-Fi.** In the flasher's console:
+4. **Give it your Wi-Fi.** In the flasher's console:
 
    ```
    set wifi.ssid YourWiFiNetwork
    set wifi.pwd YourWiFiPassword
    ```
 
-4. **Point it at %NETWORK_NAME%.** Use the three-letter code of your nearest airport, such as `TUL`, `OKC`, `LAW` or
+5. **Point it at %NETWORK_NAME%.** Use the three-letter code of your nearest airport, such as `TUL`, `OKC`, `LAW` or
    `SWO`:
 
    ```
@@ -68,10 +78,12 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
    them, can only report to two places at once. On those, use slot 2 (`mqtt2` in place of `mqtt3`) so the radio
    still reports to one public analyzer as well as ours.
 
-There's no account or password. The radio proves who it is with its own MeshCore key.
+There's no account to create for reporting to us. The radio proves who it is with its own MeshCore key. That's
+separate from the admin password in step 2, which protects the radio itself.
 
 A freshly flashed radio can also be set up without a cable: it starts a Wi-Fi hotspot called `MeshCore-Setup-XXXX`,
-with a setup page at `http://192.168.4.1`.
+with a setup page at `http://192.168.4.1`. The setup page asks for a new admin password along the way. Set one
+there too, for the same reason.
 
 ## Check that it worked
 
@@ -82,6 +94,8 @@ If it doesn't show up, ask on [Discord](%DISCORD_URL%). Someone has almost certa
 
 ## Good to know
 
+- **Check the admin password on an observer you already run.** If you never changed it, it's still `password`. Log
+  in to it and send `password YourNewPassword` today.
 - **Turn repeating off, unless it's mounted as a repeater.** With the Repeater role, an observer passes messages
   along like any other repeater. That's right for a radio put up high on purpose. Indoors and low down it only adds
   radio chatter, so an observer at home should be a *listener*: it reports what it hears but doesn't repeat.
