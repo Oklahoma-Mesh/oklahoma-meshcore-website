@@ -63,4 +63,10 @@ source in `content/SOURCES.md`.
 
 ## Licence
 
-To be decided.
+Copyright © 2026 Oklahoma Mesh.
+
+- **Code** (everything outside `content/`): MIT, see [LICENSE](LICENSE).
+- **Content** (the text and images under `content/`): Creative Commons Attribution-ShareAlike 4.0 International,
+  see [LICENSE-CONTENT](LICENSE-CONTENT). Reuse it with credit to Oklahoma Mesh, and share what you build on it
+  under the same licence.
+- **The Oklahoma Mesh name and logo** are not covered by either licence and are reserved.
