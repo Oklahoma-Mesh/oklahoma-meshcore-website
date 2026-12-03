@@ -1,23 +1,32 @@
-# CI for the website image (same flow as budget / pbs-client / seerrDecider).
+# CI for the website image.
 # Branches: work merges into `dev` (-> dev.oklahomamesh.org); `dev` merges into `main` (-> oklahomamesh.org).
 #  - Pull requests: type-check and build only, nothing pushed. A PR into main must come from dev.
-#  - Push to dev:  build with SITE_ENV=dev,  push git.witgaming.net/tyler/oklahoma-meshcore-website:dev-<sha7>-<UTC ts>
+#  - Push to dev:  build with SITE_ENV=dev,  push ghcr.io/<owner>/<repo>:dev-<sha7>-<UTC ts>
 #  - Push to main: build with SITE_ENV=prod, push ...:main-<sha7>-<UTC ts>
-#  Flux image automation in the kubes repo deploys the newest tag of each (ImagePolicy oklahoma-website[-dev]).
+# Each site follows the newest tag of its branch.
 name: build
 on:
   pull_request:
   push:
     branches: [main, dev]
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Only dev may merge into main
         if: github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'dev'
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
-          echo "Pull requests into main must come from dev (this one is from '${{ github.head_ref }}')."
+          echo "Pull requests into main must come from dev (this one is from '$HEAD_REF')."
           echo "Open it against dev instead; dev is merged into main once it has been checked on the dev site."
           exit 1
 
@@ -26,19 +35,19 @@ jobs:
       - name: Build image
         run: |
           SITE_ENV=dev
-          [ "${{ github.event_name }}" = push ] && [ "${{ github.ref_name }}" = main ] && SITE_ENV=prod
+          [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" = main ] && SITE_ENV=prod
           echo "SITE_ENV=$SITE_ENV"
           docker build --pull --build-arg SITE_ENV=$SITE_ENV -t website:ci .
 
       - name: Push image (dev and main only)
         if: github.event_name == 'push'
         env:
-          REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          IMAGE=git.witgaming.net/tyler/oklahoma-meshcore-website
-          TAG="${{ github.ref_name }}-${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
-          echo "$REGISTRY_TOKEN" | docker login git.witgaming.net -u tyler --password-stdin
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          TAG="${GITHUB_REF_NAME}-${GITHUB_SHA::7}-$(date -u +%Y%m%d%H%M%S)"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker tag website:ci "$IMAGE:$TAG"
           docker push "$IMAGE:$TAG"
-          docker logout git.witgaming.net
+          docker logout ghcr.io
           echo "pushed $IMAGE:$TAG"

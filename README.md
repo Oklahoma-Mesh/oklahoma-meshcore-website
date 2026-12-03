@@ -3,7 +3,7 @@
 The public website for Oklahoma Mesh, Oklahoma's community MeshCore network. It's an [Astro](https://astro.build)
 static site served by nginx.
 
-Site: https://oklahomamesh.org · Plan and decisions: [PLAN.md](PLAN.md)
+Site: https://oklahomamesh.org
 
 ## Working on it
 
@@ -50,12 +50,10 @@ The build reads `SITE_ENV` (`dev` or `prod`, set by CI from the branch). Until `
 
 ## How it's deployed
 
-1. A push to `dev` or `main` on Forgejo (`tyler/oklahoma-meshcore-website`) runs `.forgejo/workflows/build.yml`.
-   CI type-checks, builds the image, and pushes
-   `git.witgaming.net/tyler/oklahoma-meshcore-website:<branch>-<sha>-<time>`.
-2. Flux image automation in the `kubes` repo picks up the newest tag for each branch and rolls it out
-   (`apps/tulsa-mesh/website.yaml` and `website-dev.yaml`; how it's set up: `docs/apps/tulsa-mesh.md`).
-3. Caddy → Traefik → the `website` or `website-dev` Service. The Caddy blocks are in kubes `apps/caddy/Caddyfile`.
+1. A push to `dev` or `main` runs `.github/workflows/build.yml`. CI type-checks, builds the image, and pushes
+   `ghcr.io/oklahoma-mesh/oklahoma-meshcore-website:<branch>-<sha>-<time>`.
+2. The hosting cluster picks up the newest tag for each branch and rolls it out: `dev` to the dev site, `main` to
+   production.
 
 ## Contributing
 
@@ -65,4 +63,4 @@ source in `content/SOURCES.md`.
 
 ## Licence
 
-To be decided (proposed: MIT for code, CC BY-SA 4.0 for content, with the name and logo reserved). See PLAN.md.
+To be decided.
