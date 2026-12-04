@@ -28,7 +28,6 @@ const network: NavSection = {
   items: [
     { href: '/network/#live', label: 'Live map' },
     { href: '/network/#coverage', label: 'Coverage' },
-    { href: '/network/#infrastructure', label: 'Infrastructure' },
   ],
 };
 
