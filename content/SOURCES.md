@@ -115,6 +115,8 @@ everything when firmware moves past v1.18.
   setup said `set password` until this date, which was wrong. The hotspot setup wizard has a "new admin password"
   step, and the hotspot itself is open: observer.gessaman.com/webconfig. ⚠ observer.gessaman.com/docs still doesn't
   load for us, so we haven't seen that guide's own wording on passwords.
+- Region code (Tyler, 2026-12-03): observers use `TUL` or `OKC`, matching their MeshMapper region, not the code of
+  their nearest airport. "Whichever is closer" for radios outside both regions is our wording.
 - ⚠ Not yet confirmed: using `mqtt2.*` in place of `mqtt3.*` on two-broker boards such as the Heltec V3.
 
 ## Draft-page review (2026-11-23)

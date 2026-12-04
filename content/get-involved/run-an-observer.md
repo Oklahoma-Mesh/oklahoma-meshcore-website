@@ -26,7 +26,8 @@ Be sure you're comfortable with this before you start.
 
 - **Every packet it hears on the air**, along with how strongly it heard it. Direct messages stay encrypted. Messages
   on the *Public* channel can be read by anyone, on the air or on the map.
-- **Its own name and public key**, and your nearest airport code, which sorts observers by region.
+- **Its own name and public key**, and the region code you give it (`TUL` or `OKC`), which sorts observers by
+  region.
 - **Its position, if you've set one.** If you don't want to share where the radio is, don't set a position on it.
 
 By default the firmware below also reports to the public MeshCore analyzer and map. That's worth keeping: it puts
@@ -62,8 +63,9 @@ isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way
    set wifi.pwd YourWiFiPassword
    ```
 
-5. **Point it at %NETWORK_NAME%.** Use the three-letter code of your nearest airport, such as `TUL`, `OKC`, `LAW` or
-   `SWO`:
+5. **Point it at %NETWORK_NAME%.** Set the region to `TUL` or `OKC`. Use the one that matches where your radio
+   falls on MeshMapper: Tulsa or Oklahoma City. The [coverage maps](/network/#coverage) show both. If you're outside
+   both, use whichever is closer.
 
    ```
    set mqtt.iata TUL
@@ -88,7 +90,7 @@ there too, for the same reason.
 ## Check that it worked
 
 Open [CoreScope](%CORESCOPE_URL%) and go to its **Observers** page. Your radio should be listed by name, with your
-airport code as its region and a status of **Online**. A new observer shows up within about a minute.
+region code (`TUL` or `OKC`) as its region and a status of **Online**. A new observer shows up within about a minute.
 
 If it doesn't show up, ask on [Discord](%DISCORD_URL%). Someone has almost certainly hit the same snag.
 
