@@ -189,7 +189,10 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
 - Bare boards: an antenna upgrade is generally recommended, though one usually ships with the board (Tyler,
   2026-11-23). No particular antenna is named.
 
-## Multibyte paths page (2026-11-26)
+## Multibyte paths page (2026-11-26; moved to the wiki 2026-12-07)
+
+The page now lives in the wiki repo (`Oklahoma-Mesh/wiki`, `src/content/docs/guides/multibyte-paths.md`). These notes
+stay here because the two setup pages still state the same facts in short form.
 
 - Mode numbers, ID counts and hop limits (0 = 1 byte, 256 IDs, 64 hops; 1 = 2 bytes, 65,536, 32; 2 = 3 bytes,
   16,777,216, 21): CLI docs, `path.hash.mode`. The FAQ (3.9) says 254 usable 1-byte IDs, since 00 and FF are
