@@ -36,7 +36,7 @@ everything when firmware moves past v1.18.
 | DMs: X25519 key agreement + AES-128; a third-party review calls it obfuscation with authentication rather than high-assurance crypto | Payload docs; Utils.cpp; ⚠ treat as "encrypted, not bulletproof" |
 | Adverts carry name, optional position and public key; location can be omitted (`gps advert none`, `set lat/lon`) | FAQ; CLI docs |
 | App: free. Remote Management on mobile works without paying, after a wait of about 10 seconds; paying removes the wait ($7.99 on iOS ⚠ price may change) | Tyler, 2026-11-20; App Store listing |
-| Flasher needs Chrome or Edge (Web Serial) | FAQ; https://mesh.dod.ngo/meshcore/flash/ |
+| Flasher needs Chrome, Edge or Firefox (Web Serial) | FAQ; https://mesh.dod.ngo/meshcore/flash/. Firefox has Web Serial from version 151 (2026-05-19), on computers only: https://developer.mozilla.org/en-US/Firefox/Releases/151. Tyler tried flasher.meshcore.io and observer.gessaman.com in Firefox, 2026-12-08 |
 | Heltec V3 Bluetooth range is very short; ESP32 boards draw several times more power than nRF52 | FAQ; https://eastmesh.au/blog/1.html |
 | Repeater power: nRF52 board roughly 2–3 Wh/day at modest traffic; example solar 3–10 W panel | https://eastmesh.au/blog/1.html; https://austinmesh.org/devices/ |
 | Part 15 rules for 902–928 MHz: 1 W conducted with ≤6 dBi antenna; "minimum 6 dB bandwidth shall be at least 500 kHz" | 47 CFR 15.247: https://www.law.cornell.edu/cfr/text/47/15.247 |
@@ -71,6 +71,9 @@ everything when firmware moves past v1.18.
 - Confirmed by Tyler, 2026-11-20: a freshly flashed repeater starts on European settings, so it's off our
   frequency until the preset is set; a blank guest password is right for a repeater; repeaters can't be reached
   over Bluetooth.
+- Decided by Tyler, 2026-12-08: every repeater gets a position, even an approximate one, and guest access stays
+  open, meaning a blank guest password. From the CLI docs, read the same day: `get lat`, `get lon` and
+  `get guest.password` exist; latitude and longitude default to `0`; the guest password defaults to blank.
 - ⚠ From the OKI page only: every repeater retransmits each flood packet once and the delay settings only change
   timing; why an AGC reset helps; when to use `powersaving`, `radio.rxgain off` and `multi.acks`.
 - Decided by Tyler, 2026-11-20: 2-byte path hashes on repeaters and companions alike, so `path.hash.mode 1` (OKI uses mode 2, 3 bytes); flood advert every 35 hours; zero-hop advert off; loop
@@ -189,7 +192,10 @@ Three reviewers (newcomer, fact-checker, editor) went through the draft pages. W
 - Bare boards: an antenna upgrade is generally recommended, though one usually ships with the board (Tyler,
   2026-11-23). No particular antenna is named.
 
-## Multibyte paths page (2026-11-26)
+## Multibyte paths page (2026-11-26; moved to the wiki 2026-12-07)
+
+The page now lives in the wiki repo (`Oklahoma-Mesh/wiki`, `src/content/docs/guides/multibyte-paths.md`). These notes
+stay here because the two setup pages still state the same facts in short form.
 
 - Mode numbers, ID counts and hop limits (0 = 1 byte, 256 IDs, 64 hops; 1 = 2 bytes, 65,536, 32; 2 = 3 bytes,
   16,777,216, 21): CLI docs, `path.hash.mode`. The FAQ (3.9) says 254 usable 1-byte IDs, since 00 and FF are

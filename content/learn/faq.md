@@ -3,7 +3,7 @@ title: Frequently asked questions
 navTitle: FAQ
 description: Cost, licences, privacy, range and the other questions people ask before joining %NETWORK_NAME%.
 section: learn
-order: 5
+order: 4
 ---
 
 ## Getting started
@@ -25,7 +25,7 @@ many wireless gadgets.
 ### Do I need a smartphone?
 
 You need something to run the app: a phone, a tablet or a computer. Most people use the phone app. Unless your
-radio comes with MeshCore already on it, you also need a computer with Chrome or Edge for the first-time setup. There are a few standalone radios with their own
+radio comes with MeshCore already on it, you also need a computer with Chrome, Edge or Firefox for the first-time setup. There are a few standalone radios with their own
 keyboard and screen, too.
 
 ### Will it work at my house?

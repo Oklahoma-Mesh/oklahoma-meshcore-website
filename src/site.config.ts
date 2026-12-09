@@ -30,8 +30,8 @@ export const site = {
     /** Our short link; it redirects to the current Discord invite, so a new invite needs no change here. */
     discord: 'https://okme.sh/discord',
     coreScope: 'https://corescope.oklahomamesh.org',
-    /** Empty until the wiki exists; pages then link to /wiki/ (a "coming soon" page). */
-    wiki: '',
+    /** The community wiki (GitHub Oklahoma-Mesh/wiki). If emptied, pages link to /wiki/, a "coming soon" page. */
+    wiki: 'https://wiki.oklahomamesh.org',
     github: '',
     email: '',
   },

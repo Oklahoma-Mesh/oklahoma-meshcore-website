@@ -21,8 +21,8 @@ node. You set it up over a USB cable, and after that you reach it over the mesh 
 
 ## Before you start
 
-1. **Flash the repeater firmware.** Open [flasher.meshcore.io](https://flasher.meshcore.io) in Chrome or Edge, choose
-   your board, and choose **Repeater**.
+1. **Flash the repeater firmware.** Open [flasher.meshcore.io](https://flasher.meshcore.io) in Chrome, Edge or
+   Firefox, choose your board, and choose **Repeater**.
 2. **Set the radio preset straight away, while it's still plugged in.** Choose **USA/Canada (Recommended)**. A
    freshly flashed repeater starts on European settings, not ours. Until you change it, nobody here can reach it
    over the air, and you'd have to fetch it back down to fix it.
@@ -45,10 +45,10 @@ There are three ways in. Use whichever suits you:
 | Radio preset | **USA/Canada (Recommended)** | `set radio 910.525,62.5,7,5` | Radios can only hear each other if these match. If we ever change them, we'd talk it over on Discord first and give plenty of notice. |
 | Name | Short | `set name YourRepeaterName` | This is what everyone on the mesh sees. Shorter is better, and a name longer than 23 characters gets cut off when the repeater shares its position. |
 | Owner info | Your email, callsign or Discord name | `set owner.info YourContactInfo` | So someone can reach you if the repeater needs attention. |
-| Position | Roughly where it is | `set lat 36.15` and `set lon -95.99` | Helps with coverage planning and troubleshooting. It doesn't need to be exact; use an approximate spot if the host prefers. |
+| Position | Always set one, even a rough one | `set lat 36.15` and `set lon -95.99` | A repeater with no position can't be placed on the [live map](/network/), which makes coverage planning and troubleshooting harder for everyone. It doesn't need to be exact: a spot a few blocks away is fine if the host prefers. |
 | Admin password | A strong one, not used anywhere else | `password YourPassword` | A new repeater's admin password is `password`, and everybody knows it. Anyone with the admin password can change the repeater's settings over the mesh, so change it before the repeater goes up. |
-| Guest password | Leave blank | `set guest.password` | A blank guest password lets anyone look at the repeater's status, owner info and neighbour list, but not change anything. |
-| Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as companions use. Needs firmware v1.14 or newer. See [Multibyte paths](/learn/multibyte/). |
+| Guest password | Blank, so guest access stays open | `set guest.password` | A blank guest password lets anyone look at the repeater's status, owner info and neighbour list, but not change anything. That's how other people help work out why a message didn't get through. A new repeater's guest password is already blank. If one was set earlier, `set guest.password` with nothing after it clears it. |
+| Path hash mode | **1** (2-byte IDs) | `set path.hash.mode 1` | Gives each repeater a longer ID in the routes messages take, so two repeaters are far less likely to be mistaken for each other. Mode 1 means 2 bytes, the same as companions use. Needs firmware v1.14 or newer. See [Multibyte paths](%WIKI_URL%/guides/multibyte-paths/) on the wiki. |
 | Flood advert interval | **35** (hours) | `set flood.advert.interval 35` | How often the repeater announces itself across the whole mesh. Announcements use airtime that messages need, so they should be rare. |
 | Zero-hop advert interval | **0** (off) | `set advert.interval 0` | This is a second announcement that only reaches radios in direct range. The flood advert already covers them, so it isn't needed. |
 | AGC reset interval | **500** (seconds) | `set agc.reset.interval 500` | Resets the receiver every so often, so it doesn't gradually go "deaf". |
@@ -132,6 +132,11 @@ other out.
   the message clearly is probably better placed, and gets to go first.
 
 ## Check your work
+
+Two settings are easy to miss, so look at them before the repeater goes up:
+
+- **It has a position.** `get lat` and `get lon` should show your numbers, not `0`.
+- **Guest access is open.** `get guest.password` should come back empty.
 
 Log in to the repeater from the MeshCore app and look at its settings. Then, from a companion radio nearby, send
 a message in the **#test** channel and look for **"Heard X repeats"**. [Channels](/join/channels/) explains how to add

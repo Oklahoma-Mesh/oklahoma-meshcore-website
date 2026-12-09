@@ -38,6 +38,11 @@ server {
         add_header X-Content-Type-Options nosniff always;
     }
 
+    # Pages that moved to the wiki. Permanent, so search engines follow them.
+    location ~ ^/learn/multibyte/?$ {
+        return 301 https://wiki.oklahomamesh.org/guides/multibyte-paths/;
+    }
+
     # Repeater positions for the homepage map, refreshed every 12 hours by the pod's companion container.
     location /data/ {
         add_header Cache-Control "public, max-age=3600" always;
