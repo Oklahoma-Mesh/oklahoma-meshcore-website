@@ -71,6 +71,9 @@ everything when firmware moves past v1.18.
 - Confirmed by Tyler, 2026-11-20: a freshly flashed repeater starts on European settings, so it's off our
   frequency until the preset is set; a blank guest password is right for a repeater; repeaters can't be reached
   over Bluetooth.
+- Decided by Tyler, 2026-12-08: every repeater gets a position, even an approximate one, and guest access stays
+  open, meaning a blank guest password. From the CLI docs, read the same day: `get lat`, `get lon` and
+  `get guest.password` exist; latitude and longitude default to `0`; the guest password defaults to blank.
 - ⚠ From the OKI page only: every repeater retransmits each flood packet once and the delay settings only change
   timing; why an AGC reset helps; when to use `powersaving`, `radio.rxgain off` and `multi.acks`.
 - Decided by Tyler, 2026-11-20: 2-byte path hashes on repeaters and companions alike, so `path.hash.mode 1` (OKI uses mode 2, 3 bytes); flood advert every 35 hours; zero-hop advert off; loop
