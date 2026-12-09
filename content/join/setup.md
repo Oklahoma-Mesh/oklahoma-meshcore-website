@@ -16,8 +16,8 @@ Setting up a repeater instead? See [Repeater setup](/join/repeater-setup/).
 
 - A supported **915 MHz** radio (see [Companion radios](/join/hardware/))
 - A **USB cable that carries data**. Some cheap cables only charge, and they're the #1 cause of "it won't connect".
-- A computer with **Chrome or Edge**. The flasher uses a browser feature (Web Serial) that Firefox and Safari don't
-  have.
+- A computer with **Chrome, Edge or Firefox**. The flasher uses a browser feature (Web Serial) that Safari doesn't
+  have, and Firefox only has from version 151.
 - The **MeshCore app** on your phone: search "MeshCore" by Liam Cottle in the App Store or Google Play
 
 ## 1. Install the firmware
@@ -102,7 +102,7 @@ improve your setup, and find the right [Channels](/join/channels/).
 
 | Problem | Try this |
 |---|---|
-| Flasher can't find the radio | Different (data) USB cable; Chrome or Edge; double-press reset on nRF52 radios |
+| Flasher can't find the radio | Different (data) USB cable; Chrome, Edge or Firefox; double-press reset on nRF52 radios |
 | App keeps disconnecting | Keep the phone close; some boards (e.g. Heltec V3) have very short Bluetooth range |
 | No "heard repeats" | Move up and near a window, or go outside, and try again in #test; check the [coverage map](/network/#coverage); confirm the preset |
 | Sent a message, no reply | The other person may be out of range. Direct messages retry automatically. |

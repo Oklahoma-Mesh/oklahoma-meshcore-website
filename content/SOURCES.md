@@ -36,7 +36,7 @@ everything when firmware moves past v1.18.
 | DMs: X25519 key agreement + AES-128; a third-party review calls it obfuscation with authentication rather than high-assurance crypto | Payload docs; Utils.cpp; ⚠ treat as "encrypted, not bulletproof" |
 | Adverts carry name, optional position and public key; location can be omitted (`gps advert none`, `set lat/lon`) | FAQ; CLI docs |
 | App: free. Remote Management on mobile works without paying, after a wait of about 10 seconds; paying removes the wait ($7.99 on iOS ⚠ price may change) | Tyler, 2026-11-20; App Store listing |
-| Flasher needs Chrome or Edge (Web Serial) | FAQ; https://mesh.dod.ngo/meshcore/flash/ |
+| Flasher needs Chrome, Edge or Firefox (Web Serial) | FAQ; https://mesh.dod.ngo/meshcore/flash/. Firefox has Web Serial from version 151 (2026-05-19), on computers only: https://developer.mozilla.org/en-US/Firefox/Releases/151. Tyler tried flasher.meshcore.io and observer.gessaman.com in Firefox, 2026-12-08 |
 | Heltec V3 Bluetooth range is very short; ESP32 boards draw several times more power than nRF52 | FAQ; https://eastmesh.au/blog/1.html |
 | Repeater power: nRF52 board roughly 2–3 Wh/day at modest traffic; example solar 3–10 W panel | https://eastmesh.au/blog/1.html; https://austinmesh.org/devices/ |
 | Part 15 rules for 902–928 MHz: 1 W conducted with ≤6 dBi antenna; "minimum 6 dB bandwidth shall be at least 500 kHz" | 47 CFR 15.247: https://www.law.cornell.edu/cfr/text/47/15.247 |

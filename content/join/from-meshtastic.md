@@ -24,7 +24,7 @@ A radio runs one or the other, never both at once. Plenty of people keep one rad
 
 ## Put MeshCore on it
 
-You do this from a web page, over a USB cable, in Chrome or Edge.
+You do this from a web page, over a USB cable, in Chrome, Edge or Firefox.
 
 1. Plug the radio into your computer and open [flasher.meshcore.io](https://flasher.meshcore.io).
 2. Choose your radio.

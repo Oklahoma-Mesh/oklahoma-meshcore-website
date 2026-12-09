@@ -22,7 +22,7 @@ almost everyone starts. If you want to put up a repeater, see [Repeater hardware
 - **Get the 915 MHz version.** Many of these radios are sold in versions for different countries. In the US you need
   the 915 MHz one (sometimes written US915). An 868 MHz or 433 MHz radio won't work on our network. A few radios,
   like the T1000-E, come as one model that covers both 868 and 915 MHz.
-- **You'll also need** a USB cable that carries data, and a computer with Chrome or Edge for the first setup.
+- **You'll also need** a USB cable that carries data, and a computer with Chrome, Edge or Firefox for the first setup.
 
 ## Start here
 
