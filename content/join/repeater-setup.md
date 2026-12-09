@@ -21,8 +21,8 @@ node. You set it up over a USB cable, and after that you reach it over the mesh 
 
 ## Before you start
 
-1. **Flash the repeater firmware.** Open [flasher.meshcore.io](https://flasher.meshcore.io) in Chrome or Edge, choose
-   your board, and choose **Repeater**.
+1. **Flash the repeater firmware.** Open [flasher.meshcore.io](https://flasher.meshcore.io) in Chrome, Edge or
+   Firefox, choose your board, and choose **Repeater**.
 2. **Set the radio preset straight away, while it's still plugged in.** Choose **USA/Canada (Recommended)**. A
    freshly flashed repeater starts on European settings, not ours. Until you change it, nobody here can reach it
    over the air, and you'd have to fetch it back down to fix it.

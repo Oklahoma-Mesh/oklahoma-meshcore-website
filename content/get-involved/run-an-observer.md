@@ -16,7 +16,8 @@ If you have a spare radio, Wi-Fi and a few minutes, this is one of the most usef
 - **A radio that has Wi-Fi.** Most of our observers are Heltec V3 boards, which are inexpensive and easy to find.
 - **Wi-Fi where the radio will live**, and power. An observer needs the internet, so it usually sits at home, not on
   a hilltop.
-- **A computer or Android phone with Chrome or Edge** for the first setup. Safari can't do it.
+- **A computer with Chrome, Edge or Firefox**, or an Android phone with Chrome or Edge, for the first setup. Safari
+  can't do it.
 
 The better your observer hears the mesh, the more it adds. A window or attic spot beats a desk drawer.
 
@@ -41,7 +42,7 @@ does everything by itself over Wi-Fi.
 The other common way is a radio wired to a computer that does the reporting for it. That's a more advanced setup and
 isn't covered here. Ask on [Discord](%DISCORD_URL%) if you'd like to go that way.
 
-1. **Flash the observer firmware.** Open [observer.gessaman.com](https://observer.gessaman.com/) in Chrome or Edge,
+1. **Flash the observer firmware.** Open [observer.gessaman.com](https://observer.gessaman.com/) in Chrome, Edge or Firefox,
    plug the radio in over USB, choose your board, and pick **Repeater**. Leave the version on the normal release.
    If the radio already runs MeshCore and you want to keep its identity, leave **Erase device** unticked.
 2. **Change the admin password. Don't skip this step.** Every radio starts out with the same admin password,
