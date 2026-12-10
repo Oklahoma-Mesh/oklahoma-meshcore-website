@@ -16,6 +16,7 @@ and you only need the ones that interest you.
 |---|---|
 | **Public** | Conversation. Say hello, ask a question, chat. |
 | `#test` | Test messages. |
+| `#tultest` | Test messages, with a bot that monitors the channel and replies automatically. |
 | `#tulwx` | Weather forecast broadcasts for the Tulsa area. |
 | `#tulnet` | Used with chatterback.net's net tracking, for our on-air check-ins ("nets"). |
 | `#weather` | Weather forecast broadcasts. Each weather channel covers a different area or kind of forecast. |
