@@ -54,6 +54,18 @@ There are three ways in. Use whichever suits you:
 | AGC reset interval | **500** (seconds) | `set agc.reset.interval 500` | Resets the receiver every so often, so it doesn't gradually go "deaf". |
 | Loop detection | **moderate** | `set loop.detect moderate` | Stops a message from circling between repeaters. The choices are `off`, `minimal`, `moderate` and `strict`. |
 
+## Set its regions
+
+A **region** is a named area, such as Tulsa or all of Oklahoma. A message can be sent to a region, and a repeater
+only passes that message along if it has been told about the region. Every repeater should know the regions for
+where it sits.
+
+The regions depend on the repeater's location, so there isn't one command to copy from this page. A tool on our
+CoreScope works out the three commands for your spot, and you paste them into the repeater. It takes about ten
+minutes, and needs firmware v1.16 or newer.
+
+[Set your repeater's regions](%WIKI_URL%/guides/repeater-regions/) on the wiki walks through it step by step.
+
 ## Optional settings
 
 These depend on the site. Leave them alone unless one of them describes your repeater.
@@ -133,10 +145,11 @@ other out.
 
 ## Check your work
 
-Two settings are easy to miss, so look at them before the repeater goes up:
+Three things are easy to miss, so look at them before the repeater goes up:
 
 - **It has a position.** `get lat` and `get lon` should show your numbers, not `0`.
 - **Guest access is open.** `get guest.password` should come back empty.
+- **It has its regions.** `region` should list them, ending in the code for your part of the state, such as `tul`.
 
 Log in to the repeater from the MeshCore app and look at its settings. Then, from a companion radio nearby, send
 a message in the **#test** channel and look for **"Heard X repeats"**. [Channels](/join/channels/) explains how to add
