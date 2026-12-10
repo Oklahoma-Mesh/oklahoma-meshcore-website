@@ -74,6 +74,10 @@ everything when firmware moves past v1.18.
 - Decided by Tyler, 2026-12-08: every repeater gets a position, even an approximate one, and guest access stays
   open, meaning a blank guest password. From the CLI docs, read the same day: `get lat`, `get lon` and
   `get guest.password` exist; latitude and longitude default to `0`; the guest password defaults to blank.
+- Decided by Tyler, 2026-12-09: repeaters do get regions after all (this replaces "no regions for now" below).
+  The page explains what a region is and sends people to the wiki guide, "Set your repeater's regions", which
+  holds the steps and its own sources. `region def` needs firmware v1.16 or newer; `region` lists a repeater's
+  regions (both from that guide).
 - ⚠ From the OKI page only: every repeater retransmits each flood packet once and the delay settings only change
   timing; why an AGC reset helps; when to use `powersaving`, `radio.rxgain off` and `multi.acks`.
 - Decided by Tyler, 2026-11-20: 2-byte path hashes on repeaters and companions alike, so `path.hash.mode 1` (OKI uses mode 2, 3 bytes); flood advert every 35 hours; zero-hop advert off; loop
@@ -100,6 +104,8 @@ everything when firmware moves past v1.18.
   and ours are all lowercase; the app fills in the `#`; `#test` and `#testing` are both in use and we steer people to `#test` (Tyler, 2026-11-20).
 - Our other open channels: #tulwx, #gardens, #tulnet, #meshmarket, #chickens, #nightowls, #testing, #bot,
   #weather, #wx (Tyler's channel list, 2026-11-20). From Tyler, 2026-11-20: #tulnet works with chatterback.net's net tracking; the weather channels carry forecast broadcasts with different scopes; #meshmarket is a classifieds. ⚠ #gardens, #chickens and #nightowls are our reading of the names.
+- `#tultest` is a well-known channel too: a bot monitors it and replies automatically (Tyler, 2026-12-09). What
+  the bot says in its reply isn't recorded here, so the page doesn't describe it.
 - Public's key is published, and channel messages always flood: official FAQ.
 
 ## Observers (gathered 2026-11-14)
