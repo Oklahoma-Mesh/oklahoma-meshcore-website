@@ -106,6 +106,8 @@ everything when firmware moves past v1.18.
   #weather, #wx (Tyler's channel list, 2026-11-20). From Tyler, 2026-11-20: #tulnet works with chatterback.net's net tracking; the weather channels carry forecast broadcasts with different scopes; #meshmarket is a classifieds. ⚠ #gardens, #chickens and #nightowls are our reading of the names.
 - `#tultest` is a well-known channel too: a bot monitors it and replies automatically (Tyler, 2026-12-09). What
   the bot says in its reply isn't recorded here, so the page doesn't describe it.
+- `#okiemetar` carries METAR data provided by a bot (Tyler, 2026-12-09). "The weather reports that airports
+  publish" is our plain-words gloss of METAR.
 - Public's key is published, and channel messages always flood: official FAQ.
 
 ## Observers (gathered 2026-11-14)
