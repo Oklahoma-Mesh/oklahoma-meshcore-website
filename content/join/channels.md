@@ -21,6 +21,7 @@ and you only need the ones that interest you.
 | `#tulnet` | Used with chatterback.net's net tracking, for our on-air check-ins ("nets"). |
 | `#weather` | Weather forecast broadcasts. Each weather channel covers a different area or kind of forecast. |
 | `#wx` | Weather forecast broadcasts, with a different scope from `#weather` and `#tulwx`. |
+| `#okiemetar` | METAR data, the weather reports that airports publish, posted by a bot. |
 | `#bot` | A channel for bots. |
 | `#testing` | Also used for test messages. We suggest `#test`. |
 | `#meshmarket` | Classifieds on the mesh: things for sale, wanted or to swap. |
